@@ -15,3 +15,13 @@ def normalize_aws_record(row : dict) -> dict:
         "cpu_percent" : row.get("avg_cpu_percent")
     }
 
+def normalize_azure_record(row : dict) -> dict:
+    cost = float(row["Cost"])
+    if cost < 0:
+        raise ValueError("Cost cannot be negative")
+    service = str(row["ServiceName"]).strip()
+    if not service:
+        raise ValueError("Service name cannot be empty")
+    return {
+        "provider" : "azur"
+    }
