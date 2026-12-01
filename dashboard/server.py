@@ -37,7 +37,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_file(f_dir / "index.html", "text/html; charset = utf-8")
             return
         if parsed.path == "/script.js":
-            self.send_file(f_dir / "script.js", "appkication/javascript; charset = utf-8")
+            self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
             return
         self.send_json({"error" : "Not found"}, status = 404)
 
@@ -57,6 +57,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def send_json(self, data : dict, status : int = 200) -> None:
         body = json.dumps(data).encode("utf-8")
