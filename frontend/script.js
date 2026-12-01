@@ -43,5 +43,11 @@ function renderIdle(items) {
         return;
     }
     idleList.innerHTML = items
-        .map((item) => `<li>[${item.provider.toUpperCase()}]`)
+        .map((item) => `<li>[${item.provider.toUpperCase()}] ${item.service} ($${Number(item.cost).toFixed(2)}) - ${item.reason}</li>`).join("");
+}
+
+function renderRecords(records) {
+    if (!records || records.length === 0){
+        recordsBody.innerHTML = ``;
+    }
 }
