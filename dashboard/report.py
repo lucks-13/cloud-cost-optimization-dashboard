@@ -1,1 +1,10 @@
-from loader import load_normalized_costs
+from loader import load_normalized_costs, summarize_costs
+from optimizer import find_idle_resources
+from forecast import forecast_monthly_spend
+
+def print_report() -> None:
+    records = load_normalized_costs()
+    summary = summarize_costs(records)
+    idle = find_idle_resources(records)
+    forecast = forecast_monthly_spend(records)
+    print()
