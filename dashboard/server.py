@@ -25,3 +25,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if parsed.path != "/api/dashboard":
             self.send_json({"error" : "Not found"}, status = 404)
             return
+        query = parse_qs(parsed.query)
+        provider_list = query.get("provider")
+        provider = provider_list[0] if provider_list else None
+        payload = get_dashboard_payload(provider = provider)
+        self.send_json(payload, status = 200)
+
+    def send_json(self)
