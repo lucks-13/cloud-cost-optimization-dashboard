@@ -29,5 +29,9 @@ function renderSummary(summary, forecast){
     const byProvider = Object.entries(summary.by_provider || {})
         .map(([cloud, amt]) => `${cloud.toUpperCase()} : $${Number(amt).toFixed(2)}`)
         .join(", ") || "None";
-        
+    
+    summaryBox.innerHTML = `
+    <p><strong>Total Spend : </strong> $${Number(summary.total_cost || 0).toFixed(2)} (${byProvider})</p>
+    <p><strong>Forecast ( 30 days ) : </strong>
+    `
 }
