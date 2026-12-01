@@ -18,22 +18,31 @@ class TestCostEngine(unittest.TestCase):
                 "product_code" : "AmazonEC2",
                 "line_item_usage_start_date" : "2026-11-01T00:00:00Z",
                 "line_item_unblended_cost" : -5.0
+            })
+
+    def test_core_pipeline(self):
+        records = [
+            normalize_aws_record({
+                "product_code" : "AmazonEC2",
+                "product_region" : "ap-south-1",
+                "line_item_usage_start_date" : "2026-11-01T00:00:00Z",
+                "line_item_unblended_cost" : 10.0,
+                "avg_cpu_percent" : 4.0
             }),
+            normalize_azure_record({
+                "ServiceName" : "Storage",
+                "ResourceLocation" : "eastus",
+                "Date" : "2026-11-01",
+                "Cost" : 5.0
+        })
+
+        ]
     
     def test_normalize_three_clouds(self):
         aws = normalize_aws_record({
-            "product_code" : "AmazonEC2",
-            "product_region" : "ap-south-1",
-            "line_item_usage_start_date" : "2026-11-01T00:00:00Z",
-            "line_item_unblended_cost" : 10.0,
-            "avg_cpu_percent" : 4.0
+            
         })
-        az = normalize_azure_record({
-            "ServiceName" : "Storage",
-            "ResourceLocation" : "eastus",
-            "Date" : "2026-11-01",
-            "Cost" : 5.0
-        })
+        az = 
         gcp = normalize_gcp_record({
             "service" : {"description" : "Compute Engine"},
             "location" : {"region" : "asia-south1"},
