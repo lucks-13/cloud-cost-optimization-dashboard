@@ -23,5 +23,11 @@ def normalize_azure_record(row : dict) -> dict:
     if not service:
         raise ValueError("Service name cannot be empty")
     return {
-        "provider" : "azur"
+        "provider" : "azure",
+        "service" : service,
+        "region" : str(row.get("ResourceLocation") or "global").strip(),
+        "date" : str(row["Date"])[:10],
+        "cost" : cost,
+        "resource_id" : str(row.get("ResourceId") or "").strip(),
+        "cpu_percent" : 
     }
