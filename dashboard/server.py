@@ -34,7 +34,18 @@ def validate_api_record(data : dict) -> dict:
         raise ValueError("Service name is required")
     region = str(data.get("region") or "global").strip()
     date_str = str(data.get("date", "")).strip()
-    if len(date_str) != 10 or date_str[4] != "-" or date_str[7] != "-"
+    if len(date_str) != 10 or date_str[4] != "-" or date_str[7] != "-":
+        raise ValueError("Date must be in YYYY - MM --DD format")
+    cost = float(data["cost"])
+    if cost < 0:
+        raise ValueError("Cost cannot be negative")
+    cpu_raw = data.get("cpu_percent")
+    cpu_percent = None if cpu_raw in (None, "") else float(cpu_raw)
+    return {
+        "provider" : provider,
+        "service" : service,
+        "region"
+    }
 
 class DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
