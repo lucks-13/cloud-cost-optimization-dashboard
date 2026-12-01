@@ -28,5 +28,16 @@ class TestCostEngine(unittest.TestCase):
         })
         gcp = normalize_gcp_record({
             "service" : {"description" : "Compute Engine"},
-            "location" : {"region" : "asia-south1"}
+            "location" : {"region" : "asia-south1"},
+            "usage_start_time" : "2026-11-01T00:00:00Z",
+            "cost" : 15.0,
+            "avg_cpu_percent" : 80.0
         })
+        records = [aws, az, gcp]
+        summary = summarize_costs(records)
+        self.assertEqual(summary["total_cost"], 30.0)
+        self.assertEqual(summary["record_count"], 3)
+        idle = find_idle_resources(records, max_cpu = 10.0)
+        self.assertEqual(len(idle), 1)
+        self.assertEqual(idle[0]["provider"], "aws")
+        forcast = forecast_monthly_spend(records, )
