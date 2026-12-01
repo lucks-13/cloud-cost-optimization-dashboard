@@ -23,6 +23,9 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
         "records" : records
     }
 
+def validate_api_record():
+    pass
+
 class DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
@@ -47,6 +50,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
+
+    def do_POST(self) -> None:
+        parsed = urlparse(self.path)
+        if parsed.path != "/api/records":
+            self.send_json({"error" : "Not found"}, status = 404)
+            return
+        length = int(self.headers.get("Con"))
 
     def send_file(self, file_path : Path, content_type : str) -> None:
         if not file_path.exists():
