@@ -7,5 +7,12 @@ def find_idle_resources(records : list[dict], max_cpu : float = 10.0) -> list[di
         if cpu is not None and float(cpu) < max_cpu and rec["cost"] > 0:
             suggestions.append({
                 "provider" : rec["provider"],
-                "service" : rec["service"]
+                "service" : rec["service"],
+                "resource_id" : rec["resource_id"],
+                "cost" : rec["cost"],
+                "cpu_percent" : float(cpu),
+                "reason" : f"Low CPU usage ({float(cpu)}%) below {max_cpu}% threshold"
             })
+    return suggestions
+
+if __name__
