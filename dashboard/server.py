@@ -31,6 +31,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
         payload = get_dashboard_payload(provider = provider)
         self.send_json(payload, status = 200)
 
+    def do_options(self) -> None:
+        self.send_response(204)
+        
+
     def send_json(self, data : dict, status : int = 200) -> None:
         body = json.dumps(data).encode("utf-8")
         self.send_response(status)
@@ -52,4 +56,6 @@ def run_server(host : str = "127.0.0.1", port : int = 8000) -> None:
         print("\nServer stopped")
     finally:
         server.server_close()
-        
+
+if __name__ == "__main__":
+    run_server()
