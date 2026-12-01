@@ -25,3 +25,6 @@ async function loadDashboard() {
     }
 }
 
+function renderSummary(summary, forecast){
+    const byProvider = Object.entries
+}
