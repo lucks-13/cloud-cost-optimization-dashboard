@@ -11,4 +11,7 @@ def print_report() -> None:
     print(f"Total Spend : ${summary['total_cost']:.2f} ({summary['record_count']} records)")
     print(f"By Provider : {summary['by_provider']}")
     print("\n--- Idle Resource Alerts ---")
-    
+    if not idle:
+        print("None found")
+    for i in idle:
+        print(f"- [{i['provider'].upper()}] {item['']}")
