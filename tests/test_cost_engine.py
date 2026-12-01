@@ -1,0 +1,7 @@
+import unittest
+from dashboard.normalize import normalize_aws_record, normalize_azure_record,normalize_gcp_record
+from dashboard.loader import summarize_costs
+from dashboard.optimizer import find_idle_resources
+from dashboard.forecast import forecast_monthly_spend
+
+class TestCost
