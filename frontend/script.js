@@ -1,4 +1,4 @@
-const api_url = "http://127.0.0.1:8000/api/dashboard";
+const api_url = "http://127.0.0.1:8001/api/dashboard";
 const provideFilter = document.getElementById("providerFilter");
 const refreshBtn = document.getElementById("refreshBtn");
 const statusText = document.getElementById("statusText");
@@ -64,7 +64,7 @@ function renderRecords(records) {
                 <td>${r.region}</td>
                 <td>${r.date}</td>
                 <td>${r.cpu_percent ?? "-"}</td>
-                <td>${Number(r.cost).toFixed(2)}</td>
+                <td>$${Number(r.cost).toFixed(2)}</td>
             </tr>
             `
         ).join("");
