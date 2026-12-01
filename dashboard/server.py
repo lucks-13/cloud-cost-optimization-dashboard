@@ -23,8 +23,10 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
         "records" : records
     }
 
-def validate_api_record():
-    pass
+def validate_api_record(data : dict) -> dict:
+    if not isinstance(data, dict):
+        raise ValueError("Request body must be a JSON object")
+    provider = str(data.get())
 
 class DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
@@ -65,7 +67,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json({"error" : str(exc)}, status = 400)
             return
         save_records([record])
-        self.send_json({"sav"})
+        self.send_json({"saved" : record}, status = 201)
 
     def send_file(self, file_path : Path, content_type : str) -> None:
         if not file_path.exists():
