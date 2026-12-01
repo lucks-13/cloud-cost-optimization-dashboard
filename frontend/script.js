@@ -7,7 +7,7 @@ const idleList = document.getElementById("idleList");
 const recordsBody = document.getElementById("recordsBody");
 
 async function loadDashboard() {
-    const provider = provideFilter.ariaValueMax;
+    const provider = provideFilter.value;
     const url = provider ? `${api_url}?provider=${encodeURIComponent(provider)}` : api_url;
     statusText.textContent = "Loading...";
     try {
@@ -18,7 +18,7 @@ async function loadDashboard() {
         const data = await response.json();
         renderSummary(data.summary, data.forecast);
         renderIdle(data.idle_resources);
-        renderRecords(data.renderRecords);
+        renderRecords(data.records);
         statusText.textContent = "Ready";
     } catch (err) {
         statusText.textContent = `Error : ${err.message} (check server.py is running on port 8000)`;
@@ -36,7 +36,7 @@ function renderSummary(summary, forecast){
     
     summaryBox.innerHTML = `
     <p><strong>Total Spend : </strong> $${Number(summary.total_cost || 0).toFixed(2)} (${byProvider})</p>
-    <p><strong>Forecast ( 30 days ) : </strong> $${Number(forecast.projected_monthly_cost || 0).toFixed(2)} ( AVG daily : $${Number(forecast.avg_daily_cost || 0).toFixed(2)} across ${forecast.unique_day || 0} day(s))</p>
+    <p><strong>Forecast ( 30 days ) : </strong> $${Number(forecast.projected_monthly_cost || 0).toFixed(2)} ( AVG daily : $${Number(forecast.avg_daily_cost || 0).toFixed(2)} across ${forecast.unique_days || 0} day(s))</p>
     <p><strong>Total Records : </strong> ${summary.record_count || 0}</p>
     `;
 }
