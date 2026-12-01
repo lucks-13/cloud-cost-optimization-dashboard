@@ -7,4 +7,8 @@ def print_report() -> None:
     summary = summarize_costs(records)
     idle = find_idle_resources(records)
     forecast = forecast_monthly_spend(records)
-    print()
+    print("--- Cloud Cost Summary ---")
+    print(f"Total Spend : ${summary['total_cost']:.2f} ({summary['record_count']} records)")
+    print(f"By Provider : {summary['by_provider']}")
+    print("\n--- Idle Resource Alerts ---")
+    
