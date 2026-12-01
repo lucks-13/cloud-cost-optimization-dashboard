@@ -39,4 +39,14 @@ def normalize_gcp_record(row : dict) -> dict:
     service_info = row.get("service") or {}
     service = str(service_info.get("description") or "").strip()
     if not service:
-        raise ValueError("Service name ")
+        raise ValueError("Service name cannot be empty")
+    location_info = row.get("location") or {}
+    resource_info = row.get("resource") or {}
+    return {
+        "provider" : "gcp",
+        "service" : service,
+        "region" : str(location_info.get("region") or "global").strip(),
+        "date" : str(row["usage_start_time"])[:10],
+        "cost" : cost,
+        "resource_id"
+    }
