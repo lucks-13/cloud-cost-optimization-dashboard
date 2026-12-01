@@ -33,6 +33,15 @@ function renderSummary(summary, forecast){
     summaryBox.innerHTML = `
     <p><strong>Total Spend : </strong> $${Number(summary.total_cost || 0).toFixed(2)} (${byProvider})</p>
     <p><strong>Forecast ( 30 days ) : </strong> $${Number(forecast.projected_monthly_cost || 0).toFixed(2)} ( AVG daily : $${Number(forecast.avg_daily_cost || 0).toFixed(2)} across ${forecast.unique_day || 0} day(s))</p>
-    <p><strong>Total 
-    `
+    <p><strong>Total Records : </strong> ${summary.record_count || 0}</p>
+    `;
+}
+
+function renderIdle(items) {
+    if (!items || items.length === 0) {
+        idleList.innerHTML = "<li>No idle resources found.</li>";
+        return;
+    }
+    idleList.innerHTML = items
+        .map((item) => `<li>[${item.provider.toUpperCase()}]`)
 }
