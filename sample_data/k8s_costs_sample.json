@@ -1,0 +1,5 @@
+[
+  {
+    "cluster": "eks-prod-ind",
+    "namespace": "payments",
+    "pod": "checkout-api-7d9f8c6b5-x2k9p", "date": "2026-11-01", "cpu_cores": 0.4, "memory_gb": 1.5, "cost": 8.40}, {"cluster": "eks-prod-ind", "namespace": "payments", "pod": "ledger-worker-64b89c7d4-m4n2q", "date": "2026-11-01", "cpu_cores": 0.1, "memory_gb": 0.5, "cost": 3.20}, {"cluster": "eks-prod-ind", "namespace": "monitoring", "pod": "metrics-agent-99c7b5d8f-t7r1w", "date": "2026-11-01", "cpu_cores": 0.2, "memory_gb": 0.8, "cost": 2.60}]
