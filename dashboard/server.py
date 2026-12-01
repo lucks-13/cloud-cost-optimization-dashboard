@@ -20,4 +20,8 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
     }
 
 class DashboardHandler(BaseHTTPRequestHandler):
-    def do_get(self) -> 
+    def do_get(self) -> None:
+        parsed = urlparse(self.path)
+        if parsed.path != "/api/dashboard":
+            self.send_json({"error" : "Not found"}, status = 404)
+            return
