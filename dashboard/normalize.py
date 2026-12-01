@@ -29,5 +29,14 @@ def normalize_azure_record(row : dict) -> dict:
         "date" : str(row["Date"])[:10],
         "cost" : cost,
         "resource_id" : str(row.get("ResourceId") or "").strip(),
-        "cpu_percent" : 
+        "cpu_percent" : row.get("avg_cpu_percent")
     }
+
+def normalize_gcp_record(row : dict) -> dict:
+    cost = float(row["cost"])
+    if cost < 0:
+        raise ValueError("Cost cannot be negative")
+    service_info = row.get("service") or {}
+    service = str(service_info.get("description") or "").strip()
+    if not service:
+        raise ValueError("Service name ")
