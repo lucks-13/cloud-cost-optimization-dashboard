@@ -31,4 +31,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
         payload = get_dashboard_payload(provider = provider)
         self.send_json(payload, status = 200)
 
-    def send_json(self)
+    def send_json(self, data : dict, status : int = 200) -> None:
+        body = json.dumps(data).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type")
+        self.send_header("")
+        self.send_header("")
