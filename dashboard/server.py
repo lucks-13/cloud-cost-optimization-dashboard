@@ -26,7 +26,11 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
 def validate_api_record(data : dict) -> dict:
     if not isinstance(data, dict):
         raise ValueError("Request body must be a JSON object")
-    provider = str(data.get())
+    provider = str(data.get("provider", "")).strip().lower()
+    if provider not in {"aws", "azure", "gcp"}:
+        raise ValueError("Provider must be aws, azure or gcp")
+    service = str(data.get("service", "")).strip()
+    if 
 
 class DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
