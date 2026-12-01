@@ -16,6 +16,11 @@ async function loadDashboard() {
             throw new Error(`HTTP ${response.status}`);
         }
         const data = await response.json();
-        re
+        renderSummary(data.summary, data.forecast);
+        renderIdle(data.idle_resources);
+        renderRecords(data.renderRecords);
+        statusText.textContent = "Ready";
+    } catch (err) {
+        
     }
 }
