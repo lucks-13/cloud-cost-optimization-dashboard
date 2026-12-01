@@ -21,6 +21,6 @@ async function loadDashboard() {
         renderRecords(data.renderRecords);
         statusText.textContent = "Ready";
     } catch (err) {
-        
+        statusText.textContent = `Error : ${err.message} (check server.py is running on port 8000)`
     }
 }
