@@ -27,5 +27,12 @@ def save_records(records : list[dict], db_path : Path = default_db) -> int:
     rows = [(rec["provider"], rec["service"], rec["region"], rec["date"], rec["cost"], rec.get("resource_id", ""), rec.get("cpu_percent")) for rec in records]
     with sqlite3.connect(db_path) as conn:
         conn.executemany(
-            
+            """
+            INSERT INTO cost_records (provider, service, region, date, cost, resource_id, cpu_percent)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            rows
         )
+    return len(rows)
+
+if 
