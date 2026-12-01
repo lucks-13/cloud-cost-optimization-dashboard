@@ -43,4 +43,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def log_message(self, format : str, *args) -> None:
         return
 
-def run_server()
+def run_server(host : str = "127.0.0.1", port : int = 8000) -> None:
+    server = ThreadingHTTPServer((host, port), DashboardHandler)
+    print(f"Running API at http://{host}:{port}/api/dashboard ( Ctrl + C to stop )")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nServer stopped")
+    finally:
+        server.server_close()
+        
