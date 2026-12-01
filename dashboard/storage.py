@@ -35,4 +35,7 @@ def save_records(records : list[dict], db_path : Path = default_db) -> int:
         )
     return len(rows)
 
-if 
+if __name__ == "__main__":
+    loaded = load_normalized_costs()
+    inserted = save_records(loaded)
+    print(f"Saved {inserted} records to {default_db}")
