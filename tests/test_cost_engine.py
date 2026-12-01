@@ -1,4 +1,11 @@
+import sys
 import unittest
+from pathlib import Path
+
+root_dir = Path(__file__).resolve().parent.parent
+if str(root_dir / "dashboard") not in sys.path:
+    sys.path.insert(0, str(root_dir / "dashboard"))
+
 from dashboard.normalize import normalize_aws_record, normalize_azure_record,normalize_gcp_record
 from dashboard.loader import summarize_costs
 from dashboard.optimizer import find_idle_resources
@@ -11,7 +18,8 @@ class TestCostEngine(unittest.TestCase):
                 "product_code" : "AmazonEC2",
                 "line_item_usage_start_date" : "2026-11-01T00:00:00Z",
                 "line_item_unblended_cost" : -5.0
-            })
+            }),
+    
     def test_normalize_three_clouds(self):
         aws = normalize_aws_record({
             "product_code" : "AmazonEC2",
