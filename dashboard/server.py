@@ -34,8 +34,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json(payload, status = 200)
             return
         if parsed.path in ('/', '/index.html'):
-            self.send_file(f_dir / "index.html", "text/html; charset=utf-8")
+            self.send_file(f_dir / "index.html", "text/html; charset = utf-8")
             return
+        if parsed.path == "/script.js":
+            self.send_file(f_dir / "script.js", "appkication/javascript; charset = utf-8")
+            return
+        self.send_json({"error" : "Not found"}, status = 404)
 
     def do_options(self) -> None:
         self.send_response(204)
@@ -43,6 +47,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
+
+    def send_file(self, file_path : Path)
 
     def send_json(self, data : dict, status : int = 200) -> None:
         body = json.dumps(data).encode("utf-8")
