@@ -12,4 +12,12 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
     if not records and not provider:
         save_records(load_normalized_costs())
         records = fetch_records()
-    return 
+    return {
+        "summary" : summarize_costs(records),
+        "idle_resources" : find_idle_resources(records),
+        "forecast" : forecast_monthly_spend(records),
+        "records" : records
+    }
+
+class DashboardHandler(BaseHTTPRequestHandler):
+    def do_get(self) -> 
