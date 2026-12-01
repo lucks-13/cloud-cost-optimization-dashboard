@@ -30,7 +30,11 @@ def validate_api_record(data : dict) -> dict:
     if provider not in {"aws", "azure", "gcp"}:
         raise ValueError("Provider must be aws, azure or gcp")
     service = str(data.get("service", "")).strip()
-    if 
+    if not service:
+        raise ValueError("Service name is required")
+    region = str(data.get("region") or "global").strip()
+    date_str = str(data.get("date", "")).strip()
+    if len(date_str) != 10 or date_str[4] != "-" or date_str[7] != "-"
 
 class DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
