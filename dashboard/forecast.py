@@ -13,4 +13,14 @@ def forecast_monthly_spend(records : list[dict], days_in_month : int = 30) -> di
         by_day[day] = round(by_day.get(day, 0.0) + rec["cost"], 2)
     total_observed = sum(by_day.values())
     unique_days = len(by_day)
-    avg_daily = round
+    avg_daily = round(total_observed / unique_days, 2)
+    projected = round(avg_daily * days_in_month, 2)
+    return {
+        "unique_days" : unique_days,
+        "avg_daily_cost" : avg_daily,
+        "projected_monthly_cost" : projected
+    }
+
+if __name__ == "__main__":
+    records = load_normalized_costs()
+    print("Forecast : ", forecast_monthly_spend(records))
