@@ -6,4 +6,4 @@ base_dir = Path(__file__).resolve().parent.parent
 sample_dir = base_dir / "sample_data"
 
 def load_json(file_path : Path) -> list[dict]:
-    
+    with file_path.open
