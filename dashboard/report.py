@@ -16,7 +16,7 @@ def print_report() -> None:
     for i in idle:
         print(f"- [{i['provider'].upper()}] {i['service']} (${i['cost']:.2f}) -> {i['reason']}")
     print("\n--- Monthly Forecast ---")
-    print(f"Observed Days : {forecast['unique_days']} | Avg Daily : $")
+    print(f"Observed Days : {forecast['unique_days']} | Avg Daily : ${forecast['avg_daily_cost']:.2f} | Projected ( 30 days ) : ${forecast['projected_monthly_cost']:.2f}")
 
 if __name__ == "__main__":
     print_report()
