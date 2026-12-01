@@ -1,10 +1,14 @@
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from forecast import forecast_monthly_spend
 from loader import load_normalized_costs, summarize_costs
 from optimizer import find_idle_resources
 from storage import fetch_records, init_db, save_records
+
+base_dir = Path(__file__).resolve().parent.parent
+f_dir = base_dir / "frontend"
 
 def get_dashboard_payload(provider : str | None = None) -> dict:
     init_db()
