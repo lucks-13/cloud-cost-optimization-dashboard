@@ -24,7 +24,7 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
     }
 
 class DashboardHandler(BaseHTTPRequestHandler):
-    def do_get(self) -> None:
+    def do_GET(self) -> None:
         parsed = urlparse(self.path)
         if parsed.path == "/api/dashboard":
             query = parse_qs(parsed.query)
@@ -34,14 +34,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json(payload, status = 200)
             return
         if parsed.path in ('/', '/index.html'):
-            self.send_file(f_dir / "index.html", "text/html; charset = utf-8")
+            self.send_file(f_dir / "index.html", "text/html; charset=utf-8")
             return
         if parsed.path == "/script.js":
             self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
             return
         self.send_json({"error" : "Not found"}, status = 404)
 
-    def do_options(self) -> None:
+    def do_OPTIONS(self) -> None:
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
@@ -63,7 +63,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def send_json(self, data : dict, status : int = 200) -> None:
         body = json.dumps(data).encode("utf-8")
         self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset = utf-8")
+        self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -72,7 +72,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def log_message(self, format : str, *args) -> None:
         return
 
-def run_server(host : str = "127.0.0.1", port : int = 8000) -> None:
+def run_server(host : str = "127.0.0.1", port : int = 8050) -> None:
     server = ThreadingHTTPServer((host, port), DashboardHandler)
     print(f"Running API at http://{host}:{port}/api/dashboard ( Ctrl + C to stop )")
     try:
