@@ -56,7 +56,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if parsed.path != "/api/records":
             self.send_json({"error" : "Not found"}, status = 404)
             return
-        length = int(self.headers.get("Con"))
+        length = int(self.headers.get("Content-Length", "0"))
+        raw_body = self.rfile.read(length)
+        try:
+            payload = json.loads(raw_body.decode("utf-8"))
+            record = validate_api_record(payload)
+        except (ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+            self.send_json({"error" : str(exc)}, status = 400)
+            return
+        save_records([record])
+        self.send_json({"sav"})
 
     def send_file(self, file_path : Path, content_type : str) -> None:
         if not file_path.exists():
