@@ -10,5 +10,12 @@ class TestCostEngine(unittest.TestCase):
             normalize_aws_record({
                 "product_code" : "AmazonEC2",
                 "line_item_usage_start_date" : "2026-11-01T00:00:00Z"
-                "line_item_unblended_"
+                "line_item_unblended_cost" : -5.0
             })
+    def test_normalize_three_clouds(self):
+        aws = normalize_aws_record({
+            "product_code" : "AmazonEC2",
+            "product_region" : "ap-south-1",
+            "line_item_usage_start_date" : "2026-11-01T00:00:00Z",
+            "lin"
+        })
