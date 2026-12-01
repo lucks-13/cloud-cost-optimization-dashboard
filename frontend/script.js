@@ -28,7 +28,16 @@ async function loadDashboard() {
 
 const addRecordForm = document.getElementById("addRecordForm");
 const formStatus = document.getElementById("formStatus");
-addRecordForm.addEventListener("submit", )
+addRecordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    formStatus.textContent = "Saving...";
+    const cpuVal = document.getElementById("recCpu").value;
+    const payload = {
+        provider : document.getElementById("recProvider").value,
+        service : document.getElementById("rec")
+    };
+
+});
 
 function api_url_safe(base) {
     return base;
