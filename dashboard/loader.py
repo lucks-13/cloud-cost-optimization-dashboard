@@ -15,4 +15,13 @@ def load_json(file_path : Path) -> list[dict]:
 def load_normalized_costs(sample_dir : Path = sample_dir) -> list[dict]:
     records : list[dict] = []
     for i in load_json(sample_dir / "aws_cur_sample.json"):
-        
+        records.append(normalize_aws_record(i))
+    for i in load_json(sample_dir / "azure_cost_sample.json"):
+        records.append(normalize_azure_record(i))
+    for i in load_json(sample_dir / "gcp_billing_sample.json"):
+        records.append(normalize_gcp_record(i))
+    return records
+
+def summarize_costs(records : list[dict]) -> dict:
+    total_cost = 0.0
+    by_
