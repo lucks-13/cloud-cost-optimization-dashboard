@@ -25,6 +25,10 @@ async function loadDashboard() {
     }
 }
 
+function api_url_safe(base) {
+    return base;
+}
+
 function renderSummary(summary, forecast){
     const byProvider = Object.entries(summary.by_provider || {})
         .map(([cloud, amt]) => `${cloud.toUpperCase()} : $${Number(amt).toFixed(2)}`)
