@@ -6,4 +6,12 @@ base_dir = Path(__file__).resolve().parent.parent
 default_db = base_dir / "cost_data.db"
 
 def init_db(db_path : Path = default_db) -> None:
-    
+    with sqlite3.connect(db_path) as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS cost_records (
+                id INTEGER PRIMARY
+            
+            )
+            """
+        )
