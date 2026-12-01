@@ -2,4 +2,11 @@ const api_url = "http://127.0.0.1:8000/api/dashboard";
 const provideFilter = document.getElementById("providerFilter");
 const refreshBtn = document.getElementById("refreshBtn");
 const statusText = document.getElementById("statusText");
-const summaryBox = 
+const summaryBox = document.getElementById("summaryBox");
+const idleList = document.getElementById("idleList");
+const recordsBody = document.getElementById("recordsBody");
+
+async function loadDashboard() {
+    const provider = provideFilter.ariaValueMax;
+    const url = provider ? `${api_url}?provider=$`
+}
