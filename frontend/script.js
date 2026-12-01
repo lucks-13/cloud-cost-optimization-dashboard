@@ -28,30 +28,36 @@ async function loadDashboard() {
 
 const addRecordForm = document.getElementById("addRecordForm");
 const formStatus = document.getElementById("formStatus");
+
 addRecordForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     formStatus.textContent = "Saving...";
     const cpuVal = document.getElementById("recCpu").value;
     const payload = {
-        provider : document.getElementById("recProvider").value,
-        service : document.getElementById("recService").value,
-        region : document.getElementById("recRegion").value,
-        date : Number(document.getElementById("recCost").value)
+        provider: document.getElementById("recProvider").value,
+        service: document.getElementById("recService").value,
+        region: document.getElementById("recRegion").value,
+        date: document.getElementById("recDate").value,
+        cpu_percent: cpuVal === "" ? null : Number(cpuVal),
+        cost: Number(document.getElementById("recCost").value),
     };
     try {
         const rec = await fetch("http://127.0.0.1:8050/api/records", {
-            method : "POST",
-            header : { "Content-Type" : "application/json" },
-            body : JSON.stringify(payload)
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
         });
-        const body = await resizeBy.json();
-        if (!resizeBy.ok) {
-            throw new Error(body.error || `HTTP ${resizeBy.status}`);
+        const body = await rec.json();
+        if (!rec.ok) {
+            throw new Error(body.error || `HTTP ${rec.status}`);
         }
         formStatus.textContent = "Saved!";
-        addRecordForm.requestFullscreen();
+        addRecordForm.reset();
         document.getElementById("recRegion").value = "ap-south-1";
         document.getElementById("recDate").value = "2026-11-02";
+        await loadDashboard();
+    } catch (err) {
+        formStatus.textContent = `Save failed: ${err.message}`;
     }
 });
 
