@@ -34,9 +34,15 @@ addRecordForm.addEventListener("submit", async (event) => {
     const cpuVal = document.getElementById("recCpu").value;
     const payload = {
         provider : document.getElementById("recProvider").value,
-        service : document.getElementById("rec")
+        service : document.getElementById("recService").value,
+        region : document.getElementById("recRegion").value,
+        date : Number(document.getElementById("recCost").value)
     };
-
+    try {
+        const rec = await fetch("http://127.0.0.1:8050/api/records", {
+            method
+        })
+    }
 });
 
 function api_url_safe(base) {
