@@ -1,4 +1,4 @@
-const api_url = "/api/dashboard";
+const api_url = "http://127.0.0.1:3000/api/dashboard";
 const provideFilter = document.getElementById("providerFilter");
 const refreshBtn = document.getElementById("refreshBtn");
 const statusText = document.getElementById("statusText");
@@ -21,7 +21,8 @@ async function loadDashboard() {
         renderRecords(data.records);
         statusText.textContent = "Ready";
     } catch (err) {
-        statusText.textContent = `Error : ${err.message} (check server.py is running on port 8000)`;
+        statusText.textContent =
+            `Error: ${err.message} (check server.py is running on port 8050)`;
     }
 }
 
