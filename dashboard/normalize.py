@@ -48,5 +48,6 @@ def normalize_gcp_record(row : dict) -> dict:
         "region" : str(location_info.get("region") or "global").strip(),
         "date" : str(row["usage_start_time"])[:10],
         "cost" : cost,
-        "resource_id"
+        "resource_id" : str(resource_info.get("name") or "").strip(),
+        "cpu_percent" : row.get("avg_cpu_percent")
     }
