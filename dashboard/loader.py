@@ -24,4 +24,14 @@ def load_normalized_costs(sample_dir : Path = sample_dir) -> list[dict]:
 
 def summarize_costs(records : list[dict]) -> dict:
     total_cost = 0.0
-    by_
+    by_provider : dict[str, float] = {}
+    for rec in records:
+        cost = rec["cost"]
+        provider = rec["provider"]
+        total_cost += cost
+        by_provider[provider] = round(by_provider.get(provider, 0.0) + cost, 2)
+    return {
+        "total_cost" : round(total_cost, 2),
+        "by_provider" : by_provider,
+        "record_count" : len(records)
+    }
