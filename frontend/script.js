@@ -48,6 +48,18 @@ function renderIdle(items) {
 
 function renderRecords(records) {
     if (!records || records.length === 0){
-        recordsBody.innerHTML = ``;
+        recordsBody.innerHTML = `<tr><td colspan = "6">No records found.</td></tr>`;
+        return;
     }
+    recordsBody.innerHTML = records
+        .map(
+            (r) => `
+            <tr>
+                <td>${r.provider.toUpperCase()}</td>
+                <td>${r.service}</td>
+                <td>${r.region}</td>
+                <td>${r.date}</td>
+                <td>$
+            `
+        )
 }
