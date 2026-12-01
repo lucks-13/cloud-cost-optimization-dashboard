@@ -44,7 +44,11 @@ def validate_api_record(data : dict) -> dict:
     return {
         "provider" : provider,
         "service" : service,
-        "region"
+        "region" : region,
+        "date" : date_str,
+        "cost" : cost,
+        "resource_id" : str(data.get("resource_id") or "").strip(),
+        "cpu_percent" : cpu_percent
     }
 
 class DashboardHandler(BaseHTTPRequestHandler):
