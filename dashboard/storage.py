@@ -40,9 +40,13 @@ def fetch_records(db_path : Path = default_db, provider : str | None = None) -> 
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
         if provider:
-            rows = conn.execute("SELECT * FROM cost_records WHERE provider = ? ORDER BY id", (provider.strip().lower())).
+            rows = conn.execute("SELECT * FROM cost_records WHERE provider = ? ORDER BY id", (provider.strip().lower())).fetchall()
+        else:
+            rows = conn.execute("SELECT * FROM cost_records ORDER BY id").fetchall()
+    return [dict(i) for i in rows]
 
 if __name__ == "__main__":
     loaded = load_normalized_costs()
     inserted = save_records(loaded)
     print(f"Saved {inserted} records to {default_db}")
+    print("AWS rows in DB : ", len(fetch_records(provider = "aws")))
