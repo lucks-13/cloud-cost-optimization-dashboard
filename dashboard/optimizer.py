@@ -1,3 +1,11 @@
 from loader import load_normalized_costs
 
-def find_idle_resources(records : list[dict])
+def find_idle_resources(records : list[dict], max_cpu : float = 10.0) -> list[dict]:
+    suggestions : list[dict] = []
+    for rec in records:
+        cpu = rec.get("cpu_percent")
+        if cpu is not None and float(cpu) < max_cpu and rec["cost"] > 0:
+            suggestions.append({
+                "provider" : rec["provider"],
+                "service" : rec["service"]
+            })
