@@ -8,7 +8,14 @@
 <body>
     <h1>Cloud Cost Optimization Dashboard</h1>
     <div>
-        <
+        <label for="providerFilter">Cloud Provider : </label>
+        <select id="providerFilter">
+            <option value="">All Clouds</option>
+            <option value="aws">AWS</option>
+            <option value="azure">Azure</option>
+            <option value="gcp">GCP</option>
+        </select>
+        <button id="refreshBtn" type="button"></button>
     </div>
 </body>
 </html>
