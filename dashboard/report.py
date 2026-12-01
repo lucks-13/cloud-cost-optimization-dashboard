@@ -14,4 +14,9 @@ def print_report() -> None:
     if not idle:
         print("None found")
     for i in idle:
-        print(f"- [{i['provider'].upper()}] {item['']}")
+        print(f"- [{i['provider'].upper()}] {i['service']} (${i['cost']:.2f}) -> {i['reason']}")
+    print("\n--- Monthly Forecast ---")
+    print(f"Observed Days : {forecast['unique_days']} | Avg Daily : $")
+
+if __name__ == "__main__":
+    print_report()
