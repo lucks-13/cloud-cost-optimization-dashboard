@@ -8,5 +8,14 @@ const recordsBody = document.getElementById("recordsBody");
 
 async function loadDashboard() {
     const provider = provideFilter.ariaValueMax;
-    const url = provider ? `${api_url}?provider=$`
+    const url = provider ? `${api_url}?provider=${encodeURIComponent(provider)}` : api_url;
+    statusText.textContent = "Loading...";
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        re
+    }
 }
