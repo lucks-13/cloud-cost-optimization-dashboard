@@ -10,8 +10,22 @@ def init_db(db_path : Path = default_db) -> None:
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS cost_records (
-                id INTEGER PRIMARY
-            
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                provider TEXT NOT NULL,
+                service TEXT NOT NULL,
+                region TEXT NOT NULL,
+                date TEXT NOT NULL,
+                cost REAL NOT NULL,
+                resource_id TEXT,
+                cpu_percent REAL
             )
             """
         )
+
+def save_records(records : list[dict], db_path : Path = default_db) -> int:
+    init_db(db_path)
+    rows = [
+        (
+            
+        )
+    ]
