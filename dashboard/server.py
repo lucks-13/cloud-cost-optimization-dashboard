@@ -33,7 +33,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
     def do_options(self) -> None:
         self.send_response(204)
-        
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
 
     def send_json(self, data : dict, status : int = 200) -> None:
         body = json.dumps(data).encode("utf-8")
