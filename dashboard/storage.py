@@ -37,7 +37,10 @@ def save_records(records : list[dict], db_path : Path = default_db) -> int:
 
 def fetch_records(db_path : Path = default_db, provider : str | None = None) -> list[dict]:
     init_db(db_path)
-    with sqlite3.connect(db_path) as 
+    with sqlite3.connect(db_path) as conn:
+        conn.row_factory = sqlite3.Row
+        if provider:
+            rows = conn.execute("SELECT * FROM cost_records WHERE provider = ? ORDER BY id", (provider.strip().lower())).
 
 if __name__ == "__main__":
     loaded = load_normalized_costs()
