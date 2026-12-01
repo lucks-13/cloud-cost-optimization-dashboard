@@ -40,7 +40,7 @@ def fetch_records(db_path : Path = default_db, provider : str | None = None) -> 
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
         if provider:
-            rows = conn.execute("SELECT * FROM cost_records WHERE provider = ? ORDER BY id", (provider.strip().lower())).fetchall()
+            rows = conn.execute("SELECT * FROM cost_records WHERE provider = ? ORDER BY id", (provider.strip().lower(), )).fetchall()
         else:
             rows = conn.execute("SELECT * FROM cost_records ORDER BY id").fetchall()
     return [dict(i) for i in rows]
