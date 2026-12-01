@@ -9,5 +9,9 @@ def normalize_aws_record(row : dict) -> dict:
         "provider" : "aws",
         "service" : service,
         "region" : str(row.get("product_region") or "global").strip(),
-        ""
+        "date" : str(row["line_item_usage_start_date"])[:10],
+        "cost" : cost,
+        "resource_id" : str(row.get("line_item_resource_id") or "").strip(),
+        "cpu_percent" : row.get("avg_cpu_percent")
     }
+
