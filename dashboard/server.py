@@ -26,14 +26,16 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
 class DashboardHandler(BaseHTTPRequestHandler):
     def do_get(self) -> None:
         parsed = urlparse(self.path)
-        if parsed.path != "/api/dashboard":
-            self.send_json({"error" : "Not found"}, status = 404)
+        if parsed.path == "/api/dashboard":
+            query = parse_qs(parsed.query)
+            provider_list = query.get("provider")
+            provider = provider_list[0] if provider_list else None
+            payload = get_dashboard_payload(provider = provider)
+            self.send_json(payload, status = 200)
             return
-        query = parse_qs(parsed.query)
-        provider_list = query.get("provider")
-        provider = provider_list[0] if provider_list else None
-        payload = get_dashboard_payload(provider = provider)
-        self.send_json(payload, status = 200)
+        if parsed.path in ('/', '/index.html'):
+            self.send_file(f_dir / "index.html", "text/html; charset=utf-8")
+            return
 
     def do_options(self) -> None:
         self.send_response(204)
