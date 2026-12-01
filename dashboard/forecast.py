@@ -10,4 +10,7 @@ def forecast_monthly_spend(records : list[dict], days_in_month : int = 30) -> di
     by_day : dict[str, float] = {}
     for rec in records:
         day = rec["date"]
-        by_day[day] = 
+        by_day[day] = round(by_day.get(day, 0.0) + rec["cost"], 2)
+    total_observed = sum(by_day.values())
+    unique_days = len(by_day)
+    avg_daily = round
