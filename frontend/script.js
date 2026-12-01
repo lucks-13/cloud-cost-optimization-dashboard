@@ -44,7 +44,14 @@ addRecordForm.addEventListener("submit", async (event) => {
             header : { "Content-Type" : "application/json" },
             body : JSON.stringify(payload)
         });
-        const body = 
+        const body = await resizeBy.json();
+        if (!resizeBy.ok) {
+            throw new Error(body.error || `HTTP ${resizeBy.status}`);
+        }
+        formStatus.textContent = "Saved!";
+        addRecordForm.requestFullscreen();
+        document.getElementById("recRegion").value = "ap-south-1";
+        document.getElementById("recDate").value = "2026-11-02";
     }
 });
 
