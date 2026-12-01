@@ -40,8 +40,11 @@ addRecordForm.addEventListener("submit", async (event) => {
     };
     try {
         const rec = await fetch("http://127.0.0.1:8050/api/records", {
-            method
-        })
+            method : "POST",
+            header : { "Content-Type" : "application/json" },
+            body : JSON.stringify(payload)
+        });
+        const body = 
     }
 });
 
