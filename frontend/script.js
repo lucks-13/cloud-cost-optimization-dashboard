@@ -59,7 +59,13 @@ function renderRecords(records) {
                 <td>${r.service}</td>
                 <td>${r.region}</td>
                 <td>${r.date}</td>
-                <td>$
+                <td>${r.cpu_percent ?? "-"}</td>
+                <td>${Number(r.cost).toFixed(2)}</td>
+            </tr>
             `
-        )
+        ).join("");
 }
+
+provideFilter.addEventListener("change", loadDashboard);
+refreshBtn.addEventListener("click", loadDashboard);
+loadDashboard();
