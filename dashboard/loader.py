@@ -35,3 +35,8 @@ def summarize_costs(records : list[dict]) -> dict:
         "by_provider" : by_provider,
         "record_count" : len(records)
     }
+
+if __name__ == "__main__":
+    all_records = load_normalized_costs()
+    summary = summarize_costs(all_records)
+    print("Summary : ", summary)
