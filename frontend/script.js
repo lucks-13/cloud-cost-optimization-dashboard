@@ -26,7 +26,9 @@ async function loadDashboard() {
     }
 }
 
-const addRecordForm = document.
+const addRecordForm = document.getElementById("addRecordForm");
+const formStatus = document.getElementById("formStatus");
+addRecordForm.addEventListener("submit", )
 
 function api_url_safe(base) {
     return base;
