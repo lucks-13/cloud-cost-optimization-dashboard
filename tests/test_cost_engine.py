@@ -9,7 +9,7 @@ class TestCostEngine(unittest.TestCase):
         with self.assertRaises(ValueError):
             normalize_aws_record({
                 "product_code" : "AmazonEC2",
-                "line_item_usage_start_date" : "2026-11-01T00:00:00Z"
+                "line_item_usage_start_date" : "2026-11-01T00:00:00Z",
                 "line_item_unblended_cost" : -5.0
             })
     def test_normalize_three_clouds(self):
@@ -40,4 +40,10 @@ class TestCostEngine(unittest.TestCase):
         idle = find_idle_resources(records, max_cpu = 10.0)
         self.assertEqual(len(idle), 1)
         self.assertEqual(idle[0]["provider"], "aws")
-        forcast = forecast_monthly_spend(records, )
+        forcast = forecast_monthly_spend(records, days_in_month = 30)
+        self.assertEqual(forcast["unique_days"], 2)
+        self.assertEqual(forcast["avg_daily_cost"], 15.0)
+        self.assertEqual(forcast["projected_monthly_cost"], 450.0)
+
+if __name__ == "__main__":
+    unittest.main()
