@@ -1,4 +1,4 @@
-const api_url = "http://127.0.0.1:3000/api/dashboard";
+const api_url = "http://127.0.0.1:8050/api/dashboard";
 const provideFilter = document.getElementById("providerFilter");
 const refreshBtn = document.getElementById("refreshBtn");
 const statusText = document.getElementById("statusText");
