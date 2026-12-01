@@ -26,6 +26,8 @@ async function loadDashboard() {
     }
 }
 
+const addRecordForm = document.
+
 function api_url_safe(base) {
     return base;
 }
