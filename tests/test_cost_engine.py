@@ -34,23 +34,14 @@ class TestCostEngine(unittest.TestCase):
                 "ResourceLocation" : "eastus",
                 "Date" : "2026-11-01",
                 "Cost" : 5.0
-        })
-
-        ]
-    
-    def test_normalize_three_clouds(self):
-        aws = normalize_aws_record({
-            
-        })
-        az = 
-        gcp = normalize_gcp_record({
-            "service" : {"description" : "Compute Engine"},
-            "location" : {"region" : "asia-south1"},
-            "usage_start_time" : "2026-11-01T00:00:00Z",
-            "cost" : 15.0,
-            "avg_cpu_percent" : 80.0
-        })
-        records = [aws, az, gcp]
+            }),
+            normalize_gcp_record({
+                "service" : {"description" : "Compute Engine"},
+                "location" : {"region" : "asia-south1"},
+                "usage_start_time" : "2026-11-01T00:00:00Z",
+                "cost" : 15.0,
+                "avg_cpu_percent" : 80.0
+            })]
         summary = summarize_costs(records)
         self.assertEqual(summary["total_cost"], 30.0)
         self.assertEqual(summary["record_count"], 3)
@@ -58,9 +49,9 @@ class TestCostEngine(unittest.TestCase):
         self.assertEqual(len(idle), 1)
         self.assertEqual(idle[0]["provider"], "aws")
         forcast = forecast_monthly_spend(records, days_in_month = 30)
-        self.assertEqual(forcast["unique_days"], 2)
-        self.assertEqual(forcast["avg_daily_cost"], 15.0)
-        self.assertEqual(forcast["projected_monthly_cost"], 450.0)
+        self.assertEqual(forcast["unique_days"], 1)
+        self.assertEqual(forcast["avg_daily_cost"], 30.0)
+        self.assertEqual(forcast["projected_monthly_cost"], 900.0)
 
 if __name__ == "__main__":
     unittest.main()
