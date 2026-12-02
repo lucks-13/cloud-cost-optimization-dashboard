@@ -24,6 +24,7 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
         "forecast" : forecast_monthly_spend(records),
         "anomalies" : detect_spend_anomalies(records),
         "k8s_summary" : summarize_k8s_costs(k8s_pods),
+        "rightsizing" : rec_sizing(records),
         "records" : records
     }
 
@@ -68,6 +69,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if parsed.path in ('/', '/index.html'):
             self.send_file(f_dir / "index.html", "text/html; charset=utf-8")
             return
+        if provider.path == "/health":
+            
         if parsed.path == "/script.js":
             self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
             return

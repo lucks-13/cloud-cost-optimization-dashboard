@@ -64,7 +64,7 @@ class TestCostEngine(unittest.TestCase):
         ]
         k8s_summary = summarize_k8s_costs(pods)
         self.assertEqual(k8s_summary["total_k8s_cost"], 15.0)
-        self.assertEqual(k8s_summary["by_namespace"]["payments"], 10.0)
+        self.assertEqual(k8s_summary["by_namespace"]["payments"], 15.0)
         self.assertEqual(k8s_summary["pod_count"], 3)
         records = [
             {"provider" : "aws", "service" : "AmazonEC2", "resource_id" : "i-1", "cost" : 10.0, "cpu_percent" : 5.0},

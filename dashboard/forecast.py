@@ -27,7 +27,7 @@ def detect_spend_anomalies(records : list[dict], spike_multiplier : float = 1.5)
     by_day : dict[str, float] = {}
     for rec in records:
         day = rec["date"]
-        by_day[day] = round(by_day(day, 0.0) + float(rec["cost"]), 2)
+        by_day[day] = round(by_day.get(day, 0.0) + float(rec["cost"]), 2)
     if len(by_day) < 2:
         return []
     avg_daily = sum(by_day.values()) / len(by_day)
