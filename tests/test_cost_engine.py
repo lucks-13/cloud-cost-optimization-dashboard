@@ -140,7 +140,7 @@ class TestCostEngine(unittest.TestCase):
                 headers = {"Content-Type" : "application/json"},
                 method = "POST"
             )
-            with 
+            with urlopen(req, ti)
 
 if __name__ == "__main__":
     unittest.main()
