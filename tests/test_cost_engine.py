@@ -130,8 +130,17 @@ class TestCostEngine(unittest.TestCase):
                 "provider" : "aws",
                 "service" : "AmazonEC2",
                 "region" : "ap-south-1",
-                "date" : "2026-11-02"
+                "date" : "2026-11-02",
+                "cpu_percent" : 12.5,
+                "cost" : 9.50
             }).encode("utf-8")
+            req = Request(
+                f"http://127.0.0.1:{port}/api/records",
+                data = valid_payload,
+                headers = {"Content-Type" : "application/json"},
+                method = "POST"
+            )
+            with 
 
 if __name__ == "__main__":
     unittest.main()
