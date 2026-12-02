@@ -110,7 +110,14 @@ class TestCostEngine(unittest.TestCase):
             with urlopen(f"http://127.0.0.1:{port}/api/export.csv", timeout = 5) as resp:
                 self.assertEqual(resp.status, 200)
                 text = resp.read().decode("utf-8")
-                lines = [line.strip() for line in text.strip]
+                lines = [line.strip() for line in text.strip().splitlines()]
+                self.assertGreaterEqual(len(lines), 2)
+                self.assertIn("provider", lines[0])
+                self.assertIn("cost", lines[0])
+        finally:
+            server.shutdown()
+            server.server_close()
+            gc.collect()
 
 if __name__ == "__main__":
     unittest.main()
