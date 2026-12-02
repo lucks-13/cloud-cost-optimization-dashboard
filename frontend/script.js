@@ -118,8 +118,10 @@ function renderAnomalies(items) {
         return;
     }
     anomalyList.innerHTML = items
-        .map((a) => )
+        .map((a) => `<li>${a.date} ($${Number(a.avg_daily_cost).toFixed(2)}) - ${a.reason}</li>`).join("");
 }
+
+function renderK8s(k8s)
 
 provideFilter.addEventListener("change", loadDashboard);
 refreshBtn.addEventListener("click", loadDashboard);
