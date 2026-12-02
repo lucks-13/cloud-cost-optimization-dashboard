@@ -21,6 +21,8 @@ def forecast_monthly_spend(records : list[dict], days_in_month : int = 30) -> di
         "projected_monthly_cost" : projected
     }
 
+def detect_spend_anomali
+
 if __name__ == "__main__":
     records = load_normalized_costs()
     print("Forecast : ", forecast_monthly_spend(records))

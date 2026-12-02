@@ -28,8 +28,9 @@ def rec_sizing(records : list[dict], target_max_cpu : float = 25.0, savings_rati
                 "cost" : rec["cost"],
                 "cpu_percent" : float(cpu),
                 "estimated_monthly_savings" : monthly_savings,
-                "recommandation" : f"Downsize instance tier ( avg CPU {float(cpu)}% below  )"
+                "recommandation" : f"Downsize instance tier ( avg CPU {float(cpu)}% below {target_max_cpu}% )"
             })
+    return suggestions
 
 if __name__ == "__main__":
     records = load_normalized_costs()
