@@ -179,7 +179,13 @@ class TestCostEngine(unittest.TestCase):
                 self.assertEqual(resp.status, 200)
                 metrics_text = resp.read().decode("utf-8")
                 self.assertIn("cloud_cost_total_usd", metrics_text)
-                self.assertIn("k8s_cost_total_usd")
+                self.assertIn("k8s_cost_total_usd", metrics_text)
+        finally:
+            server.shutdown()
+            server.server_close()
+            gc.collect()
+
+    def test_da
 
 if __name__ == "__main__":
     unittest.main()
