@@ -11,4 +11,10 @@ def load_k8s_costs(k8s_sample_dir : Path = sample_dir) -> list[dict]:
         namespace = str(row.get("namespace") or "default").strip()
         pod_name = str(row.get("pod") or "").strip()
         if not pod_name:
-            
+            raise ValueError("Pod name is required")
+        pods.append({
+            "cluster" : str(row.get("cluster") or "default-cluster").strip(),
+            "namespace" : namespace,
+            "pod" : pod_name,
+            ""
+        })
