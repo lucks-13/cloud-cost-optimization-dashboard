@@ -72,7 +72,16 @@ class TestCostEngine(unittest.TestCase):
         ]
         sizing = rec_sizing(records, target_max_cpu = 25.0, savings_ratio = 0.25)
         self.assertEqual(len(sizing), 1)
-        self.assertEqual(sizing[0]["estimat"])
+        self.assertEqual(sizing[0]["estimated_monthly_savings"], 75.0)
+
+    def test_spend_anomalies(self):
+        records = [
+            {"date" : "2026-11-01", "cost" : 10.0},
+            {"date" : "2026-11-02", "cost" : 10.0},
+            {"date" : "2026-11-03", "cost" : 50.0},
+        ]
+        anomalies = detect_spend_anomalies(records, spike_multiplier = 1.5)
+        se
 
 if __name__ == "__main__":
     unittest.main()
