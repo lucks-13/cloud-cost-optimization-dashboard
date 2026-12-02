@@ -39,10 +39,11 @@ def detect_spend_anomalies(records : list[dict], spike_multiplier : float = 1.5)
                 "date" : day,
                 "daily_cost" : round(daily_cost, 2),
                 "avg_daily_cost" : round(avg_daily, 2),
-                "reason" : f"Daily spend (${round(daily_cost, 2):.2f}) exceeded {}"
+                "reason" : f"Daily spend (${round(daily_cost, 2):.2f}) exceeded {spike_multiplier} x average (${round(avg_daily, 2):.2f})"
             })
     return anomalies
 
 if __name__ == "__main__":
     records = load_normalized_costs()
     print("Forecast : ", forecast_monthly_spend(records))
+    print("Anomalies : ", detect_spend_anomalies(records))
