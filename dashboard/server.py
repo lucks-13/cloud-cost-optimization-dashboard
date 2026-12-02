@@ -111,7 +111,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 line = ",".join([
                     str(r.get("id", "")),
                     str(r.get("provider", "")),
-                    
+                    f"\"{str(r.get('service', '')).replace('\"', '\"\"')}\"",
+                    str(r.get("region", "")),
+                    str(r.get("date", "")),
+                    "" if r.get("cpu_percent") is None else 
                 ])
 
 
