@@ -20,7 +20,13 @@ def rec_sizing(records : list[dict], target_max_cpu : float = 25.0, savings_rati
     for rec in records:
         cpu = rec.get("cpu_percent")
         if cpu is not None and float(cpu) < target_max_cpu and float(rec["cost"]) > 0:
-            monthly_savings = round(float(rec["cost"]) * 30 * savings_ratio, )
+            monthly_savings = round(float(rec["cost"]) * 30 * savings_ratio, 2)
+            suggestions.append({
+                "provider" : rec["provider"],
+                "service" : rec["service"],
+                "resource_id" : rec["resource_id"],
+                
+            })
 
 if __name__ == "__main__":
     records = load_normalized_costs()
