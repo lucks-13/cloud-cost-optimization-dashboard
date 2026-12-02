@@ -98,7 +98,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-
         if parsed.path == "/api/export.csv":
             query = parse_qs(parsed.query)
             provider_list = query.get("provider")
@@ -122,10 +121,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
             body = ("\n".join(csv_lines) + "\n").encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/csv; charset = utf-8")
-            self.send_header()
-
-
-
+            self.send_header("Content-Disposition", 'attachment; filename = "cost_records.csv"')
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if parsed.path == "/script.js":
             self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
             return
