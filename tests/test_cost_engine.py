@@ -126,7 +126,7 @@ class TestCostEngine(unittest.TestCase):
         thread = threading.Thread(target = server.serve_forever, daemon = True)
         thread.start()
         try:
-            valid_payload = json({
+            valid_payload = json.dumps({
                 "provider" : "aws",
                 "service" : "AmazonEC2",
                 "region" : "ap-south-1",
@@ -161,7 +161,11 @@ class TestCostEngine(unittest.TestCase):
                 urlopen(bad_req, timeout = 5)
             self.assertEqual(ctx.exception.code, 400)
         finally:
-            server.shutdown
+            server.shutdown()
+            server.server_close()
+            gc.collect()
+
+    
 
 if __name__ == "__main__":
     unittest.main()
