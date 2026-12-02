@@ -28,6 +28,17 @@ def detect_spend_anomalies(records : list[dict], spike_multiplier : float = 1.5)
     for rec in records:
         day = rec["date"]
         by_day[day] = round(by_day(day, 0.0) + float(rec["cost"]), 2)
+    if len(by_day) < 2:
+        return []
+    avg_daily = sum(by_day.values()) / len(by_day)
+    threshold = avg_daily * spike_multiplier
+    anomalies : list[dict] = []
+    for day, daily_cost in by_day.items():
+        if daily_cost > threshold:
+            anomalies.append({
+                ""
+            })
+    re
 
 if __name__ == "__main__":
     records = load_normalized_costs()
