@@ -2,10 +2,10 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-from forecast import forecast_monthly_spend
-from k
+from forecast import forecast_monthly_spend, detect_spend_anomalies
+from k8s_cost import load_k8s_costs, summarize_k8s_costs
 from loader import load_normalized_costs, summarize_costs
-from optimizer import find_idle_resources
+from optimizer import find_idle_resources, rec_sizing
 from storage import fetch_records, init_db, save_records
 
 base_dir = Path(__file__).resolve().parent.parent
@@ -17,10 +17,13 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
     if not records and not provider:
         save_records(load_normalized_costs())
         records = fetch_records()
+    k8s_pods = load_k8s_costs()
     return {
         "summary" : summarize_costs(records),
         "idle_resources" : find_idle_resources(records),
         "forecast" : forecast_monthly_spend(records),
+        "anomalies" : detect_spend_anomalies(records),
+        "k8s_summary" : summarize_k8s_costs(k8s_pods),
         "records" : records
     }
 
