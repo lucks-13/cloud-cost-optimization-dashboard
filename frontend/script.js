@@ -129,7 +129,7 @@ function renderK8s(k8s) {
     const byNs = Object.entries(k8s.by_namespace || {})
         .map(([ns, amt]) => `${ns} : $${Number(amt).toFixed(2)}`)
         .join(", ") || "None";
-    k8sBox.innerHTML = `<p><strong>`
+    k8sBox.innerHTML = `<p><strong>Total K8s Spend : </strong> $${Number(k8s.total_k8s_cost || 0).toFixed(2)} (${byNs}) across `;
 }
 
 provideFilter.addEventListener("change", loadDashboard);
