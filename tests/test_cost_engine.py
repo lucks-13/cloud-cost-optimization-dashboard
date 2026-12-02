@@ -1,5 +1,6 @@
 import sys
 import unittest
+import tempfile
 from pathlib import Path
 
 root_dir = Path(__file__).resolve().parent.parent
@@ -13,6 +14,7 @@ from dashboard.forecast import forecast_monthly_spend
 from dashboard.k8s_cost import summarize_k8s_costs
 from dashboard.optimizer import rec_sizing
 from dashboard.forecast import detect_spend_anomalies
+from dashboard.storage import fetch_records, init_db, save_records
 
 class TestCostEngine(unittest.TestCase):
     def test_negative_cost_raises(self):
@@ -83,6 +85,10 @@ class TestCostEngine(unittest.TestCase):
         anomalies = detect_spend_anomalies(records, spike_multiplier = 1.5)
         self.assertEqual(len(anomalies), 1)
         self.assertEqual(anomalies[0]["date"], "2026-11-03")
+
+    def test_job_sync(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_file = Path(tmpdir) / ""
 
 if __name__ == "__main__":
     unittest.main()
