@@ -11,7 +11,7 @@ if str(root_dir / "dashboard") not in sys.path:
     sys.path.insert(0, str(root_dir / "dashboard"))
 
 from urllib.request import urlopen
-from dashboard
+from dashboard.server import DashboardHandler, ThreadingHTTPServer
 from dashboard.normalize import normalize_aws_record, normalize_azure_record,normalize_gcp_record
 from dashboard.loader import summarize_costs
 from dashboard.optimizer import find_idle_resources
@@ -100,6 +100,8 @@ class TestCostEngine(unittest.TestCase):
             rows = fetch_records(db_file)
             self.assertEqual(len(rows), 1)
             gc.collect()
+
+    
 
 if __name__ == "__main__":
     unittest.main()
