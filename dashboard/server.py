@@ -119,7 +119,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     f"\"{str(r.get('resource_id', '')).replace('\"', '\"\"')}\""
                 ])
                 csv_lines.append(line)
-            body = ("\n".join(csv_lines) + "\n").encode("")
+            body = ("\n".join(csv_lines) + "\n").encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/csv; charset = utf-8")
+            self.send_header()
 
 
 
