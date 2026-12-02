@@ -114,8 +114,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     f"\"{str(r.get('service', '')).replace('\"', '\"\"')}\"",
                     str(r.get("region", "")),
                     str(r.get("date", "")),
-                    "" if r.get("cpu_percent") is None else 
+                    "" if r.get("cpu_percent") is None else str(r.get("cpu_percent")),
+                    str(r.get("cost", "")),
+                    f"\"{str(r.get('resource_id', '')).replace('\"', '\"\"')}\""
                 ])
+                csv_lines.append(line)
+            body = ("\n".join(csv_lines) + "\n").encode("")
 
 
 
