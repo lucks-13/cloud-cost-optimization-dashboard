@@ -138,7 +138,7 @@ function renderRightsizing(items) {
         return;
     }
     rightsizingList.innerHTML = items
-        
+        .map((r) => `<li>[${r.provider.toUpperCase()}] ${r.service} - ${r.recommandation || r.recommandation} (Est. monthly savings : $${Number(r.estimated_monthly_saving)})`)
 }
 
 provideFilter.addEventListener("change", loadDashboard);
