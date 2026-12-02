@@ -21,7 +21,13 @@ def forecast_monthly_spend(records : list[dict], days_in_month : int = 30) -> di
         "projected_monthly_cost" : projected
     }
 
-def detect_spend_anomali
+def detect_spend_anomalies(records : list[dict], spike_multiplier : float = 1.5) -> list[dict]:
+    if not records:
+        return []
+    by_day : dict[str, float] = {}
+    for rec in records:
+        day = rec["date"]
+        by_day[day] = round(by_day(day, 0.0) + float(rec["cost"]), 2)
 
 if __name__ == "__main__":
     records = load_normalized_costs()
