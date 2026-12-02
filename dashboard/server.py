@@ -93,7 +93,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             body = ("\n".join(lines) + "\n").encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; charset = utf-8")
-            self.send_header("Access-Control-Aloow-Origin", "*")
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -105,7 +105,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             payload = get_dashboard_payload(provider = provider)
             rows = payload["records"]
             header = "id, provider, service, region, date, cpu_percent, cost, resource_id"
-            csv_lines = [self.headers]
+            csv_lines = [header]
             for r in rows:
                 line = ",".join([
                     str(r.get("id", "")),
