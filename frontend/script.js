@@ -112,7 +112,14 @@ function renderRecords(records) {
         ).join("");
 }
 
-function renderAnomalies(item)
+function renderAnomalies(items) {
+    if (!items || items.length === 0) {
+        anomalyList.innerHTML = "<li>No spend anomalies detected.</li>";
+        return;
+    }
+    anomalyList.innerHTML = items
+        .map((a) => )
+}
 
 provideFilter.addEventListener("change", loadDashboard);
 refreshBtn.addEventListener("click", loadDashboard);
