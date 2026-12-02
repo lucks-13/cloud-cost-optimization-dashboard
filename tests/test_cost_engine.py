@@ -196,7 +196,11 @@ class TestCostEngine(unittest.TestCase):
                 data = json.loads(resp.read().decode("utf-8"))
                 self.assertGreaterEqual(len(data["records"]), 1)
                 for rec in data["records"]:
-                    
+                    self.assertEqual(rec["provider"], "aws")
+        finally:
+            server.shutdown()
+            server.server_close()
+            gc.collect()
 
 if __name__ == "__main__":
     unittest.main()
