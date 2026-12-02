@@ -142,7 +142,15 @@ class TestCostEngine(unittest.TestCase):
             )
             with urlopen(req, timeout = 5) as resp:
                 self.assertEqual(resp.status, 201)
-                body = 
+                body = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(body["saved"]["service"], "AmazonEC2")
+            bad_payload = json.dumps({
+                "provider" : "aws",
+                "service" : "AmazonEC2",
+                "region" : "ap-south-1",
+                "date" : "2026-11-02",
+                "cost" : -1.0
+            }).encode("utf-8")
 
 if __name__ == "__main__":
     unittest.main()
