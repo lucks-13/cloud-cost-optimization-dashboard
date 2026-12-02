@@ -10,6 +10,9 @@ from dashboard.normalize import normalize_aws_record, normalize_azure_record,nor
 from dashboard.loader import summarize_costs
 from dashboard.optimizer import find_idle_resources
 from dashboard.forecast import forecast_monthly_spend
+from dashboard.k8s_cost import summarize_k8s_costs
+from dashboard.optimizer import rec_sizing
+from dashboard.forecast import detect_spend_anomalies
 
 class TestCostEngine(unittest.TestCase):
     def test_negative_cost_raises(self):
@@ -52,6 +55,8 @@ class TestCostEngine(unittest.TestCase):
         self.assertEqual(forcast["unique_days"], 1)
         self.assertEqual(forcast["avg_daily_cost"], 30.0)
         self.assertEqual(forcast["projected_monthly_cost"], 900.0)
+
+    def test_k8s_rightsizing()
 
 if __name__ == "__main__":
     unittest.main()
