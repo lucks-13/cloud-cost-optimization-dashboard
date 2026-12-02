@@ -102,7 +102,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/export.csv":
             query = parse_qs(parsed.query)
             provider_list = query.get("provider")
-            provider = provider_list[0] if 
+            provider = provider_list[0] if provider_list else None
+            payload = get_dashboard_payload(provider = provider)
+            rows = payload["records"]
+            header = "id, provider, service, region, date, cpu_percent, cost, resource_id"
+            csv_
 
 
 
