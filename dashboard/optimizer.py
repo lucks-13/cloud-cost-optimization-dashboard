@@ -15,11 +15,14 @@ def find_idle_resources(records : list[dict], max_cpu : float = 10.0) -> list[di
             })
     return suggestions
 
-def rec_
+def rec_sizing(records : list[dict], target_max_cpu : float = 25.0, savings_ratio : float = 0.25) -> list[dict]:
+    suggestions : list[dict] = []
+    for rec 
 
 if __name__ == "__main__":
     records = load_normalized_costs()
     idle = find_idle_resources(records)
     for i in idle:
         print(i)
-    for r in rec
+    for r in rec_sizing(records):
+        print(r)
