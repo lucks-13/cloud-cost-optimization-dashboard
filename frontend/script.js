@@ -1,6 +1,7 @@
 const api_url = "http://127.0.0.1:8050/api/dashboard";
 const provideFilter = document.getElementById("providerFilter");
 const refreshBtn = document.getElementById("refreshBtn");
+const exportCsvBtn = document.getElementById("exportCsvBtn");
 const statusText = document.getElementById("statusText");
 const summaryBox = document.getElementById("summaryBox");
 const idleList = document.getElementById("idleList");
@@ -143,4 +144,8 @@ function renderRightsizing(items) {
 
 provideFilter.addEventListener("change", loadDashboard);
 refreshBtn.addEventListener("click", loadDashboard);
+exportCsvBtn.addEventListener("click", () => {
+    const provider = provideFilter.value;
+    const 
+});
 loadDashboard();
