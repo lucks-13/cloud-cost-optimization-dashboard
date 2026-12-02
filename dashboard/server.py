@@ -79,6 +79,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
             lines = [
                 ""
             ]
+            body = ("\n".join(lines) + "\n").encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset = utf-8")
+            self.send_header("Access-Con")
+
 
         if parsed.path == "/script.js":
             self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
