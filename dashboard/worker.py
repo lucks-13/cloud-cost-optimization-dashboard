@@ -12,5 +12,12 @@ def run_sync_job(seed : bool = True) -> dict:
     all_records = fetch_records()
     summary = summarize_costs(all_records)
     return {
-        "synced_at" : datetime.now()
+        "synced_at" : datetime.now(timezone.utc).isoformat(),
+        "inserted_records" : inserted,
+        "total_records_in_db" : summary["record_count"],
+        "total_spend" : summary["total_cost"]
     }
+
+if __name__ == "__main__":
+    result = run_sync_job()
+    print("Sync Job Result : ", result)
