@@ -1,3 +1,4 @@
+import gc
 import sys
 import unittest
 import tempfile
@@ -94,6 +95,7 @@ class TestCostEngine(unittest.TestCase):
             save_records(sample, db_file)
             rows = fetch_records(db_file)
             self.assertEqual(len(rows), 1)
+            gc.collect()
 
 if __name__ == "__main__":
     unittest.main()
