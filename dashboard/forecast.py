@@ -45,7 +45,10 @@ def detect_spend_anomalies(records : list[dict], spike_multiplier : float = 1.5)
 
 def evaluate_budget(summary : dict, forecast : dict, monthly_budget : float = 1500.0, alert_ratio : float= 0.8) -> dict:
     total_cost = float(summary.get("total_cost", 0.0))
-    p
+    projected_monthly = float(summary.get("total_cost", 0.0))
+    waring_threshold = round(monthly_budget * alert_ratio, 2)
+    over_budget = projected_monthly > monthly_budget
+    near_bu
 
 if __name__ == "__main__":
     records = load_normalized_costs()
