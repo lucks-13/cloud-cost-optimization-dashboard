@@ -102,7 +102,13 @@ class TestCostEngine(unittest.TestCase):
             gc.collect()
 
     def test_export_csv(self):
-        server = T\    
+        server = ThreadingHTTPServer(("127.0.0.1", 0), DashboardHandler)
+        port = server.server_address[1]
+        thread = threading.Thread(target = server.serve_forever, daemon = True)
+        thread.start()
+        try:
+            with urlopen(f"http://127.0.0.1:{port}/api/export.csv", timeout = 5) as resp:
+                
 
 if __name__ == "__main__":
     unittest.main()
