@@ -81,7 +81,8 @@ class TestCostEngine(unittest.TestCase):
             {"date" : "2026-11-03", "cost" : 50.0},
         ]
         anomalies = detect_spend_anomalies(records, spike_multiplier = 1.5)
-        se
+        self.assertEqual(len(anomalies), 1)
+        self.assertEqual(anomalies[0]["date"], "2026-11-03")
 
 if __name__ == "__main__":
     unittest.main()
