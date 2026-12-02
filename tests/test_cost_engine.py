@@ -67,8 +67,12 @@ class TestCostEngine(unittest.TestCase):
         self.assertEqual(k8s_summary["by_namespace"]["payments"], 10.0)
         self.assertEqual(k8s_summary["pod_count"], 3)
         records = [
-            {"provider" : "aws", "service" : "AmazonEC2", "resource_id" : }
+            {"provider" : "aws", "service" : "AmazonEC2", "resource_id" : "i-1", "cost" : 10.0, "cpu_percent" : 5.0},
+            {"provider" : "gcp", "service" : "Compute Engine", "resource_id" : "gce-1", "cost" : 20.0, "cpu_percent" : 75.0}
         ]
+        sizing = rec_sizing(records, target_max_cpu = 25.0, savings_ratio = 0.25)
+        self.assertEqual(len(sizing), 1)
+        self.assertEqual(sizing[0]["estimat"])
 
 if __name__ == "__main__":
     unittest.main()
