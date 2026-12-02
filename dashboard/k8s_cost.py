@@ -24,4 +24,10 @@ def load_k8s_costs(k8s_sample_dir : Path = sample_dir) -> list[dict]:
     return pods
 
 def summarize_k8s_costs(pods : list[dict]) -> dict:
-    total_k
+    total_k8s_cost = 0.0
+    by_namespace : dict[str, float] = {}
+    for p in pods:
+        cost = float(p["cost"])
+        ns = str(p.get("namespace") or "default")
+        total_k8s_cost += cost
+        by_namespace[ns] = round(by_namespace.get(ns, 0.0))
