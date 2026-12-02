@@ -22,6 +22,9 @@ async function loadDashboard() {
         renderSummary(data.summary, data.forecast);
         renderIdle(data.idle_resources);
         renderRecords(data.records);
+        renderAnomalies(data.anomalies);
+        renderK8s(data.k8s_summary);
+        renderRightsizing(data.rightsizing);
         statusText.textContent = "Ready";
     } catch (err) {
         statusText.textContent =
@@ -108,6 +111,8 @@ function renderRecords(records) {
             `
         ).join("");
 }
+
+function renderAnomalies(item)
 
 provideFilter.addEventListener("change", loadDashboard);
 refreshBtn.addEventListener("click", loadDashboard);
