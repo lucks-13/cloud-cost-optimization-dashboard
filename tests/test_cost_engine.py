@@ -151,6 +151,17 @@ class TestCostEngine(unittest.TestCase):
                 "date" : "2026-11-02",
                 "cost" : -1.0
             }).encode("utf-8")
+            bad_req = Request(
+                f"http://127.0.0.1:{port}/api/records",
+                data = bad_payload,
+                headers = {"Content-Type" : "application/json"},
+                method = "POST"
+            )
+            with self.assertRaises(HTTPError) as ctx:
+                urlopen(bad_req, timeout = 5)
+            self.assertEqual(ctx.exception.code, 400)
+        finally:
+            server.shutdown
 
 if __name__ == "__main__":
     unittest.main()
