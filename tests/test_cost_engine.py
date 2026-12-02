@@ -191,7 +191,12 @@ class TestCostEngine(unittest.TestCase):
         thread = threading.Thread(target = server.serve_forever, daemon = True)
         thread.start()
         try:
-            with urlopen(f"http://127.0.0.1:{port}/api/dashboard?provider=aws")
+            with urlopen(f"http://127.0.0.1:{port}/api/dashboard?provider=aws", timeout = 5) as resp:
+                self.assertEqual(resp.status, 200)
+                data = json.loads(resp.read().decode("utf-8"))
+                self.assertGreaterEqual(len(data["records"]), 1)
+                for rec in data["records"]:
+                    
 
 if __name__ == "__main__":
     unittest.main()
