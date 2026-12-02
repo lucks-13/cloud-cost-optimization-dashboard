@@ -1,6 +1,8 @@
 import gc
 import sys
+import json
 import unittest
+import threading
 import tempfile
 from pathlib import Path
 
@@ -8,6 +10,8 @@ root_dir = Path(__file__).resolve().parent.parent
 if str(root_dir / "dashboard") not in sys.path:
     sys.path.insert(0, str(root_dir / "dashboard"))
 
+from urllib.request import urlopen
+from dashboard
 from dashboard.normalize import normalize_aws_record, normalize_azure_record,normalize_gcp_record
 from dashboard.loader import summarize_costs
 from dashboard.optimizer import find_idle_resources
