@@ -30,4 +30,13 @@ def summarize_k8s_costs(pods : list[dict]) -> dict:
         cost = float(p["cost"])
         ns = str(p.get("namespace") or "default")
         total_k8s_cost += cost
-        by_namespace[ns] = round(by_namespace.get(ns, 0.0))
+        by_namespace[ns] = round(by_namespace.get(ns, 0.0) + cost, 2)
+    return {
+        "total_k8s_cost" : round(total_k8s_cost, 2),
+        "by_namespace" : by_namespace,
+        "pod_count" : len(pods)
+    }
+
+if __name__ == "__main__":
+    lp = load_k8s_costs()
+    print("Kubernetes Summary : ", summarize_k8s_costs(lp))
