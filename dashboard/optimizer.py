@@ -15,8 +15,11 @@ def find_idle_resources(records : list[dict], max_cpu : float = 10.0) -> list[di
             })
     return suggestions
 
+def rec_
+
 if __name__ == "__main__":
     records = load_normalized_costs()
     idle = find_idle_resources(records)
     for i in idle:
         print(i)
+    for r in rec
