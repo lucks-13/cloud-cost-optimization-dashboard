@@ -25,7 +25,10 @@ def rec_sizing(records : list[dict], target_max_cpu : float = 25.0, savings_rati
                 "provider" : rec["provider"],
                 "service" : rec["service"],
                 "resource_id" : rec["resource_id"],
-                
+                "cost" : rec["cost"],
+                "cpu_percent" : float(cpu),
+                "estimated_monthly_savings" : monthly_savings,
+                "recommandation" : f"Downsize instance tier ( avg CPU {} )"
             })
 
 if __name__ == "__main__":
