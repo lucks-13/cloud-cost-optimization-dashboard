@@ -99,6 +99,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
 
+        if parsed.path == "/api/export.csv":
+            query = parse_qs(parsed.query)
+            provider_list = query.get("provider")
+            provider = provider_list[0] if 
+
+
 
         if parsed.path == "/script.js":
             self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
