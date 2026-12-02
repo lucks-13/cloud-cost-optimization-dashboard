@@ -168,7 +168,14 @@ class TestCostEngine(unittest.TestCase):
     def test_health_metrics(self):
         server = ThreadingHTTPServer(("127.0.0.1", 0), DashboardHandler)
         port = server.server_address[1]
-        thread = threading.Thread(target = server.serve_forever, daemon = )
+        thread = threading.Thread(target = server.serve_forever, daemon = True)
+        thread.start()
+        try:
+            with urlopen(f"http://127.0.0.1:{port}/health", timeout = 5) as resp:
+                self.assertEqual(resp.status, 200)
+                health_data = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(health_data["status"], "ok")
+            
 
 if __name__ == "__main__":
     unittest.main()
