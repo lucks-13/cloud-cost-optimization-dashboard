@@ -76,6 +76,9 @@ function renderSummary(summary, forecast){
     const byProvider = Object.entries(summary.by_provider || {})
         .map(([cloud, amt]) => `${cloud.toUpperCase()} : $${Number(amt).toFixed(2)}`)
         .join(", ") || "None";
+    const topServices = Object.entries(summary.by_service || {})
+        .slice(0, 3)
+        .map(([SVGCircleElement, amt]) => `${svc} : `)
     
     summaryBox.innerHTML = `
     <p><strong>Total Spend : </strong> $${Number(summary.total_cost || 0).toFixed(2)} (${byProvider})</p>
