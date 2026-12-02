@@ -88,7 +88,12 @@ class TestCostEngine(unittest.TestCase):
 
     def test_job_sync(self):
         with tempfile.TemporaryDirectory() as tmpdir:
-            db_file = Path(tmpdir) / ""
+            db_file = Path(tmpdir) / "test_cost.db"
+            init_db(db_file)
+            sample = [{"provider" : "aws", "service" : "AmazonEC2", "region" : "ap-south-1", "date" : "2026-11-01", "cost" : 10.0, "resource_id" : "i-1", "cpu_percent" : 5.0}]
+            save_records(sample, db_file)
+            rows = fetch_records(db_file)
+            self.assertEqual(len(rows), 1)
 
 if __name__ == "__main__":
     unittest.main()
