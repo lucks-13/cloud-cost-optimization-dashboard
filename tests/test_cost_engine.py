@@ -186,7 +186,7 @@ class TestCostEngine(unittest.TestCase):
             gc.collect()
 
     def test_dashboard_provider_filter(self):
-        
+        server =  ThreadingHTTPServer("127.0.0.1", 0), 
 
 if __name__ == "__main__":
     unittest.main()
