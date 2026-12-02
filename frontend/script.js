@@ -9,7 +9,9 @@ const recordsBody = document.getElementById("recordsBody");
 async function loadDashboard() {
     const provider = provideFilter.value;
     const url = provider ? `${api_url}?provider=${encodeURIComponent(provider)}` : api_url;
-    const anomalyList = document.getElementById()
+    const anomalyList = document.getElementById("anomalyList");
+    const k8sBox = document.getElementById("k8sBox");
+    const rightsizingList = document.getElementById("rightsizingList");
     statusText.textContent = "Loading...";
     try {
         const response = await fetch(url);
