@@ -10,7 +10,8 @@ root_dir = Path(__file__).resolve().parent.parent
 if str(root_dir / "dashboard") not in sys.path:
     sys.path.insert(0, str(root_dir / "dashboard"))
 
-from urllib.request import urlopen
+from urllib.request import urlopen, Request
+from urllib.error import HTTPError
 from dashboard.server import DashboardHandler, ThreadingHTTPServer
 from dashboard.normalize import normalize_aws_record, normalize_azure_record,normalize_gcp_record
 from dashboard.loader import summarize_costs
