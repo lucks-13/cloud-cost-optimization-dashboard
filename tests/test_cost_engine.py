@@ -177,7 +177,9 @@ class TestCostEngine(unittest.TestCase):
                 self.assertEqual(health_data["status"], "ok")
             with urlopen(f"http://127.0.0.1:{port}/metrics", timeout = 5) as resp:
                 self.assertEqual(resp.status, 200)
-                metrics_text = resp.read().decode("")
+                metrics_text = resp.read().decode("utf-8")
+                self.assertIn("cloud_cost_total_usd", metrics_text)
+                self.assertIn("k8s_cost_total_usd")
 
 if __name__ == "__main__":
     unittest.main()
