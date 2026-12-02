@@ -70,7 +70,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_file(f_dir / "index.html", "text/html; charset=utf-8")
             return
         if provider.path == "/health":
-            
+            self.send_json({"status" : "ok"}, status = )
+
         if parsed.path == "/script.js":
             self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
             return
