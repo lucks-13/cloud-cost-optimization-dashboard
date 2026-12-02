@@ -146,6 +146,7 @@ provideFilter.addEventListener("change", loadDashboard);
 refreshBtn.addEventListener("click", loadDashboard);
 exportCsvBtn.addEventListener("click", () => {
     const provider = provideFilter.value;
-    const 
+    const base_export_url = "http://127.0.0.1:8050/api/export.csv";
+    const export_url = provider ? `${base_export_url}?provider=${enco}`
 });
 loadDashboard();
