@@ -125,6 +125,13 @@ class TestCostEngine(unittest.TestCase):
         port = server.server_address[1]
         thread = threading.Thread(target = server.serve_forever, daemon = True)
         thread.start()
+        try:
+            valid_payload = json({
+                "provider" : "aws",
+                "service" : "AmazonEC2",
+                "region" : "ap-south-1",
+                "date" : "2026-11-02"
+            }).encode("utf-8")
 
 if __name__ == "__main__":
     unittest.main()
