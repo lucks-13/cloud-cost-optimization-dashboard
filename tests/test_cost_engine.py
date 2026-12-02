@@ -64,7 +64,11 @@ class TestCostEngine(unittest.TestCase):
         ]
         k8s_summary = summarize_k8s_costs(pods)
         self.assertEqual(k8s_summary["total_k8s_cost"], 15.0)
-        se
+        self.assertEqual(k8s_summary["by_namespace"]["payments"], 10.0)
+        self.assertEqual(k8s_summary["pod_count"], 3)
+        records = [
+            {"provider" : "aws", "service" : "AmazonEC2", "resource_id" : }
+        ]
 
 if __name__ == "__main__":
     unittest.main()
