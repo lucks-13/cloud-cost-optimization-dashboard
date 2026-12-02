@@ -16,5 +16,7 @@ def load_k8s_costs(k8s_sample_dir : Path = sample_dir) -> list[dict]:
             "cluster" : str(row.get("cluster") or "default-cluster").strip(),
             "namespace" : namespace,
             "pod" : pod_name,
-            ""
+            "date" : str(row.get("date") or "")[:10],
+            "cpu_cores" : float(row.get("cpu_cores") or 0.0),
+            "memory_gb" : float(row.)
         })
