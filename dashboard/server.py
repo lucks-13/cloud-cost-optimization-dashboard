@@ -70,7 +70,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_file(f_dir / "index.html", "text/html; charset=utf-8")
             return
         if provider.path == "/health":
-            self.send_json({"status" : "ok"}, status = )
+            self.send_json({"status" : "ok"}, status = 200)
+            return
+        if parsed.path == "/metrics":
+            payload = get_dashboard_payload()
+            summary = payload["summary"]
+            k8s = payload["k8s_summary"]
+            lines = [
+                ""
+            ]
 
         if parsed.path == "/script.js":
             self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
