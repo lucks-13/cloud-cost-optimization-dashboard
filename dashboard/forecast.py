@@ -43,6 +43,8 @@ def detect_spend_anomalies(records : list[dict], spike_multiplier : float = 1.5)
             })
     return anomalies
 
+def 
+
 if __name__ == "__main__":
     records = load_normalized_costs()
     print("Forecast : ", forecast_monthly_spend(records))
