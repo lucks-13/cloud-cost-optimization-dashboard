@@ -175,7 +175,9 @@ class TestCostEngine(unittest.TestCase):
                 self.assertEqual(resp.status, 200)
                 health_data = json.loads(resp.read().decode("utf-8"))
                 self.assertEqual(health_data["status"], "ok")
-            
+            with urlopen(f"http://127.0.0.1:{port}/metrics", timeout = 5) as resp:
+                self.assertEqual(resp.status, 200)
+                metrics_text = resp.read().decode("")
 
 if __name__ == "__main__":
     unittest.main()
