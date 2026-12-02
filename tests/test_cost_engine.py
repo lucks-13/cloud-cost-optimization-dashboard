@@ -56,7 +56,15 @@ class TestCostEngine(unittest.TestCase):
         self.assertEqual(forcast["avg_daily_cost"], 30.0)
         self.assertEqual(forcast["projected_monthly_cost"], 900.0)
 
-    def test_k8s_rightsizing()
+    def test_k8s_rightsizing(self):
+        pods = [
+            {"namespace" : "payments", "pod" : "api-1", "cost" : 8.0},
+            {"namespace" : "payments", "pod" : "worker-1", "cost" : 2.0},
+            {"namespace" : "payments", "pod" : "agent-1", "cost" : 5.0}
+        ]
+        k8s_summary = summarize_k8s_costs(pods)
+        self.assertEqual(k8s_summary["total_k8s_cost"], 15.0)
+        se
 
 if __name__ == "__main__":
     unittest.main()
