@@ -7,4 +7,8 @@ def load_k8s_costs(k8s_sample_dir : Path = sample_dir) -> list[dict]:
     for row in rows:
         cost = load_json(k8s_sample_dir : Path = sample_dir / "k8s_costs_sample.json")
         if cost < 0:
+            raise ValueError("Pod cost connot be negative")
+        namespace = str(row.get("namespace") or "default").strip()
+        pod_name = str(row.get("pod") or "").strip()
+        if not pod_name:
             
