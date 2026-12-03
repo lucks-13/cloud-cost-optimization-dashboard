@@ -37,7 +37,17 @@ function readLocalRecords(provider) {
         if (!Array.isArray(list)) return [];
         if (!provider) return list;
         return list.filter((r) => String(r.provider || "").toLowerCase() === provider.toLowerCase());
+    } catch {
+        return [];
     }
+}
+
+function writeLocalRecords(records) {
+    localStorage.setItem(local_storage_key, JSON.stringify(records));
+}
+
+function buildLocalPayload(records) {
+    const totalCost = records.reduce((acc, r) => acc + Number(r.cost || 0), 0)
 }
 
 function getUserSettings() {
