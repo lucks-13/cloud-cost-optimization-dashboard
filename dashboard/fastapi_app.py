@@ -66,4 +66,9 @@ def remove_record(record_id : int) -> dict:
 def export_csv(provider : str | None = Query(default = None)) -> StreamingResponse:
     payload = get_dashboard_payload(provider = provider)
     rows = payload["records"]
-    header = "id, "
+    header = "id, provider, service, region, date, cpu_percent, cost, resource_id"
+    csv_lines = [header]
+    for r in rows:
+        line = ",".join([
+            str()
+        ])
