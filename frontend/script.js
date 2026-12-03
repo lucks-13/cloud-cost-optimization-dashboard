@@ -6,6 +6,7 @@ const statusText = document.getElementById("statusText");
 const summaryBox = document.getElementById("summaryBox");
 const idleList = document.getElementById("idleList");
 const recordsBody = document.getElementById("recordsBody");
+const default_api_base = window.api_base_url || localStorage.getItem("api_base_url")
 
 async function loadDashboard() {
     const provider = provideFilter.value;
