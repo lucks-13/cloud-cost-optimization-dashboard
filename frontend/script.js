@@ -21,6 +21,7 @@ async function loadDashboard() {
         }
         const data = await response.json();
         renderSummary(data.summary, data.forecast);
+        renderBudget(data.budget);
         renderIdle(data.idle_resources);
         renderRecords(data.records);
         renderAnomalies(data.anomalies);
