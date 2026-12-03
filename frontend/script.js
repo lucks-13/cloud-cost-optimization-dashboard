@@ -90,6 +90,18 @@ function renderSummary(summary, forecast){
     `;
 }
 
+function renderBudget(budget) {
+    const budgetAlert = document.getElementById("budgetAlert");
+    if (!budgetAlert || !budget) {
+        return;
+    }
+    const badge = badge.status === "exceeded"
+        ?"ALERT"
+        : budget.status === "warning"
+            ? "Warning"
+}
+
+
 function renderIdle(items) {
     if (!items || items.length === 0) {
         idleList.innerHTML = "<li>No idle resources found.</li>";
