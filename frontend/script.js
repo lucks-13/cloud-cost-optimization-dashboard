@@ -179,7 +179,12 @@ let currentRecords = [];
 function getFilteredRecords(records) {
     const input = document.getElementById("serviceFilter");
     const term = (input ? input.value : "").trim().toLowerCase();
-    if (!te)
+    if (!term) {
+        return records || [];
+    }
+    return (records || []).filter((r) =>
+        String(r.service || "").toLowerCase().includes(term) || String(r.region || "").toLowerCase().includes()
+    );
 }
 
 provideFilter.addEventListener("change", loadDashboard);
