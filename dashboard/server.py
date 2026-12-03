@@ -175,7 +175,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if not deleted:
             self.send_json({"error" : "Record not found"}, status = 404)
             return
-        self.send_json({"deleted_id" : })
+        self.send_json({"deleted_id" : record_id}, status = 200)
 
     def send_file(self, file_path : Path, content_type : str) -> None:
         if not file_path.exists():

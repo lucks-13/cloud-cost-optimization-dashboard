@@ -36,6 +36,13 @@ async function loadDashboard() {
     }
 }
 
+async function deleteRecord(recordId) {
+    if (!recordId) {
+        return;
+    }
+    statusText.textContent = 
+}
+
 const addRecordForm = document.getElementById("addRecordForm");
 const formStatus = document.getElementById("formStatus");
 
