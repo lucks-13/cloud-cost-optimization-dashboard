@@ -74,11 +74,12 @@ def export_csv(provider : str | None = Query(default = None)) -> StreamingRespon
             str(r.get("provider", "")),
             f"\"{str(r.get('service', '')).replace('\"', '\"\"')}\"",
             str(r.get("region", "")),
+            str()
             "" if r.get("cpu_percent") is None else str(r.get("cpu_percent")),
             str(r.get("cost", "")),
             f"\"{str(r.get('resource_id', '')).replace('\"', '\"\"')}\"",
         ])
         csv_lines.append(line)
-    def iter():
+    def _iter():
         yield ("\n".join(csv_lines) + "\n").encode("utf-8")
-    return StreamingResponse(iter(), media_type = "text/csv; charset = utf-8", headers = {"Content-Disposition" : 'attachment; filename = "cost_records.csv"'})
+    return StreamingResponse(_iter(), media_type = "text/csv; charset = utf-8", headers = {"Content-Disposition" : 'attachment; filename = "cost_records.csv"'})
