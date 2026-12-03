@@ -1,4 +1,4 @@
-
+import os
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,6 +11,11 @@ from storage import fetch_records, init_db, save_records, delete_record
 
 base_dir = Path(__file__).resolve().parent.parent
 f_dir = base_dir / "frontend"
+
+def load_env_file(env_path : Path) -> None:
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text()
 
 def get_dashboard_payload(provider : str | None = None) -> dict:
     init_db()
