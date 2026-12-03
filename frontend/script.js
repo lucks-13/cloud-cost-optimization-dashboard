@@ -56,7 +56,12 @@ function buildLocalPayload(records) {
     const rightsizing = [];
     let totalSavings = 0;
     for (const r of records) {
-        const cost = Number()
+        const cost = Number(r.cost || 0);
+        const prov = r.provider || "aws";
+        const svc = r.service || "Unknown";
+        const reg = r.region || "global";
+        const day = r.date || "";
+        byProvider[prov] = Number((byProvider[prov] || 0) + cost).toFixed
     }
 }
 
