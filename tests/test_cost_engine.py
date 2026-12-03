@@ -241,8 +241,10 @@ class TestCostEngine(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 404)
             self.assertIsNotNone(target)
             del_req = Request(f"http://127.0.0.1:{port}/api/records/{target['id']}", method = "DELETE")
-            with urlopen(del_req, timeout = 5) as delresp:
-                self.assertEqual(del_resp.s)
+            with urlopen(del_req, timeout = 5) as del_resp:
+                self.assertEqual(del_resp.status, 200)
+                del_body = json.loads(del_resp.read().decode("utf-8"))
+                self.assertEqual(del_body["deleted_id"], target["id"])
         finally:
             server.shutdown()
             server.server_close()
