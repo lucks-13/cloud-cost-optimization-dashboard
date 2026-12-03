@@ -63,4 +63,7 @@ def remove_record(record_id : int) -> dict:
     return {"deleted_id" : record_id}
 
 @app.get("/api/export.csv")
-def export_csv(provider : str | None = )
+def export_csv(provider : str | None = Query(default = None)) -> StreamingResponse:
+    payload = get_dashboard_payload(provider = provider)
+    rows = payload["records"]
+    header = "id, "
