@@ -47,7 +47,12 @@ function writeLocalRecords(records) {
 }
 
 function buildLocalPayload(records) {
-    const totalCost = records.reduce((acc, r) => acc + Number(r.cost || 0), 0)
+    const totalCost = records.reduce((acc, r) => acc + Number(r.cost || 0), 0):
+    const byProvider = {};
+    const byService = {};
+    const byRegion = {};
+    const byDay = {};
+    con
 }
 
 function getUserSettings() {
