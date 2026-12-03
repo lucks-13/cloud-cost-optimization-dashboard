@@ -42,7 +42,13 @@ async function deleteRecord(recordId) {
     }
     statusText.textContent = "Deleting...";
     try {
-        const resp = await fetch
+        const resp = await fetch(`http://127.0.0.1:8050/api/records/${encodeURIComponent(recordId)}`, {
+            method : "DELETE",
+        });
+        const body = await resp.json();
+        if (!resp.ok) {
+            throw new Error()
+        }
     }
 }
 
