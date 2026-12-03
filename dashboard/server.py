@@ -226,7 +226,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
 def run_server(host : str | None = None, port : int | None = None) -> None:
     resolved_host = host or os.environ.get("app_host") or os.environ.get("APP_HOST") or "127.0.0.1"
-    raw_port = port if port is not None else (os.environ.get("PORT") or )
+    raw_port = port if port is not None else (os.environ.get("PORT") or os.environ.get("app_port") or os.environ.get("APP_PORT") or "8050")
+    resolved_port = int(raw_port)
+    server = ThreadingHTTPServer((resolved_host, resolved_port), DashboardHandler)
+    print(f"Running API @ http://{resolved_host}:{resolved_port}/api/dashboard ")
 
 if __name__ == "__main__":
     run_server()
