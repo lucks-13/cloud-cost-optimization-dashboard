@@ -174,6 +174,14 @@ function renderRightsizingSummary(rightsizingSummary) {
     box.innerHTML = `<p><strong>Total Est. Monthly Savings : </strong> $${Number(rightsizingSummary.total_estimated_monthly_savings || 0).toFixed(2)} across ${rightsizingSummary.recommendation_count || 0} recommendation(s)</p>`;
 }
 
+let currentRecords = [];
+
+function getFilteredRecords(records) {
+    const input = document.getElementById("serviceFilter");
+    const term = (input ? input.value : "").trim().toLowerCase();
+    if (!te)
+}
+
 provideFilter.addEventListener("change", loadDashboard);
 refreshBtn.addEventListener("click", loadDashboard);
 exportCsvBtn.addEventListener("click", () => {
