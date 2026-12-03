@@ -52,7 +52,12 @@ function buildLocalPayload(records) {
     const byService = {};
     const byRegion = {};
     const byDay = {};
-    con
+    const idle = [];
+    const rightsizing = [];
+    let totalSavings = 0;
+    for (const r of records) {
+        const cost = Number()
+    }
 }
 
 function getUserSettings() {
