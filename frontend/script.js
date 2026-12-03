@@ -19,7 +19,10 @@ function getUserSettings() {
 
 function authHeaders() {
     const {userApiKey, userDbUrl} = getUserSettings();
-    const 
+    const headers = {"Content-Type" : "application/json"};
+    if (userApiKey) headers["X-User-Api-Key"] = userApiKey;
+    if (userDbUrl) headers["X-User-Db-Url"] = userDbUrl;
+    return headers;
 }
 
 async function loadDashboard() {
