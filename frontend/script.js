@@ -76,9 +76,16 @@ function buildLocalPayload(records) {
         if (r.cpu_percent !== null && r.cpu_percent !== undefined && Number(r.cpu_percent) < 25.0 && cost > 0) {
             const savings = Number((cost * 30 * 0.25).toFixed(2));
             totalSavings = Number((totalSavings + savings).toFixed(2));
+            rightsizing.push({
+                provider : prov,
+                service : svc,
+                estimated_monthly_savings : savings,
+                recommandation : `Downsize instance tier ( avg CPU ${Number(r.cpu_percent)}% below 25.0% )`
+            });
         }
-
     }
+    const uniqueDays = Object.keys(byDay).length;
+    const avgDaily = uniqueDays ? Number((totalCost / uniqueDays).toF)
 }
 
 function getUserSettings() {
