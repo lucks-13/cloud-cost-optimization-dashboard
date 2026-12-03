@@ -49,4 +49,11 @@ def dashboard(provider : str | None = Query(default = None)) -> dict:
 @app.post("/api/records", status_code = 201)
 def create_record(record : CostRecordIn) -> dict:
     try:
-        validated = validate_api_record(rec)
+        validated = validate_api_record(record.model_dump())
+    except (ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(status_code = 400, detail = str(exc)) from exc
+    save_records([validated])
+    return {"saved" : validated}
+
+@app.delete("/api/records/{record_id}")
+def remove_record()
