@@ -7,7 +7,7 @@ const summaryBox = document.getElementById("summaryBox");
 const idleList = document.getElementById("idleList");
 const recordsBody = document.getElementById("recordsBody");
 const default_api_base = window.api_base_url || localStorage.getItem("api_base_url") || "http://127.0.0.1:8050";
-const api_url = `$`;
+const api_url = `${default_api_base}/api/dashboard`;
 
 async function loadDashboard() {
     const provider = provideFilter.value;
