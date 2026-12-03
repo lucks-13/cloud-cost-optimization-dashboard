@@ -160,6 +160,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
         save_records([record])
         self.send_json({"saved" : record}, status = 201)
 
+    def do_DELETE(self) -> None:
+        parsed = urlparse(self.path)
+        parts = [p for p in parsed.path.split("/") if p]
+        if len(parts) != 3 or parts[0] != "api" or parts[1] 
+
     def send_file(self, file_path : Path, content_type : str) -> None:
         if not file_path.exists():
             self.send_json({"error" : "File not found"}, status = 404)
