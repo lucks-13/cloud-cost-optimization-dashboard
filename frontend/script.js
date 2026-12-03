@@ -81,6 +81,9 @@ function renderSummary(summary, forecast){
         .slice(0, 3)
         .map(([svc, amt]) => `${svc} : $${Number(amt).toFixed(2)}`)
         .join(", ") || "None";
+    const topRegions = Object.entries(summary.by_region || {})
+        .slice(0, 3)
+        .map(([reg, ]))
     
     summaryBox.innerHTML = `
     <p><strong>Total Spend : </strong> $${Number(summary.total_cost || 0).toFixed(2)} (${byProvider})</p>
