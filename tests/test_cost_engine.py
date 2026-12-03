@@ -227,7 +227,7 @@ class TestCostEngine(unittest.TestCase):
                 "region" : "asia-south1",
                 "date" : "2026-11-02",
                 "cpu_percent" : 2.0,
-                "cost" : 4.50  
+                "cost" : 4.50
             }).encode("utf-8")
             post_req = Request(f"http://127.0.0.1:{port}/api/records", data = payload, headers = {"Content-Type" : "application/json"}, method = "POST")
             with urlopen(post_req, timeout = 5):
@@ -235,13 +235,20 @@ class TestCostEngine(unittest.TestCase):
             with urlopen(f"http://127.0.0.1:{port}/api/dashboard?provider=gcp", timeout = 5) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 target = next((r for r in data["records"] if r["cost"] == 4.50 and r["date"] == "2026-11-02"), None)
-                self.assertIsNone(target)
+                self.assertIsNotNone(target)
             del_req = Request(f"http://127.0.0.1:{port}/api/records/{target['id']}", method = "DELETE")
             with urlopen(del_req, timeout = 5) as del_resp:
                 self.assertEqual(del_resp.status, 200)
-                del_body = json.loads(del_resp.resp.read().decode("utf-8"))
-                self.assertEqual(del_resp["deleted_id"], target["id"])
-            missing_req = Request(f"http://127.0.0.1:{port}/api/records/99")
+                del_body = json.loads(del_resp.read().decode("utf-8"))
+                self.assertEqual(del_body["deleted_id"], target["id"])
+            missing_req = Request(f"http://127.0.0.1:{port}/api/records/999999999", method = "DELETE")
+            with self.assertRaises(HTTPError) as ctx:
+                urlopen(missing_req, timeout = 5)
+            self.assertEqual(ctx.exception.code, 404)
+        finally:
+            server.shutdown()
+            server.server_close()
+            gc.collect()
 
 if __name__ == "__main__":
     unittest.main()
