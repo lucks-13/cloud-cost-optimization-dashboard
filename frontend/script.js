@@ -33,7 +33,10 @@ function initUserConfigUI() {
 function readLocalRecords(provider) {
     try {
         const raw = localStorage.getItem(local_storage_key);
-        
+        const list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) return [];
+        if (!provider) return list;
+        return list.filter((r) => String(r.provider || "").toLowerCase() === provider.toLowerCase());
     }
 }
 
