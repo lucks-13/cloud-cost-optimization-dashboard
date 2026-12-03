@@ -61,7 +61,10 @@ function buildLocalPayload(records) {
         const svc = r.service || "Unknown";
         const reg = r.region || "global";
         const day = r.date || "";
-        byProvider[prov] = Number((byProvider[prov] || 0) + cost).toFixed
+        byProvider[prov] = Number(((byProvider[prov] || 0) + cost).toFixed(2));
+        byService[svc] = Number(((byService[svc] || 0) + cost).toFixed(2));
+        byRegion[reg] = Number(((byRegion[reg] || 0) + cost).toFixed(2));
+        if (day) byDay[day] = Number(((by)))
     }
 }
 
