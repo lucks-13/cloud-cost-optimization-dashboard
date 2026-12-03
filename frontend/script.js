@@ -22,8 +22,18 @@ function initUserConfigUI() {
     if (saveBtn) {
         saveBtn.addEventListener("click", () => {
             if (modeEl) localStorage.setItem("storage_mode", modeEl.value);
-            if (keyEl) localStorage.setItem()
+            if (keyEl) localStorage.setItem("user_api_key", keyEl.value.trim());
+            if (dbEl) localStorage.setItem("user_db_url", dbEl.value.trim());
+            if (cfgStatus) cfgStatus.textContent = "Saved!";
+            loadDashboard();
         });
+    }
+}
+
+function readLocalRecords(provider) {
+    try {
+        const raw = localStorage.getItem(local_storage_key);
+        
     }
 }
 
