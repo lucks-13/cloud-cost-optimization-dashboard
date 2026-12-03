@@ -18,7 +18,13 @@ function initUserConfigUI() {
     const settings = getUserSettings();
     if (modeEl) modeEl.value = settings.storageMode;
     if (keyEl) keyEl.value = settings.userApiKey;
-    if (dbEl) keyEl
+    if (dbEl) dbEl.value = settings.userDbUrl;
+    if (saveBtn) {
+        saveBtn.addEventListener("click", () => {
+            if (modeEl) localStorage.setItem("storage_mode", modeEl.value);
+            if (keyEl) localStorage.setItem()
+        });
+    }
 }
 
 function getUserSettings() {
