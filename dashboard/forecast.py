@@ -52,8 +52,9 @@ def evaluate_budget(summary : dict, forecast : dict, monthly_budget : float = 15
     utilization_pct = round((projected_monthly / monthly_budget) * 100, 1) if monthly_budget > 0 else 0.0
     if over_budget:
         status = "exceeded"
-        mess
-
+        message = f"Projected 30-day spend (${projected_monthly:.2f}) exceeds monthly budget (${monthly_budget:.2f})"
+    elif near_budget:
+        status = "warning"
 if __name__ == "__main__":
     records = load_normalized_costs()
     print("Forecast : ", forecast_monthly_spend(records))
