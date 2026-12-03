@@ -35,7 +35,9 @@ def summarize_costs(records : list[dict]) -> dict:
         total_cost += cost
         by_provider[provider] = round(by_provider.get(provider, 0.0) + cost, 2)
         by_service[service] = round(by_service.get(service, 0.0) + cost, 2)
+        by_region[region] = round(by_region.get(region, 0.0) + cost, 2)
     sorted_service = dict(sorted(by_service.items(), key = lambda item : item[1], reverse = True))
+    sorted_re
     return {
         "total_cost" : round(total_cost, 2),
         "by_provider" : by_provider,
