@@ -38,7 +38,9 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
         save_records(load_normalized_costs())
         records = fetch_records()
 
-    idle_cpu = env_float("idle_cpu_threshold", env_float())
+    idle_cpu = env_float("idle_cpu_threshold", env_float("idle_cpu_threshold", 10.0))
+    rightsize_cpu = env_float("rightsize_cpu_threshold", env_float("rightsize_cpu_threshold", 25.0))
+    anomaly_mult = env_float("an")
 
     k8s_pods = load_k8s_costs()
     summary = summarize_costs(records)
