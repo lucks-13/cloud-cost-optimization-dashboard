@@ -204,8 +204,11 @@ class TestCostEngine(unittest.TestCase):
 
     def test_rightsizing_summary_and_regions(self):
         records = [
-            {"provider"}
+            {"provider" : "aws", "service" : "AmazonEC2", "region" : "ap-south-1", "cost" : 10.0, "cpu_percent" : 5.0},
+            {"provider" : "gcp", "service" : "Compute Engine", "region" : "asia-south-1", "cost" : 20.0, "cpu_percent" : 75.0}
         ]
+        summary = summarize_costs(records)
+        self.assertEqual(s)
 
 if __name__ == "__main__":
     unittest.main()
