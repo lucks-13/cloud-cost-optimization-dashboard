@@ -163,7 +163,10 @@ function renderRightsizing(items) {
 
 function renderRightsizingSummary() {
     const box = document.getElementById("rightsizingSummary");
-    if (!)
+    if (!box || !rightsizingSummary) {
+        return;
+    }
+    box.innerHTML = `<p><strong>Total Est. Monthly Savings : </strong> $${Number(rightsizingSummary.t)}`
 }
 
 provideFilter.addEventListener("change", loadDashboard);
