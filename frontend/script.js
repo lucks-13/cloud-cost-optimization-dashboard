@@ -98,7 +98,9 @@ function renderBudget(budget) {
     const badge = badge.status === "exceeded"
         ?"ALERT"
         : budget.status === "warning"
-            ? "Warning"
+            ? "WARNING"
+            : "OK";
+    budgetAlert.innerHTML = `<p><strong>Budget [${budget}] : </strong> ${budget.message} (${budget.utilization_pct}%)</p>`;
 }
 
 
