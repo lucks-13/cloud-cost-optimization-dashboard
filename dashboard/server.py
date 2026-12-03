@@ -23,6 +23,9 @@ def load_env_file(env_path : Path) -> None:
         key = key.strip()
         val = val.strip().strip('"').strip("'")
         os.environ.setdefault(key, val)
+load_env_file(base_dir / ".env")
+
+def env_float(key : str, default : float) ->
 
 def get_dashboard_payload(provider : str | None = None) -> dict:
     init_db()

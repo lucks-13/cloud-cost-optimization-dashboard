@@ -9,3 +9,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+cost_data.db
+.env
+build/
+dist/
