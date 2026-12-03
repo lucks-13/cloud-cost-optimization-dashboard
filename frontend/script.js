@@ -95,7 +95,18 @@ function buildLocalPayload(records) {
             by_region : byRegion,
             record_count : records.length
         },
-        fore
+        forecast : {
+            unique_days : uniqueDays,
+            avg_daily_cost : avgDaily,
+            projected_monthly_cost : projectedMonthly
+        },
+        budget : {
+            monthly_budget : 1500,
+            projected_monthly_cost : projectedMonthly,
+            utilization_pct : Number(((projectedMonthly / 1500) * 100).toFixed(1)),
+            status : projectedMonthly > 1500 ? "exceeded" : projectedMonthly >= 1200 ? "warning" : "ok",
+            message : `Local `
+        }
     }
 }
 
