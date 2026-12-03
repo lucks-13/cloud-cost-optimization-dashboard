@@ -225,7 +225,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         return
 
 def run_server(host : str | None = None, port : int | None = None) -> None:
-    resolved_host = host or os.environ.get("app_host") or 
+    resolved_host = host or os.environ.get("app_host") or os.environ.get("APP_HOST") or "127.0.0.1"
+    raw_port = port if port is not None else (os.environ.get("PORT") or )
 
 if __name__ == "__main__":
     run_server()
