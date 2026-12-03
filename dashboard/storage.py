@@ -35,6 +35,8 @@ def save_records(records : list[dict], db_path : Path = default_db) -> int:
         )
     return len(rows)
 
+def delete_record(record_id : int, db_path : Path = )
+
 def fetch_records(db_path : Path = default_db, provider : str | None = None) -> list[dict]:
     init_db(db_path)
     with sqlite3.connect(db_path) as conn:
