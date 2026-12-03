@@ -7,6 +7,11 @@ const statusText = document.getElementById("statusText");
 const summaryBox = document.getElementById("summaryBox");
 const idleList = document.getElementById("idleList");
 const recordsBody = document.getElementById("recordsBody");
+const local_storage_key = "cloud_cost_local_records";
+
+function initUserConfigUI() {
+    const modeEl = document.getEle
+}
 
 function getUserSettings() {
     return {
