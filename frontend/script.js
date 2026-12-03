@@ -83,11 +83,13 @@ function renderSummary(summary, forecast){
         .join(", ") || "None";
     const topRegions = Object.entries(summary.by_region || {})
         .slice(0, 3)
-        .map(([reg, ]))
+        .map(([reg, amt]) => `${reg} : $${Number(amt).toFixed(2)}`)
+        .join(", ") || "None";
     
     summaryBox.innerHTML = `
     <p><strong>Total Spend : </strong> $${Number(summary.total_cost || 0).toFixed(2)} (${byProvider})</p>
     <p><strong>Top Services : </strong> ${topServices}</p>
+    <p><strong>Top Regions : </strong> ${topRegions}</p>
     <p><strong>Forecast ( 30 days ) : </strong> $${Number(forecast.projected_monthly_cost || 0).toFixed(2)} ( AVG daily : $${Number(forecast.avg_daily_cost || 0).toFixed(2)} across ${forecast.unique_days || 0} day(s))</p>
     <p><strong>Total Records : </strong> ${summary.record_count || 0}</p>
     `;
