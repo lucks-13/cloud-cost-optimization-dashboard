@@ -232,6 +232,9 @@ def run_server(host : str | None = None, port : int | None = None) -> None:
     print(f"Running API @ http://{resolved_host}:{resolved_port}/api/dashboard ( Ctrl + C to stop )")
     try:
         server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nServer stopped")
+    f
 
 if __name__ == "__main__":
     run_server()
