@@ -40,4 +40,13 @@ def metrics() -> str:
         "# TYPE k8s_cost_total_usd gauge",
         f"k8s_cost_total_usd {float(k8s['total_k8s_cost']):.2f}",
     ]
-    return "\n".join(lines) + "\"
+    return "\n".join(lines) + "\n"
+
+@app.get("/api/dashboard")
+def dashboard(provider : str | None = Query(default = None)) -> dict:
+    return get_dashboard_payload(provider = provider)
+
+@app.post("/api/records", status_code = 201)
+def create_record(record : CostRecordIn) -> dict:
+    try:
+        validated = validate_api_record(rec)
