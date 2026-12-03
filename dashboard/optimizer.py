@@ -32,6 +32,8 @@ def rec_sizing(records : list[dict], target_max_cpu : float = 25.0, savings_rati
             })
     return suggestions
 
+def summ
+
 if __name__ == "__main__":
     records = load_normalized_costs()
     idle = find_idle_resources(records)

@@ -43,12 +43,12 @@ def detect_spend_anomalies(records : list[dict], spike_multiplier : float = 1.5)
             })
     return anomalies
 
-def evaluate_budget(summary : dict, forecast : dict, monthly_budget : float = 1500.0, alert_ratio : float= 0.8) -> dict:
+def evaluate_budget(summary : dict, forecast : dict, monthly_budget : float = 1500.0, alert_ratio : float = 0.8) -> dict:
     total_cost = float(summary.get("total_cost", 0.0))
-    projected_monthly = float(summary.get("total_cost", 0.0))
-    waring_threshold = round(monthly_budget * alert_ratio, 2)
+    projected_monthly = float(forecast.get("projected_monthly_cost", 0.0))
+    warning_threshold = round(monthly_budget * alert_ratio, 2)
     over_budget = projected_monthly > monthly_budget
-    near_budget = (not over_budget) and (projected_monthly > waring_threshold)
+    near_budget = (not over_budget) and (projected_monthly >= warning_threshold)
     utilization_pct = round((projected_monthly / monthly_budget) * 100, 1) if monthly_budget > 0 else 0.0
     if over_budget:
         status = "exceeded"
@@ -62,11 +62,12 @@ def evaluate_budget(summary : dict, forecast : dict, monthly_budget : float = 15
     return {
         "monthly_budget" : round(monthly_budget, 2),
         "current_spend" : round(total_cost, 2),
-        "projected_monthly_cost" : round(total_cost, 2),
+        "projected_monthly_cost" : round(projected_monthly, 2),
         "utilization_pct" : utilization_pct,
         "status" : status,
         "message" : message
     }
+
 if __name__ == "__main__":
     records = load_normalized_costs()
     print("Forecast : ", forecast_monthly_spend(records))

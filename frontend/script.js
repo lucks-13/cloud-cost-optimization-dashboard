@@ -95,14 +95,13 @@ function renderBudget(budget) {
     if (!budgetAlert || !budget) {
         return;
     }
-    const badge = badge.status === "exceeded"
-        ?"ALERT"
+    const badge = budget.status === "exceeded"
+        ? "ALERT"
         : budget.status === "warning"
             ? "WARNING"
             : "OK";
-    budgetAlert.innerHTML = `<p><strong>Budget [${budget}] : </strong> ${budget.message} (${budget.utilization_pct}%)</p>`;
+    budgetAlert.innerHTML = `<p><strong>Budget [${badge}] : </strong> ${budget.message} (${budget.utilization_pct}%)</p>`;
 }
-
 
 function renderIdle(items) {
     if (!items || items.length === 0) {
