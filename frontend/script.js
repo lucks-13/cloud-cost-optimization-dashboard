@@ -189,6 +189,8 @@ function getFilteredRecords(records) {
 
 provideFilter.addEventListener("change", loadDashboard);
 refreshBtn.addEventListener("click", loadDashboard);
+const serviceFilterInput = document.getElementById("serviceFilter")
+
 exportCsvBtn.addEventListener("click", () => {
     const provider = provideFilter.value;
     const base_export_url = "http://127.0.0.1:8050/api/export.csv";
