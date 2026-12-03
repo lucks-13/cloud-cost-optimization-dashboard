@@ -28,7 +28,7 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
         "anomalies" : detect_spend_anomalies(records),
         "k8s_summary" : summarize_k8s_costs(k8s_pods),
         "rightsizing" : rec_sizing(records),
-        "rightsizing_summary" : summarize_rightsizing(rec_sizing(rec_sizing))
+        "rightsizing_summary" : summarize_rightsizing(rec_sizing(rec_sizing)),
         "records" : records
     }
 

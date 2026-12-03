@@ -161,6 +161,11 @@ function renderRightsizing(items) {
         .map((r) => `<li>[${r.provider.toUpperCase()}] ${r.service} - ${r.recommandation || r.recommandation} (Est. monthly savings : $${Number(r.estimated_monthly_savings).toFixed(2)})</li>`).join("");
 }
 
+function renderRightsizingSummary() {
+    const box = document.getElementById("rightsizingSummary");
+    if (!)
+}
+
 provideFilter.addEventListener("change", loadDashboard);
 refreshBtn.addEventListener("click", loadDashboard);
 exportCsvBtn.addEventListener("click", () => {
