@@ -70,8 +70,12 @@ function buildLocalPayload(records) {
                 provider : prov,
                 service : svc,
                 cost,
-                reason : `Low CPU `
-            })
+                reason : `Low CPU usage (${Number(r.cpu_percent)}%) below 10.0% threshold`,
+            });
+        }
+        if (r.cpu_percent !== null && r.cpu_percent !== undefined && Number(r.cpu_percent) < 25.0 && cost > 0) {
+            const savings = Number((cost * 30 * 0.25).toFixed(2));
+            totalSavings = Number((totalSavings + savings).toFixed(2));
         }
 
     }
