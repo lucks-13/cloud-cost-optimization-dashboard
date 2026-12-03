@@ -56,4 +56,11 @@ def create_record(record : CostRecordIn) -> dict:
     return {"saved" : validated}
 
 @app.delete("/api/records/{record_id}")
-def remove_record()
+def remove_record(record_id : int) -> dict:
+    deleted = delete_record(record_id)
+    if not deleted:
+        raise HTTPException(status_code = 404, detail = "Record not found")
+    return {"deleted_id" : record_id}
+
+@app.get("/api/export.csv")
+def export_csv(provider : str | None = )
