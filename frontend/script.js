@@ -16,7 +16,9 @@ function initUserConfigUI() {
     const saveBtn = document.getElementById("saveConfigBtn");
     const cfgStatus = document.getElementById("configStatus");
     const settings = getUserSettings();
-    if (modeEl) modeEl.value = 
+    if (modeEl) modeEl.value = settings.storageMode;
+    if (keyEl) keyEl.value = settings.userApiKey;
+    if (dbEl) keyEl
 }
 
 function getUserSettings() {
