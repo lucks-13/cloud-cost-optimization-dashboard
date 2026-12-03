@@ -47,8 +47,11 @@ async function deleteRecord(recordId) {
         });
         const body = await resp.json();
         if (!resp.ok) {
-            throw new Error()
+            throw new Error(body.error || `HTTP ${resp.status}`);
         }
+        await loadDashboard();
+    } catch (err) {
+        statusText.textContent = `Delete failed : ${err.message}`;
     }
 }
 
