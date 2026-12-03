@@ -202,5 +202,10 @@ class TestCostEngine(unittest.TestCase):
             server.server_close()
             gc.collect()
 
+    def test_rightsizing_summary_and_regions(self):
+        records = [
+            {"provider"}
+        ]
+
 if __name__ == "__main__":
     unittest.main()

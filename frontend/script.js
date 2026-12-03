@@ -139,8 +139,8 @@ function renderIdle(items) {
 }
 
 function renderRecords(records) {
-    if (!records || records.length === 0){
-        recordsBody.innerHTML = `<tr><td colspan = "6">No records found.</td></tr>`;
+    if (!records || records.length === 0) {
+        recordsBody.innerHTML = `<tr><td colspan="7">No records found.</td></tr>`;
         return;
     }
     recordsBody.innerHTML = records
@@ -153,6 +153,7 @@ function renderRecords(records) {
                 <td>${r.date}</td>
                 <td>${r.cpu_percent ?? "-"}</td>
                 <td>$${Number(r.cost).toFixed(2)}</td>
+                <td><button type="button" onclick="deleteRecord(${r.id})">Delete</button></td>
             </tr>
             `
         ).join("");
