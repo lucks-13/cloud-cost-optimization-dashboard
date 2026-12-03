@@ -85,7 +85,18 @@ function buildLocalPayload(records) {
         }
     }
     const uniqueDays = Object.keys(byDay).length;
-    const avgDaily = uniqueDays ? Number((totalCost / uniqueDays).toF)
+    const avgDaily = uniqueDays ? Number((totalCost / uniqueDays).toFixed(2)) : 0;
+    const projectedMonthly = Number((avgDaily * 30).toFixed(2));
+    return {
+        summary : {
+            total_cost : Number(totalCost.toFixed(2)),
+            by_provider : byProvider,
+            by_service : byService,
+            by_region : byRegion,
+            record_count : records.length
+        },
+        fore
+    }
 }
 
 function getUserSettings() {
