@@ -25,7 +25,11 @@ def load_env_file(env_path : Path) -> None:
         os.environ.setdefault(key, val)
 load_env_file(base_dir / ".env")
 
-def env_float(key : str, default : float) ->
+def env_float(key : str, default : float) -> float:
+    raw = os.environ.get(key)
+    if raw is None or not raw.strip():
+        return default
+    return float(raw.strip())
 
 def get_dashboard_payload(provider : str | None = None) -> dict:
     init_db()
@@ -33,6 +37,9 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
     if not records and not provider:
         save_records(load_normalized_costs())
         records = fetch_records()
+
+    idle_cpu = env_float("idle_cpu_threshold", env_float())
+
     k8s_pods = load_k8s_costs()
     summary = summarize_costs(records)
     forecast = forecast_monthly_spend(records)
