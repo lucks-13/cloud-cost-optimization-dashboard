@@ -6,7 +6,7 @@ from forecast import forecast_monthly_spend, detect_spend_anomalies, evaluate_bu
 from k8s_cost import load_k8s_costs, summarize_k8s_costs
 from loader import load_normalized_costs, summarize_costs
 from optimizer import find_idle_resources, rec_sizing, summarize_rightsizing
-from storage import fetch_records, init_db, save_records
+from storage import fetch_records, init_db, save_records, delete_record
 
 base_dir = Path(__file__).resolve().parent.parent
 f_dir = base_dir / "frontend"
@@ -172,7 +172,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json({"error" : "Invalid record id"}, status = 400)
             return
         deleted = delete_record(record_id)
-        
+        if not deleted:
+            self.send_json({"error" : "Record not found"}, status = 404)
+            return
+        self.send_json({"deleted_id" : })
+
     def send_file(self, file_path : Path, content_type : str) -> None:
         if not file_path.exists():
             self.send_json({"error" : "File not found"}, status = 404)
