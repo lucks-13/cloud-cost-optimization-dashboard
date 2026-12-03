@@ -40,7 +40,10 @@ async function deleteRecord(recordId) {
     if (!recordId) {
         return;
     }
-    statusText.textContent = 
+    statusText.textContent = "Deleting...";
+    try {
+        const resp = await fetch
+    }
 }
 
 const addRecordForm = document.getElementById("addRecordForm");
