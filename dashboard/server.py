@@ -37,18 +37,19 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
     if not records and not provider:
         save_records(load_normalized_costs())
         records = fetch_records()
-
     idle_cpu = env_float("idle_cpu_threshold", env_float("idle_cpu_threshold", 10.0))
     rightsize_cpu = env_float("rightsize_cpu_threshold", env_float("rightsize_cpu_threshold", 25.0))
-    anomaly_mult = env_float("an")
-
+    anomaly_mult = env_float("anomaly_multiplier", env_float("anomaly_multiplier", 1.5))
     k8s_pods = load_k8s_costs()
     summary = summarize_costs(records)
     forecast = forecast_monthly_spend(records)
-    rightsizing = rec_sizing(records)
+    rightsizing = rec_sizing(records, target_max_cpu = rightsize_cpu)
     return {
+        "summary" : summary,
+        "idle_resources" : find_idle_resources(records, max_cpu = idle_cpu),
+        "forecast" : forecast,
         "budget" : evaluate_budget(summary, forecast),
-        "anomalies" : detect_spend_anomalies(records),
+        "anomalies" : detect_spend_anomalies(records, spike_multiplier = anomaly_mult),
         "k8s_summary" : summarize_k8s_costs(k8s_pods),
         "rightsizing" : rightsizing,
         "rightsizing_summary" : summarize_rightsizing(rightsizing),
