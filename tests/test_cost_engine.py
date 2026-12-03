@@ -218,7 +218,16 @@ class TestCostEngine(unittest.TestCase):
     def test_delete_record(self):
         server = ThreadingHTTPServer(("127.0.0.1", 0), DashboardHandler)
         port = server.server_address[1]
-        thread = threading.Thread(target = server.)
+        thread = threading.Thread(target = server.serve_forever, daemon = True)
+        thread.start()
+        try:
+            payload = json.dumps({
+                "provider" : "gcp",
+                "service" : "Cloud Storage",
+                "region" : "asia-south1",
+                "date" : "2026-11-02",
+                "cpu_percent" : 
+            })
 
 if __name__ == "__main__":
     unittest.main()
