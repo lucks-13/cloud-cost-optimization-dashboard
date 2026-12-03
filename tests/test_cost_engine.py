@@ -226,8 +226,10 @@ class TestCostEngine(unittest.TestCase):
                 "service" : "Cloud Storage",
                 "region" : "asia-south1",
                 "date" : "2026-11-02",
-                "cpu_percent" : 
-            })
+                "cpu_percent" : 2.0,
+                "cost" : 4.50  
+            }).encode("utf-8")
+            post_req = Request(f"http://127.0.0.1:{port}/api/records", data = payload, headers = {"Content-Type" : "application/j"})
 
 if __name__ == "__main__":
     unittest.main()
