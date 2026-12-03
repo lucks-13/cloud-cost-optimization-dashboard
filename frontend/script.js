@@ -58,11 +58,12 @@ async function deleteRecord(recordId) {
     if (!recordId) {
         return;
     }
-    const {apiBase} = getUserSettings();
+    const { apiBase } = getUserSettings();
     statusText.textContent = "Deleting...";
     try {
-        const resp = await fetch(`http://127.0.0.1:8050/api/records/${encodeURIComponent(recordId)}`, {
+        const resp = await fetch(`${apiBase}/api/records/${encodeURIComponent(recordId)}`, {
             method : "DELETE",
+            headers : authHeaders(),
         });
         const body = await resp.json();
         if (!resp.ok) {

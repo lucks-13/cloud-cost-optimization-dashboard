@@ -239,6 +239,10 @@ class TestCostEngine(unittest.TestCase):
             with self.assertRaises(HTTPError) as ctx:
                 urlopen(missing_req, timeout = 5)
             self.assertEqual(ctx.exception.code, 404)
+            self.assertIsNotNone(target)
+            del_req = Request(f"http://127.0.0.1:{port}/api/records/{target['id']}", method = "DELETE")
+            with urlopen(del_req, timeout = 5) as delresp:
+                self.assertEqual(del_resp.s)
         finally:
             server.shutdown()
             server.server_close()
