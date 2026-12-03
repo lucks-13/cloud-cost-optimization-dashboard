@@ -13,7 +13,7 @@ class  CostRecordIn(BaseModel):
     service : str = Field(..., examples = ["AmazonEC2"])
     region : str = Field(default = "ap-south-1", examples = ["ap-south-1"])
     date : str = Field(..., examples = ["2026-11-02"])
-    cost = float = Field(..., ge = 0, examples = [9.50])
+    cost : float = Field(..., ge = 0, examples = [9.50])
     resource_id : str = Field(default = "", examples = ["i-0123456789abcdef0"])
     cpu_percent : float | None = Field(default = None, ge = 0, le = 100, examples = [12.5])
 
