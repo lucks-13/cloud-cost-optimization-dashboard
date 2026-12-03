@@ -208,7 +208,9 @@ class TestCostEngine(unittest.TestCase):
             {"provider" : "gcp", "service" : "Compute Engine", "region" : "asia-south-1", "cost" : 20.0, "cpu_percent" : 75.0}
         ]
         summary = summarize_costs(records)
-        self.assertEqual(s)
+        self.assertEqual(summary["by_region"]["asia-south1"], 20.0)
+        self.assertEqual(summary["by_region"]["ap-south-1"], 10.0)
+        sizing = rec_sizing(records, target_max_cpu = 25.0, savings_ratio=)
 
 if __name__ == "__main__":
     unittest.main()
