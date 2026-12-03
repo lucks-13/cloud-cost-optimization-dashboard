@@ -20,13 +20,15 @@ async function loadDashboard() {
             throw new Error(`HTTP ${response.status}`);
         }
         const data = await response.json();
+        currentRecords = data.records || [];
         renderSummary(data.summary, data.forecast);
         renderBudget(data.budget);
         renderIdle(data.idle_resources);
-        renderRecords(data.records);
+        renderRecords(getFilteredRecords(currentRecords));
         renderAnomalies(data.anomalies);
         renderK8s(data.k8s_summary);
         renderRightsizing(data.rightsizing);
+        renderRightsizingSummary(data.rightsizing_summary);
         statusText.textContent = "Ready";
     } catch (err) {
         statusText.textContent =
@@ -182,9 +184,7 @@ function getFilteredRecords(records) {
     if (!term) {
         return records || [];
     }
-    return (records || []).filter((r) =>
-        String(r.service || "").toLowerCase().includes(term) || String(r.region || "").toLowerCase().includes()
-    );
+    return (records || []).filter((r) => String(r.service || "").toLowerCase().includes(term) || String(r.region || "").toLowerCase().includes(term) || String(r.date || "").toLowerCase().includes(term));
 }
 
 provideFilter.addEventListener("change", loadDashboard);
