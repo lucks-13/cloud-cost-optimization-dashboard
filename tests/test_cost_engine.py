@@ -234,7 +234,10 @@ class TestCostEngine(unittest.TestCase):
                 pass
             with urlopen(f"http://127.0.0.1:{port}/api/dashboard?provider=gcp", timeout = 5) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                target = next((r for r in ))
+                target = next((r for r in data["records"] if r["cost"] == 4.50 and r["date"] == "2026-11-02"), None)
+                self.assertIsNone(target)
+            del_req = Request(f"http://127.0.0.1:{port}/api/records/{target['id']}", method = "DELETE")
+            with urlopen()
 
 if __name__ == "__main__":
     unittest.main()
