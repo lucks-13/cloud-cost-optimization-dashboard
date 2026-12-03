@@ -32,7 +32,8 @@ def rec_sizing(records : list[dict], target_max_cpu : float = 25.0, savings_rati
             })
     return suggestions
 
-def summ
+def summarize_rightsizing(suggestions : list[dict]) -> dict:
+    total_monthly_savings = 
 
 if __name__ == "__main__":
     records = load_normalized_costs()
