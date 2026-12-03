@@ -64,7 +64,16 @@ function buildLocalPayload(records) {
         byProvider[prov] = Number(((byProvider[prov] || 0) + cost).toFixed(2));
         byService[svc] = Number(((byService[svc] || 0) + cost).toFixed(2));
         byRegion[reg] = Number(((byRegion[reg] || 0) + cost).toFixed(2));
-        if (day) byDay[day] = Number(((by)))
+        if (day) byDay[day] = Number(((byDay[day] || 0) + cost).toFixed(2));
+        if (r.cpu_percent !== null && r.cpu_percent !== undefined && (r.cpu_percent) < 10.0 && cost > 0) {
+            idle.push({
+                provider : prov,
+                service : svc,
+                cost,
+                reason : `Low CPU `
+            })
+        }
+
     }
 }
 
