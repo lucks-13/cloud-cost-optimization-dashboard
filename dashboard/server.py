@@ -163,8 +163,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def do_DELETE(self) -> None:
         parsed = urlparse(self.path)
         parts = [p for p in parsed.path.split("/") if p]
-        if len(parts) != 3 or parts[0] != "api" or parts[1] 
-
+        if len(parts) != 3 or parts[0] != "api" or parts[1] != "records":
+            self.send_json({"error" : "Not found"}, status = 404)
+            return
+        try:
+            record_id = int(parts[2])
+        except ValueError:
+            self.send_json({"error" : "Invalid record id"}, status = 400)
+            return
+        deleted = delete_record(record_id)
+        
     def send_file(self, file_path : Path, content_type : str) -> None:
         if not file_path.exists():
             self.send_json({"error" : "File not found"}, status = 404)
