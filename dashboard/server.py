@@ -234,7 +234,8 @@ def run_server(host : str | None = None, port : int | None = None) -> None:
         server.serve_forever()
     except KeyboardInterrupt:
         print("\nServer stopped")
-    f
+    finally:
+        server.server_close()
 
 if __name__ == "__main__":
     run_server()
