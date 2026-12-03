@@ -35,9 +35,6 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
     forecast = forecast_monthly_spend(records)
     rightsizing = rec_sizing(records)
     return {
-        "summary" : summarize_costs(records),
-        "idle_resources" : find_idle_resources(records),
-        "forecast" : forecast_monthly_spend(records),
         "budget" : evaluate_budget(summary, forecast),
         "anomalies" : detect_spend_anomalies(records),
         "k8s_summary" : summarize_k8s_costs(k8s_pods),

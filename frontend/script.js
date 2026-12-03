@@ -90,10 +90,6 @@ addRecordForm.addEventListener("submit", async (event) => {
     }
 });
 
-function api_url_safe(base) {
-    return base;
-}
-
 function renderSummary(summary, forecast){
     const byProvider = Object.entries(summary.by_provider || {})
         .map(([cloud, amt]) => `${cloud.toUpperCase()} : $${Number(amt).toFixed(2)}`)
@@ -185,7 +181,7 @@ function renderRightsizing(items) {
         return;
     }
     rightsizingList.innerHTML = items
-        .map((r) => `<li>[${r.provider.toUpperCase()}] ${r.service} - ${r.recommandation || r.recommandation} (Est. monthly savings : $${Number(r.estimated_monthly_savings).toFixed(2)})</li>`).join("");
+        .map((r) => `<li>[${r.provider.toUpperCase()}] ${r.service} - ${r.recommandation} (Est. monthly savings : $${Number(r.estimated_monthly_savings).toFixed(2)})</li>`).join("");
 }
 
 function renderRightsizingSummary(rightsizingSummary) {
