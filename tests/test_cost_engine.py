@@ -229,7 +229,12 @@ class TestCostEngine(unittest.TestCase):
                 "cpu_percent" : 2.0,
                 "cost" : 4.50  
             }).encode("utf-8")
-            post_req = Request(f"http://127.0.0.1:{port}/api/records", data = payload, headers = {"Content-Type" : "application/j"})
+            post_req = Request(f"http://127.0.0.1:{port}/api/records", data = payload, headers = {"Content-Type" : "application/json"}, method = "POST")
+            with urlopen(post_req, timeout = 5):
+                pass
+            with urlopen(f"http://127.0.0.1:{port}/api/dashboard?provider=gcp", timeout = 5) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                target = next((r for r in ))
 
 if __name__ == "__main__":
     unittest.main()
