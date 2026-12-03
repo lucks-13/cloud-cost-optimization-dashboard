@@ -81,8 +81,4 @@ def export_csv(provider : str | None = Query(default = None)) -> StreamingRespon
         csv_lines.append(line)
     def iter():
         yield ("\n".join(csv_lines) + "\n").encode("utf-8")
-    return StreamingResponse(
-        iter(),
-        media_type = "text/csv; charset = utf-8",
-        headers = {"Content-Disposition" : 'attachment; filename = "cost_re"'}
-    )
+    return StreamingResponse(iter(), media_type = "text/csv; charset = utf-8", headers = {"Content-Disposition" : 'attachment; filename = "cost_records.csv"'})
