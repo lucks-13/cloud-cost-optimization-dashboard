@@ -15,7 +15,7 @@ from urllib.error import HTTPError
 from dashboard.server import DashboardHandler, ThreadingHTTPServer
 from dashboard.normalize import normalize_aws_record, normalize_azure_record,normalize_gcp_record
 from dashboard.loader import summarize_costs
-from dashboard.optimizer import find_idle_resources
+from dashboard.optimizer import find_idle_resources, summarize_rightsizing
 from dashboard.forecast import forecast_monthly_spend
 from dashboard.k8s_cost import summarize_k8s_costs
 from dashboard.optimizer import rec_sizing
@@ -210,7 +210,9 @@ class TestCostEngine(unittest.TestCase):
         summary = summarize_costs(records)
         self.assertEqual(summary["by_region"]["asia-south1"], 20.0)
         self.assertEqual(summary["by_region"]["ap-south-1"], 10.0)
-        sizing = rec_sizing(records, target_max_cpu = 25.0, savings_ratio=)
+        sizing = rec_sizing(records, target_max_cpu = 25.0, savings_ratio = 0.25)
+        rs_summary = summarize_rightsizing(sizing)
+        self.assertEqual(rs_summary["recommendation_count"])
 
 if __name__ == "__main__":
     unittest.main()
