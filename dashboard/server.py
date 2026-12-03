@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlparse
 from forecast import forecast_monthly_spend, detect_spend_anomalies, evaluate_budget
 from k8s_cost import load_k8s_costs, summarize_k8s_costs
 from loader import load_normalized_costs, summarize_costs
-from optimizer import find_idle_resources, rec_sizing
+from optimizer import find_idle_resources, rec_sizing, summarize_rightsizing
 from storage import fetch_records, init_db, save_records
 
 base_dir = Path(__file__).resolve().parent.parent
@@ -28,6 +28,7 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
         "anomalies" : detect_spend_anomalies(records),
         "k8s_summary" : summarize_k8s_costs(k8s_pods),
         "rightsizing" : rec_sizing(records),
+        "rightsizing_summary" : summarize_rightsizing(rec_sizing(rec_sizing))
         "records" : records
     }
 
