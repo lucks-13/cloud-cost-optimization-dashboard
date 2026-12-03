@@ -204,15 +204,16 @@ class TestCostEngine(unittest.TestCase):
 
     def test_rightsizing_summary_and_regions(self):
         records = [
-            {"provider" : "aws", "service" : "AmazonEC2", "region" : "ap-south-1", "cost" : 10.0, "cpu_percent" : 5.0},
-            {"provider" : "gcp", "service" : "Compute Engine", "region" : "asia-south-1", "cost" : 20.0, "cpu_percent" : 75.0}
+            {"provider" : "aws", "service" : "AmazonEC2", "region" : "ap-south-1", "date" : "2026-11-01", "cost" : 10.0, "cpu_percent" : 5.0},
+            {"provider" : "gcp", "service" : "Compute Engine", "region" : "asia-south1", "date" : "2026-11-01", "cost" : 20.0, "cpu_percent" : 75.0}
         ]
         summary = summarize_costs(records)
         self.assertEqual(summary["by_region"]["asia-south1"], 20.0)
         self.assertEqual(summary["by_region"]["ap-south-1"], 10.0)
         sizing = rec_sizing(records, target_max_cpu = 25.0, savings_ratio = 0.25)
         rs_summary = summarize_rightsizing(sizing)
-        self.assertEqual(rs_summary["recommendation_count"])
+        self.assertEqual(rs_summary["recommendation_count"], 1)
+        self.assertEqual(rs_summary["total_estimated_monthly_savings"], 75.0)
 
 if __name__ == "__main__":
     unittest.main()
