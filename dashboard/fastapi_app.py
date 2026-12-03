@@ -20,3 +20,24 @@ class  CostRecordIn(BaseModel):
 @app.get("/health")
 def health() -> dict:
     return {"status" : "ok"}
+
+@app.get("/metrics", response_class = PlainTextResponse)
+def metrics() -> str:
+    payload = get_dashboard_payload()
+    summary = payload["summary"]
+    k8s = payload["k8s_summary"]
+    lines = [
+        "# HELP cloud_cost_total_usd Total cloud spend in USD",
+        "# TYPE cloud_cost_total_usd gauge",
+        f"cloud_cost_total_usd {float(summary['total_cost']):.2f}",
+        "# HELP cloud_cost_records_total Total normalized cost records",
+        "# TYPE cloud_cost_records_total gauge",
+        f"cloud_cost_records_total {int(summary['record_count'])}",
+        "# HELP cloud_idle_resources_total Number of idle resource alerts",
+        "# TYPE cloud_idle_resources_total gauge",
+        f"cloud_idle_resources_total {len(payload['idle_resources'])}",
+        "# HELP k8s_cost_total_usd Total Kubernetes pod cost in USD",
+        "# TYPE k8s_cost_total_usd gauge",
+        f"k8s_cost_total_usd {float(k8s['total_k8s_cost']):.2f}",
+    ]
+    return "\n".join(lines) + "\"
