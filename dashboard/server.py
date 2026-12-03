@@ -2,7 +2,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-from forecast import forecast_monthly_spend, detect_spend_anomalies
+from forecast import forecast_monthly_spend, detect_spend_anomalies, evaluate_budget
 from k8s_cost import load_k8s_costs, summarize_k8s_costs
 from loader import load_normalized_costs, summarize_costs
 from optimizer import find_idle_resources, rec_sizing
@@ -18,6 +18,8 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
         save_records(load_normalized_costs())
         records = fetch_records()
     k8s_pods = load_k8s_costs()
+    summary = summarize_costs(records)
+    fore
     return {
         "summary" : summarize_costs(records),
         "idle_resources" : find_idle_resources(records),

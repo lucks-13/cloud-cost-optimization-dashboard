@@ -61,7 +61,11 @@ def evaluate_budget(summary : dict, forecast : dict, monthly_budget : float = 15
         message = f"Projected 30-day spend (${projected_monthly:.2f}) is within monthly budget (${monthly_budget:.2f})"
     return {
         "monthly_budget" : round(monthly_budget, 2),
-        "current_spend" : 
+        "current_spend" : round(total_cost, 2),
+        "projected_monthly_cost" : round(total_cost, 2),
+        "utilization_pct" : utilization_pct,
+        "status" : status,
+        "message" : message
     }
 if __name__ == "__main__":
     records = load_normalized_costs()
