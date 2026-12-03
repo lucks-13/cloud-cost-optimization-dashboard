@@ -10,7 +10,13 @@ const recordsBody = document.getElementById("recordsBody");
 const local_storage_key = "cloud_cost_local_records";
 
 function initUserConfigUI() {
-    const modeEl = document.getEle
+    const modeEl = document.getElementById("storageMode");
+    const keyEl = document.getElementById("userApiKey");
+    const dbEl = document.getElementById("userDbUrl");
+    const saveBtn = document.getElementById("saveConfigBtn");
+    const cfgStatus = document.getElementById("configStatus");
+    const settings = getUserSettings();
+    if (modeEl) modeEl.value = 
 }
 
 function getUserSettings() {
