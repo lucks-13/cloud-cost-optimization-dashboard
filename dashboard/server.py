@@ -163,7 +163,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self) -> None:
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 
@@ -224,15 +224,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def log_message(self, format : str, *args) -> None:
         return
 
-def run_server(host : str = "127.0.0.1", port : int = 8050) -> None:
-    server = ThreadingHTTPServer((host, port), DashboardHandler)
-    print(f"Running API at http://{host}:{port}/api/dashboard ( Ctrl + C to stop )")
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nServer stopped")
-    finally:
-        server.server_close()
+def run_server(host : str | None = None, port : int | None = None) -> None:
+    resolved_host = host or os.environ.get("app_host") or 
 
 if __name__ == "__main__":
     run_server()
