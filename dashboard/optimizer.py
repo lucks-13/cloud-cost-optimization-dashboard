@@ -8,7 +8,7 @@ def find_idle_resources(records : list[dict], max_cpu : float = 10.0) -> list[di
             suggestions.append({
                 "provider" : rec["provider"],
                 "service" : rec["service"],
-                "resource_id" : rec["resource_id"],
+                "resource_id" : rec.get("resource_id", ""),
                 "cost" : rec["cost"],
                 "cpu_percent" : float(cpu),
                 "reason" : f"Low CPU usage ({float(cpu)}%) below {max_cpu}% threshold"
@@ -24,7 +24,7 @@ def rec_sizing(records : list[dict], target_max_cpu : float = 25.0, savings_rati
             suggestions.append({
                 "provider" : rec["provider"],
                 "service" : rec["service"],
-                "resource_id" : rec["resource_id"],
+                "resource_id" : rec.get("resource_id", ""),
                 "cost" : rec["cost"],
                 "cpu_percent" : float(cpu),
                 "estimated_monthly_savings" : monthly_savings,

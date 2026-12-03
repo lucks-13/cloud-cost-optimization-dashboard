@@ -215,5 +215,10 @@ class TestCostEngine(unittest.TestCase):
         self.assertEqual(rs_summary["recommendation_count"], 1)
         self.assertEqual(rs_summary["total_estimated_monthly_savings"], 75.0)
 
+    def test_delete_record(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), DashboardHandler)
+        port = server.server_address[1]
+        thread = threading.Thread(target = server.)
+
 if __name__ == "__main__":
     unittest.main()
