@@ -11,4 +11,7 @@ app.add_middleware(CORSMiddleware, allow_origins = ["*"], allow_credentials = Fa
 class  CostRecordIn(BaseModel):
     provider : str = Field(..., examples = ["aws", "azure", "gcp"])
     service : str = Field(..., examples = ["AmazonEC2"])
-    region : Field
+    region : str = Field(default = "ap-south-1", examples = ["ap-south-1"])
+    date : str = Field(..., examples = ["2026-11-02"])
+    cost = float = Field(..., ge = 0, examples = [9.50])
+    resource_id 
