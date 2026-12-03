@@ -229,7 +229,9 @@ def run_server(host : str | None = None, port : int | None = None) -> None:
     raw_port = port if port is not None else (os.environ.get("PORT") or os.environ.get("app_port") or os.environ.get("APP_PORT") or "8050")
     resolved_port = int(raw_port)
     server = ThreadingHTTPServer((resolved_host, resolved_port), DashboardHandler)
-    print(f"Running API @ http://{resolved_host}:{resolved_port}/api/dashboard ")
+    print(f"Running API @ http://{resolved_host}:{resolved_port}/api/dashboard ( Ctrl + C to stop )")
+    try:
+        server.serve_forever()
 
 if __name__ == "__main__":
     run_server()
