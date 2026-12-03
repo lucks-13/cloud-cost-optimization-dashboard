@@ -11,8 +11,15 @@ const recordsBody = document.getElementById("recordsBody");
 function getUserSettings() {
     return {
         apiBase : (localStorage.getItem("api_base_url") || default_api_base).replace(/\/+$/, ""),
-        
+        userApiKey : localStorage.getItem("user_api_key") || "",
+        userDbUrl : localStorage.getItem("user_db_url") || "",
+        storageMode : localStorage.getItem("storage_mode") ||"local"
     };
+}
+
+function authHeaders() {
+    const {userApiKey, userDbUrl} = getUserSettings();
+    const 
 }
 
 async function loadDashboard() {
