@@ -20,6 +20,7 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
     k8s_pods = load_k8s_costs()
     summary = summarize_costs(records)
     forecast = forecast_monthly_spend(records)
+    rightsizing = rec_sizing(records)
     return {
         "summary" : summarize_costs(records),
         "idle_resources" : find_idle_resources(records),
@@ -27,8 +28,8 @@ def get_dashboard_payload(provider : str | None = None) -> dict:
         "budget" : evaluate_budget(summary, forecast),
         "anomalies" : detect_spend_anomalies(records),
         "k8s_summary" : summarize_k8s_costs(k8s_pods),
-        "rightsizing" : rec_sizing(records),
-        "rightsizing_summary" : summarize_rightsizing(rec_sizing(rec_sizing)),
+        "rightsizing" : rightsizing,
+        "rightsizing_summary" : summarize_rightsizing(rightsizing),
         "records" : records
     }
 

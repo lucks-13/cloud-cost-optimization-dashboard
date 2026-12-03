@@ -161,12 +161,12 @@ function renderRightsizing(items) {
         .map((r) => `<li>[${r.provider.toUpperCase()}] ${r.service} - ${r.recommandation || r.recommandation} (Est. monthly savings : $${Number(r.estimated_monthly_savings).toFixed(2)})</li>`).join("");
 }
 
-function renderRightsizingSummary() {
+function renderRightsizingSummary(rightsizingSummary) {
     const box = document.getElementById("rightsizingSummary");
     if (!box || !rightsizingSummary) {
         return;
     }
-    box.innerHTML = `<p><strong>Total Est. Monthly Savings : </strong> $${Number(rightsizingSummary.total_estimated_monthly_savings || 0).toFixed(2)} across ${rightsizingSummary.recommandation_count || 0} recommendation(s) </p>`;
+    box.innerHTML = `<p><strong>Total Est. Monthly Savings : </strong> $${Number(rightsizingSummary.total_estimated_monthly_savings || 0).toFixed(2)} across ${rightsizingSummary.recommendation_count || 0} recommendation(s)</p>`;
 }
 
 provideFilter.addEventListener("change", loadDashboard);

@@ -26,6 +26,7 @@ def summarize_costs(records : list[dict]) -> dict:
     total_cost = 0.0
     by_provider : dict[str, float] = {}
     by_service : dict[str, float] = {}
+    by_region
     for rec in records:
         cost = rec["cost"]
         provider = rec["provider"]

@@ -33,7 +33,7 @@ def rec_sizing(records : list[dict], target_max_cpu : float = 25.0, savings_rati
     return suggestions
 
 def summarize_rightsizing(suggestions : list[dict]) -> dict:
-    total_monthly_savings = round(sum(float(item.get("exstimated_monthly_")) for item in suggestions), 2)
+    total_monthly_savings = round(sum(float(item.get("estimated_monthly_savings", 0.0)) for item in suggestions) ,2)
     return {
         "recommendation_count" : len(suggestions),
         "total_estimated_monthly_savings" : total_monthly_savings
