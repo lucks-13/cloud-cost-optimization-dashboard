@@ -70,5 +70,13 @@ def export_csv(provider : str | None = Query(default = None)) -> StreamingRespon
     csv_lines = [header]
     for r in rows:
         line = ",".join([
-            str()
+            str(r.get("id", "")),
+            str(r.get("provider", "")),
+            f"\"{str(r.get('service', '')).replace('\"', '\"\"')}\"",
+            str(r.get("region", "")),
+            "" if r.get("cpu_percent") is None else str(r.get("cpu_percent")),
+            str(r.get("cost", "")),
+            f"\"{str(r.get('resource_id', '')).replace('\"', '\"\"')}\"",
         ])
+        csv_lines.append(line)
+        
