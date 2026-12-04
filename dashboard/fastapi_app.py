@@ -84,7 +84,6 @@ def export_csv(provider : str | None = Query(default = None)) -> StreamingRespon
     for r in rows:
         line = ",".join([
             str(r.get("id", "")),
-            
             str(r.get("provider", "")),
             f"\"{str(r.get('service', '')).replace('\"', '\"\"')}\"",
             str(r.get("region", "")),

@@ -41,6 +41,7 @@ function initUserConfigUI() {
     const keyEl = document.getElementById("userApiKey");
     const dbEl = document.getElementById("userDbUrl");
     const saveBtn = document.getElementById("saveConfigBtn");
+    const sampleBtn = document.getElementById("loadSampleBtn");
     const cfgStatus = document.getElementById("configStatus");
     const settings = getUserSettings();
     if (modeEl) modeEl.value = settings.storageMode;
