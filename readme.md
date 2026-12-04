@@ -22,7 +22,7 @@ Refer this image for reference
 
 ![alt text](frontend/asset/image.png)
 
-API Key (Owner / Viewer) = password you entered in the env 
+API Key (Owner / Viewer) = password you entered in the env page while deploying backend, also add all the api keys for which you have to monitor while deploying the backend
 
 # How to run this project locally
 ```
