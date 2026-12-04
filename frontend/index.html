@@ -9,15 +9,18 @@
     <h1>Cloud Cost Optimization Dashboard</h1>
     <section id="userConfigBox">
         <h2>User Connection &amp; Storage</h2>
+        <p>Try with <strong>Local Browser Storage</strong> (no setup, no card needed) or connect your <strong>Backend / DB</strong>.</p>
         <label>Storage Mode :
             <select id="storageMode">
-                <option value="local">Local Storage (Browser)</option>
+                <option value="local">Local Storage (Browser / Sample Data)</option>
                 <option value="backend">Connected Backend / DB</option>
             </select>
         </label>
-        <label>User API Key : <input id="userApiKey" type="password" placeholder="Optional API Key" /></label>
+        <label>Backend API Url : <input id="apiBaseUrl" type="text" placeholder="https://your-api.onrender.com" /></label>
+        <label>API Key (Owner / Viewer) : <input id="userApiKey" type="password" placeholder="Optional API Key" /></label>
         <label>User DB Url : <input id="userDbUrl" type="text" placeholder="Optional DB connection string" /></label>
         <button id="saveConfigBtn" type="button">Save connection</button>
+        <button id="loadSampleBtn" type="button">Load Sample Data</button>
         <span id="configStatus"></span>
     </section>
     <div>

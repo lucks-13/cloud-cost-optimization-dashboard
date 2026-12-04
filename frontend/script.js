@@ -317,17 +317,20 @@ function renderAnomalies(items) {
 }
 
 function renderK8s(k8s) {
+    const k8sBox = document.getElementById("k8sBox");
+    if (!k8sBox) return;
     if (!k8s) {
         k8sBox.innerHTML = "<p>No Kubernetes data.</p>";
         return;
     }
     const byNs = Object.entries(k8s.by_namespace || {})
-        .map(([ns, amt]) => `${ns} : $${Number(amt).toFixed(2)}`)
-        .join(", ") || "None";
+        .map(([ns, amt]) => `${ns} : $${Number(amt).toFixed(2)}`).join(", ") || "None";
     k8sBox.innerHTML = `<p><strong>Total K8s Spend : </strong> $${Number(k8s.total_k8s_cost || 0).toFixed(2)} (${byNs}) across ${k8s.pod_count || 0} pod(s)</p>`;
 }
 
 function renderRightsizing(items) {
+    const rightsizingList = document.getElementById("rightsizingList");
+    if (!rightsizingList) return;
     if (!items || items.length === 0) {
         rightsizingList.innerHTML = "<li>No rightsizing recommendations.</li>";
         return;
@@ -338,9 +341,7 @@ function renderRightsizing(items) {
 
 function renderRightsizingSummary(rightsizingSummary) {
     const box = document.getElementById("rightsizingSummary");
-    if (!box || !rightsizingSummary) {
-        return;
-    }
+    if (!box || !rightsizingSummary) return;
     box.innerHTML = `<p><strong>Total Est. Monthly Savings : </strong> $${Number(rightsizingSummary.total_estimated_monthly_savings || 0).toFixed(2)} across ${rightsizingSummary.recommendation_count || 0} recommendation(s)</p>`;
 }
 
@@ -354,7 +355,7 @@ if (serviceFilterInput) {
 }
 exportCsvBtn.addEventListener("click", () => {
     const provider = provideFilter.value;
-    const {apiBase} = getUserSettings();
+    const { apiBase } = getUserSettings();
     const base_export_url = `${apiBase}/api/export.csv`;
     const export_url = provider ? `${base_export_url}?provider=${encodeURIComponent(provider)}` : base_export_url;
     window.location.href = export_url;
