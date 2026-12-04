@@ -60,4 +60,11 @@ This gives health status and cost / idle / kubernetes metrics
 
 * normalizing muti cloud billing schemas into a unified model
 * building rest api with fast api, pydantic validation, cors and sqlalchemy with alembic migrations
-* implementing idle resource detection, rightsizing savingestimates
+* implementing idle resource detection, rightsizing savingestimates, daily spend anomaly detection and forcasting
+
+# Ai Disclosure
+
+used AI alot this a very complicated project so technically i cannot build them without using ai { here ai means chatgpt, gemini, claude not ai agent like claude code, codex } so i use ai as learning
+
+the styling and some insider files like vercel , .yml , dockerfile etc. files are ai generated
+
