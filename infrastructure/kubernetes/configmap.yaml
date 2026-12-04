@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-cost-dashboard-config
+data:
+  app_host: "0.0.0.0"
+  app_port: "8050"
+  idle_cpu_threshold: "10.0"
+  rightsize_cpu_threshold: "25.0"
+  anomaly_multiplier: "1.5"

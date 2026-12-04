@@ -15,8 +15,8 @@ def upgrade() -> None:
         sa.Column("region", sa.Text(), nullable = False),
         sa.Column("date", sa.Text(), nullable = False),
         sa.Column("cost", sa.Float(), nullable = False),
-        sa.Column("resource_id", sa.Text(), nullable = False),
-        sa.Column("region", sa.(), nullable = False),
+        sa.Column("resource_id", sa.Text(), nullable = True),
+        sa.Column("cpu_percent", sa.Float(), nullable = True),
     )
 
 def downgrade() -> None:
