@@ -1,5 +1,4 @@
 const default_api_base = window.api_base_url || localStorage.getItem("api_base_url") || "http://127.0.0.1:8050";
-const api_url = `${default_api_base}/api/dashboard`;
 const provideFilter = document.getElementById("providerFilter");
 const refreshBtn = document.getElementById("refreshBtn");
 const exportCsvBtn = document.getElementById("exportCsvBtn");
@@ -7,7 +6,12 @@ const statusText = document.getElementById("statusText");
 const summaryBox = document.getElementById("summaryBox");
 const idleList = document.getElementById("idleList");
 const recordsBody = document.getElementById("recordsBody");
+const addRecordForm = document.getElementById("addRecordForm");
+const formStatus = document.getElementById("formStatus");
 const local_storage_key = "cloud_cost_local_records";
+
+
+
 
 function initUserConfigUI() {
     const modeEl = document.getElementById("storageMode");
@@ -119,14 +123,7 @@ function buildLocalPayload(records) {
     };
 }
 
-function getUserSettings() {
-    return {
-        apiBase : (localStorage.getItem("api_base_url") || default_api_base).replace(/\/+$/, ""),
-        userApiKey : localStorage.getItem("user_api_key") || "",
-        userDbUrl : localStorage.getItem("user_db_url") || "",
-        storageMode : localStorage.getItem("storage_mode") ||"local"
-    };
-}
+
 
 function authHeaders() {
     const {userApiKey, userDbUrl} = getUserSettings();
