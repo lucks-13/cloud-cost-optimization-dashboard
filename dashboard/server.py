@@ -167,10 +167,22 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type, X-User-Api-Key, X-User-Db-Url")
         self.end_headers()
 
+    def verify_write(self) -> None:
+        pass
+
+    def target_db(self):
+        cus = (self.headers.get("X-User-Db-Url") or "").strip()
+        return cus if cus else default_db
+
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
         if parsed.path != "/api/records":
             self.send_json({"error" : "Not found"}, status = 404)
+            return
+        try:
+            self.verify_write()
+        except PermissionError as exc:
+            self.send_json({"error" : str(exc)}, status = 403)
             return
         length = int(self.headers.get("Content-Length", "0"))
         raw_body = self.rfile.read(length)
@@ -180,7 +192,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         except (ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
             self.send_json({"error" : str(exc)}, status = 400)
             return
-        save_records([record])
+        save_records([record], db_path = self.target_db())
         self.send_json({"saved" : record}, status = 201)
 
     def do_DELETE(self) -> None:
@@ -190,11 +202,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json({"error" : "Not found"}, status = 404)
             return
         try:
+            self.verify_write()
+        except PermissionError as exc:
+            self.send_json({"error" : str(exc)}, status = 403)
+            return
+        try:
             record_id = int(parts[2])
         except ValueError:
             self.send_json({"error" : "Invalid record id"}, status = 400)
             return
-        deleted = delete_record(record_id)
+        deleted = delete_record(record_id, db_path = self.target_db())
         if not deleted:
             self.send_json({"error" : "Record not found"}, status = 404)
             return
