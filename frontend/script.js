@@ -12,11 +12,11 @@ const local_storage_key = "cloud_cost_local_records";
 
 const sampleRecords = [
     { id : 101, provider : "aws", service : "AmazonEC2", region : "ap-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
-    { id : 102, provider : "aws", service : "AmazonS3", region : "ap-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
-    { id : 103, provider : "azure", service : "Virtual Machines", region : "centralindia", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
-    { id : 104, provider : "azure", service : "Storage", region : "centralindia", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
-    { id : 105, provider : "gcp", service : "Compute Engine", region : "asia-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
-    { id : 106, provider : "gcp", service : "Cloud Storage", region : "asia-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 }
+    { id : 102, provider : "aws", service : "AmazonS3", region : "ap-south-1", date : "2026-11-01", cpu_percent : null, cost : 4.25 },
+    { id : 103, provider : "azure", service : "Virtual Machines", region : "centralindia", date : "2026-11-01", cpu_percent : 5.0, cost : 18.75 },
+    { id : 104, provider : "azure", service : "Storage", region : "centralindia", date : "2026-11-01", cpu_percent : null, cost : 3.40 },
+    { id : 105, provider : "gcp", service : "Compute Engine", region : "asia-south-1", date : "2026-11-01", cpu_percent : 1.8, cost : 11.20 },
+    { id : 106, provider : "gcp", service : "Cloud Storage", region : "asia-south-1", date : "2026-11-01", cpu_percent : null, cost : 2.10 }
 ];
 
 function getUserSettings() {
@@ -49,6 +49,11 @@ function initUserConfigUI() {
     if (saveBtn) {
         saveBtn.addEventListener("click", () => {
             if (modeEl) localStorage.setItem("storage_mode", modeEl.value);
+            if (apiEl) {
+                const cleanedApi = apiEl.value.trim().replace(/\/+$/, "");
+                if (cleanedApi) localStorage.setItem("api_base_url", cleanedApi);
+                else localStorage.removeItem("api_base_url");
+            }
             if (keyEl) localStorage.setItem("user_api_key", keyEl.value.trim());
             if (dbEl) localStorage.setItem("user_db_url", dbEl.value.trim());
             if (cfgStatus) cfgStatus.textContent = "Saved!";
