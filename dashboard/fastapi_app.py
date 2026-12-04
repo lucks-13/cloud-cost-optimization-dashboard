@@ -1,5 +1,5 @@
 import os
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -17,6 +17,8 @@ class  CostRecordIn(BaseModel):
     cost : float = Field(..., ge = 0, examples = [9.50])
     resource_id : str = Field(default = "", examples = ["i-0123456789abcdef0"])
     cpu_percent : float | None = Field(default = None, ge = 0, le = 100, examples = [12.5])
+
+def verify_write_access(x_user_api_key : str | None, x_user_db_url : )
 
 @app.get("/health")
 def health() -> dict:
