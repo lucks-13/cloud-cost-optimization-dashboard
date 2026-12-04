@@ -394,7 +394,16 @@ function destroyChart(id) {
     }
 }
 
-fun
+function renderCharts(data) {
+    if (typeof Chart === "undefined") return;
+    const dailyMap = {};
+    for (const r of (data.records || [])) {
+        if (!r.date) continue;
+        dailyMap[r.date] = Number(((dailyMap[r.date] || 0) + Number(r.cost || 0)).toFixed(2));
+    }
+    const sortedDa
+
+}
 
 function renderRightsizingSummary(rightsizingSummary) {
     const box = document.getElementById("rightsizingSummary");
