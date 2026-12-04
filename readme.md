@@ -56,3 +56,8 @@ GET /metrics
 ```
 This gives health status and cost / idle / kubernetes metrics
 
+# what i have learned
+
+* normalizing muti cloud billing schemas into a unified model
+* building rest api with fast api, pydantic validation, cors and sqlalchemy with alembic migrations
+* implementing idle resource detection, rightsizing savingestimates
