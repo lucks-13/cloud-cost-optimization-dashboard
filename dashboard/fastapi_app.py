@@ -54,8 +54,8 @@ def metrics() -> str:
     return "\n".join(lines) + "\n"
 
 @app.get("/api/dashboard")
-def dashboard(provider : str | None = Query(default = None)) -> dict:
-    return get_dashboard_payload(provider = provider)
+def dashboard(provider : str | None = Query(default = None), x_user_db_url : str | None = Header(default = None)) -> dict:
+    return get_dashboard_payload(provider = provider, db_path = target_db(x_user_db_url))
 
 def target_db(x_user_db_url : str | None):
     c = (x_user_db_url or "").strip()
@@ -80,8 +80,8 @@ def remove_record(record_id : int, x_user_api_key : str | None = Header(default 
     return {"deleted_id" : record_id}
 
 @app.get("/api/export.csv")
-def export_csv(provider : str | None = Query(default = None)) -> StreamingResponse:
-    payload = get_dashboard_payload(provider = provider)
+def export_csv(provider : str | None = Query(default = None), x_user_db_url : str | None = Header(default = None)) -> StreamingResponse:
+    payload = get_dashboard_payload(provider = provider, db_path = target_db(x_user_db_url))
     rows = payload["records"]
     header = "id, provider, service, region, date, cpu_percent, cost, resource_id"
     csv_lines = [header]

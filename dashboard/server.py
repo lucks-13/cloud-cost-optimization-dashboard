@@ -7,7 +7,7 @@ from forecast import forecast_monthly_spend, detect_spend_anomalies, evaluate_bu
 from k8s_cost import load_k8s_costs, summarize_k8s_costs
 from loader import load_normalized_costs, summarize_costs
 from optimizer import find_idle_resources, rec_sizing, summarize_rightsizing
-from storage import fetch_records, init_db, save_records, delete_record
+from storage import fetch_records, init_db, save_records, delete_record, default_db
 
 base_dir = Path(__file__).resolve().parent.parent
 f_dir = base_dir / "frontend"
@@ -31,12 +31,12 @@ def env_float(key : str, default : float) -> float:
         return default
     return float(raw.strip())
 
-def get_dashboard_payload(provider : str | None = None) -> dict:
-    init_db()
-    records = fetch_records(provider = provider)
+def get_dashboard_payload(provider : str | None = None, db_path : Path | str = default_db) -> dict:
+    init_db(db_path)
+    records = fetch_records(db_path = db_path, provider = provider)
     if not records and not provider:
-        save_records(load_normalized_costs())
-        records = fetch_records()
+        save_records(load_normalized_costs(), db_path = db_path)
+        records = fetch_records(db_path = db_path)
     idle_cpu = env_float("idle_cpu_threshold", env_float("idle_cpu_threshold", 10.0))
     rightsize_cpu = env_float("rightsize_cpu_threshold", env_float("rightsize_cpu_threshold", 25.0))
     anomaly_mult = env_float("anomaly_multiplier", env_float("anomaly_multiplier", 1.5))
