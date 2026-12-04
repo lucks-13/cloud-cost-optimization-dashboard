@@ -10,7 +10,13 @@ def upgrade() -> None:
     op.create_table(
         "cost_records",
         sa.Column("id", sa.Integer(), primary_key = True, autoincrement = True),
-        sa.Column
+        sa.Column("provider", sa.Text(), nullable = False),
+        sa.Column("service", sa.Text(), nullable = False),
+        sa.Column("region", sa.Text(), nullable = False),
+        sa.Column("date", sa.Text(), nullable = False),
+        sa.Column("cost", sa.Float(), nullable = False),
+        sa.Column("resource_id", sa.Text(), nullable = False),
+        sa.Column("region", sa.(), nullable = False),
     )
 
 def downgrade() -> None:
