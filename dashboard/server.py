@@ -134,6 +134,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             rows = payload["records"]
             header = "id, provider, service, region, date, cpu_percent, cost, resource_id"
             csv_lines = [header]
+            
             for r in rows:
                 line = ",".join([
                     str(r.get("id", "")),
