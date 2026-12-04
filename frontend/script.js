@@ -133,6 +133,11 @@ function buildLocalPayload(records) {
     const uniqueDays = Object.keys(byDay).length;
     const avgDaily = uniqueDays ? Number((totalCost / uniqueDays).toFixed(2)) : 0;
     const projectedMonthly = Number((avgDaily * 30).toFixed(2));
+    const dayValues = Object.values(byDay);
+    const localAnomalies = [];
+    if (dayValues.length >= 2) {
+        const avg = dayValues.reduce((a, ))
+    }
     return {
         summary : {
             total_cost : Number(totalCost.toFixed(2)),
