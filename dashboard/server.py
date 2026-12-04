@@ -168,7 +168,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def verify_write(self) -> None:
-        pass
+        owner_key = os.environ.get("OWNER_API_KEY", "").strip()
+        if not owner_key:
+            return
+        user_db = (self.headers.get("X-User-Db-Url") or "").strip()
+        if user_db:
+            return
+        user_key = (self.headers.get("X-User-Api-Key") or "").strip()
+        if user_key == owner_key:
+            return
+        raise PermissionError("")
 
     def target_db(self):
         cus = (self.headers.get("X-User-Db-Url") or "").strip()
