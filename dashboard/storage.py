@@ -60,10 +60,20 @@ def save_records(records : list[dict], db_path : Path | str = default_db) -> int
                 "region" : rec["region"],
                 "date" : rec["date"],
                 "cost" : rec["cost"],
-                "resource_id" : rec.get("resource")
+                "resource_id" : rec.get("resource_id", ""),
+                "cpu_percent" : rec.get("cpu_percent")
             }
             for rec in records
         ]
+        engine = create_engine(pg, pool_pre_ping = True)
+        with engine.begin() as conn:
+            conn.execute(
+                text("""
+                    INSERT INTO cost_records (provider, service, region, date, cost, resource_id, cpu_percent)
+                    VALUES (:provider, :service, :region, :date, :cost, :resource_id, :cpu_percent)
+                """),
+                rows)
+    rows = [(rec["provider"], rec["service"], rec["region"], rec["date"], rec["cost"], rec.get("resource_id", ""), rec.get)]
 
 def delete_record(record_id : int, db_path : Path = default_db) -> bool:
     init_db(db_path)
