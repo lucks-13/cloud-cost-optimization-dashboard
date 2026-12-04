@@ -18,15 +18,14 @@ class CostRecordIn(BaseModel):
     resource_id : str = Field(default = "", examples = ["i-0123456789abcdef0"])
     cpu_percent : float | None = Field(default = None, ge = 0, le = 100, examples = [12.5])
 
-def verify_write_access(x_user_api_key : str | None, x_user_db_url : str | None) -> None:
+def verify_write_access(x_user_api_key : str | None) -> None:
     owner_key = os.environ.get("OWNER_API_KEY", "").strip()
     if not owner_key:
         return
-    if x_user_db_url and x_user_db_url.strip():
+    user_key = (x_user_api_key or "").strip()
+    if user_key == owner_key:
         return
-    if x_user_api_key and x_user_api_key.strip() == owner_key:
-        return
-    raise HTTPException(status_code = 403, detail = "Owner key required to modify hosted data. Switch to Local Storage in the UI or supply your own DB URL.")
+    raise HTTPException(status_code = 403, detail = "Owner key required to modify data.")
 
 @app.get("/health")
 def health() -> dict:
@@ -63,13 +62,13 @@ def target_db(x_user_db_url : str | None):
 
 @app.post("/api/records", status_code = 201)
 def create_record(record : CostRecordIn, x_user_api_key : str | None = Header(default = None), x_user_db_url : str | None = Header(default = None)) -> dict:
-    verify_write_access(x_user_api_key, x_user_db_url)
+    verify_write_access(x_user_api_key)
     try:
         validated = validate_api_record(record.model_dump())
     except (ValueError, KeyError, TypeError) as exc:
-        raise HTTPException(status_code = 400, detail = str(exc)) from exc
-    save_records([validated], db_path = target_db(x_user_db_url))
-    return {"saved" : validated}
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    save_records([validated], db_path=target_db(x_user_db_url))
+    return {"saved"v: validated}
 
 @app.delete("/api/records/{record_id}")
 def remove_record(record_id : int, x_user_api_key : str | None = Header(default = None), x_user_db_url :  str | None = Header(default = None)) -> dict:
