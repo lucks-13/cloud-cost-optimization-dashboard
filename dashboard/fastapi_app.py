@@ -18,7 +18,9 @@ class  CostRecordIn(BaseModel):
     resource_id : str = Field(default = "", examples = ["i-0123456789abcdef0"])
     cpu_percent : float | None = Field(default = None, ge = 0, le = 100, examples = [12.5])
 
-def verify_write_access(x_user_api_key : str | None, x_user_db_url : )
+def verify_write_access(x_user_api_key : str | None, x_user_db_url : str | None) -> None:
+    owner_key = os.environ.get("OWNER_API_KEY", "").strip()
+    if not 
 
 @app.get("/health")
 def health() -> dict:
