@@ -68,7 +68,8 @@ def create_record(record : CostRecordIn, x_user_api_key : str | None = Header(de
     return {"saved" : validated}
 
 @app.delete("/api/records/{record_id}")
-def remove_record(record_id : int, x_user_api) -> dict:
+def remove_record(record_id : int, x_user_api_key : str | None = Header(default = None), x_user_db_url :  str | None = Header(default = None)) -> dict:
+    verify_write_access(x_user_api_key, x_user_db_url)
     deleted = delete_record(record_id)
     if not deleted:
         raise HTTPException(status_code = 404, detail = "Record not found")
