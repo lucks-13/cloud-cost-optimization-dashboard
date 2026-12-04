@@ -272,7 +272,13 @@ class TestCostEngine(unittest.TestCase):
             )
             self.assertEqual(post_resp.status_code, 201)
             dash_resp = client.get("/api/dashboard", headers = headers)
-            self.assertEqual(dash_resp.status_code)
+            self.assertEqual(dash_resp.status_code, 200)
+            dash_data = dash_resp.json()
+            matching = [r for r in dash_data["records"] if r["date"] == "2026-11-05" and r["cost"] == 12.0]
+            self.assertEqual(len(matching), 1)
+            record_id = matching[0]["id"]
+            csv_resp = client.get("/api/export.csv", headers = headers)
+            self.
 
 if __name__ == "__main__":
     unittest.main()
