@@ -57,6 +57,10 @@ def metrics() -> str:
 def dashboard(provider : str | None = Query(default = None)) -> dict:
     return get_dashboard_payload(provider = provider)
 
+def target_db(x_user_db_url : str | None):
+    c = (x_user_db_url or "").strip()
+    return c if c else default_db
+
 @app.post("/api/records", status_code = 201)
 def create_record(record : CostRecordIn, x_user_api_key : str | None = Header(default = None), x_user_db_url : str | None = Header(default = None)) -> dict:
     verify_write_access(x_user_api_key, x_user_db_url)
@@ -64,13 +68,13 @@ def create_record(record : CostRecordIn, x_user_api_key : str | None = Header(de
         validated = validate_api_record(record.model_dump())
     except (ValueError, KeyError, TypeError) as exc:
         raise HTTPException(status_code = 400, detail = str(exc)) from exc
-    save_records([validated])
+    save_records([validated], db_path = target_db(x_user_db_url))
     return {"saved" : validated}
 
 @app.delete("/api/records/{record_id}")
 def remove_record(record_id : int, x_user_api_key : str | None = Header(default = None), x_user_db_url :  str | None = Header(default = None)) -> dict:
     verify_write_access(x_user_api_key, x_user_db_url)
-    deleted = delete_record(record_id)
+    deleted = delete_record(record_id, db_path = target_db(x_user_db_url))
     if not deleted:
         raise HTTPException(status_code = 404, detail = "Record not found")
     return {"deleted_id" : record_id}
