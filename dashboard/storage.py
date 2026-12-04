@@ -77,14 +77,15 @@ def save_records(records : list[dict], db_path : Path | str = default_db) -> int
                 rows)
         return len(rows)
     rows = [(rec["provider"], rec["service"], rec["region"], rec["date"], rec["cost"], rec.get("resource_id", ""), rec.get("cpu_percent")) for rec in records]
-    with sqlite3.connect(db_path) as conn:
-        conn.executemany(
-            """
-            INSERT INTO cost_records (provider, service, region, date, cost, resource_id, cpu_percent)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            rows
-        )
+    with closing(sqlite3.connect(db_path)) as conn:
+        with conn:
+            conn.executemany(
+                """
+                INSERT INTO cost_records (provider, service, region, date, cost, resource_id, cpu_percent)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                rows
+            )
     return len(rows)
 
 def delete_record(record_id : int, db_path : Path | str = default_db) -> bool:
@@ -95,8 +96,9 @@ def delete_record(record_id : int, db_path : Path | str = default_db) -> bool:
         with engine.begin() as conn:
             res = conn.execute(text("DELETE FROM cost_records WHERE id = :rid"), {"rid": int(record_id)})
             return (res.rowcount or 0) > 0
-    with sqlite3.connect(db_path) as conn:
-        cur = conn.execute("DELETE FROM cost_records WHERE id = ?", (int(record_id),))
+    with closing(sqlite3.connect(db_path)) as conn:
+        with conn:
+            cur = conn.execute("DELETE FROM cost_records WHERE id = ?", (int(record_id),))
     return cur.rowcount > 0
 
 def fetch_records(db_path : Path | str = default_db, provider : str | None = None) -> list[dict]:
@@ -113,7 +115,7 @@ def fetch_records(db_path : Path | str = default_db, provider : str | None = Non
             else:
                 res = conn.execute(text("SELECT * FROM cost_records ORDER BY id"))
             return [dict(row._mapping) for row in res]
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn:
         conn.row_factory = sqlite3.Row
         if provider:
             rows = conn.execute("SELECT * FROM cost_records WHERE provider = ? ORDER BY id", (provider.strip().lower(), )).fetchall()
