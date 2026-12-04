@@ -26,7 +26,7 @@ def verify_write_access(x_user_api_key : str | None, x_user_db_url : str | None)
         return
     if x_user_api_key and x_user_api_key.strip() == owner_key:
         return
-    
+    raise HTTPException(status_code = 403, detail = "Owner key required to modify hosted data. Switch to Local Storage in the UI or supply your own DB URL.")
 
 @app.get("/health")
 def health() -> dict:
