@@ -291,6 +291,14 @@ class TestCostEngine(unittest.TestCase):
             os.environ["OWNER_API_KEY"] = "secret-owner-key"
             verify_write_access("secret-owner-key", None)
             verify_write_access(None, "sqlite:///custom.db")
+            with self.assertRaises(HTTPException) as ctx:
+                verify_write_access("wrong-key", None)
+            self.assertEqual(ctx.exception.status_code, 403)
+        finally:
+            if old_key is None:
+                os.environ.pop("OWNER_API_KEY", None)
+            else:
+                os.environ["OWNER_API_KEY"] = old_key
 
 if __name__ == "__main__":
     unittest.main()
