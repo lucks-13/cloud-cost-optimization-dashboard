@@ -11,8 +11,13 @@ const formStatus = document.getElementById("formStatus");
 const local_storage_key = "cloud_cost_local_records";
 
 const sampleRecords = [
-    { id : 101, provider : "aws", service : "AmazonEC2", region : "ap-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.}
-]
+    { id : 101, provider : "aws", service : "AmazonEC2", region : "ap-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
+    { id : 102, provider : "aws", service : "AmazonS3", region : "ap-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
+    { id : 103, provider : "azure", service : "Virtual Machines", region : "centralindia", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
+    { id : 104, provider : "azure", service : "Storage", region : "centralindia", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
+    { id : 105, provider : "gcp", service : "Compute Engine", region : "asia-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 },
+    { id : 106, provider : "gcp", service : "Cloud Storage", region : "asia-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.50 }
+];
 
 function getUserSettings() {
     return {
