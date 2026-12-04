@@ -6,3 +6,23 @@ Hello everyone! this my multi cloud and cost optimization dashboard project whic
 its a monitoring and optimization dashboard that normalizes billing data across aws, azure and gcp, it also tracks kubernetes pod costs, flags idle and oversized resources, detects spending anomalies and forecasts the next 30 day spending
 
 i have created this project as modular so if you connect them with your api key it can access your project data and stores in your online db else it also can work on local storage if db is not present.
+
+# How to run this project locally
+```
+git clone https://github.com/lucks-13/cloud-cost-optimization-dashboard.git
+cd cloud-cost-optimization-dashboard
+pip install -r requirements.txt
+```
+
+# To Run the Backend and Dashboard
+```
+uvicorn dashboard.fastapi_app:app --reload --port 8050
+```
+
+you can also use
+```
+python dashboard/server.py
+python dashboard/report.py
+```
+
+# To run database migrations
