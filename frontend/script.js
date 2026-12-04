@@ -383,12 +383,19 @@ if (serviceFilterInput) {
         renderRecords(getFilteredRecords(currentRecords));
     });
 }
-exportCsvBtn.addEventListener("click", () => {
+exportCsvBtn.addEventListener("click", async () => {
     const provider = provideFilter.value;
-    const { apiBase } = getUserSettings();
+    const { apiBase, storageMode, userDbUrl } = getUserSettings();
     const base_export_url = `${apiBase}/api/export.csv`;
     const export_url = provider ? `${base_export_url}?provider=${encodeURIComponent(provider)}` : base_export_url;
-    window.location.href = export_url;
+    if (storageMode !== "backend" && !userDbUrl) {
+        window.location.href = export_url;
+        return;
+    }
+    try {
+        statusText.textContent = "Exporting CSV...";
+        const resp = await fetch(export_url, { headers : authHeaders})
+    }
 });
 initUserConfigUI();
 loadDashboard();
