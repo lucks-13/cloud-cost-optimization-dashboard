@@ -10,6 +10,10 @@ const addRecordForm = document.getElementById("addRecordForm");
 const formStatus = document.getElementById("formStatus");
 const local_storage_key = "cloud_cost_local_records";
 
+const sampleRecords = [
+    { id : 101, provider : "aws", service : "AmazonEC2", region : "ap-south-1", date : "2026-11-01", cpu_percent : 3.2, cost : 14.}
+]
+
 function getUserSettings() {
     return {
         apiBase : (localStorage.getItem("api_base_url") || default_api_base).replace(/\/+$/, ""),
