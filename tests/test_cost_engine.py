@@ -263,9 +263,16 @@ class TestCostEngine(unittest.TestCase):
                 json = {
                     "provider" : "aws",
                     "service" : "AmazonEC2",
-                    "region" : "ap-south-1"
-                }
+                    "region" : "ap-south-1",
+                    "date" : "2026-11-05",
+                    "cpu_percent" : 6.5,
+                    "cost" : 12.0
+                },
+                headers = headers
             )
+            self.assertEqual(post_resp.status_code, 201)
+            dash_resp = client.get("/api/dashboard", headers = headers)
+            self.assertEqual(dash_resp.status_code)
 
 if __name__ == "__main__":
     unittest.main()
