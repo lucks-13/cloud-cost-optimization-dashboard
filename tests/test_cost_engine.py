@@ -214,8 +214,22 @@ class TestCostEngine(unittest.TestCase):
                         "date" : "2026-11-05",
                         "cost" : -1.0
                     },
-                    
+                    headers = headers
                 )
+                self.assertEqual(bad_resp.status_code, 422)
+                post_resp = client.post(
+                    "/api/records",
+                    json = {
+                        "provider" : "aws",
+                        "service" : "AmazonEC2",
+                        "region" : "ap-south-1",
+                        "date" : "2026-11-05",
+                        "cpu_percent" : 6.5,
+                        "cost" : 12.0
+                    },
+                    headers = headers
+                )
+                self.assertEqual(post_resp.status_code, 201)
 
 if __name__ == "__main__":
     unittest.main()
