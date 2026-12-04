@@ -8,7 +8,10 @@ base_dir = Path(__file__).resolve().parent.parent
 default_db = base_dir / "cost_data.db"
 
 def pg_url(db_path : Path | str | None = None) -> str | None:
-    raw = db_path
+    raw = db_path if isinstance(db_path, str) else os.environ.get("DATABASE_URL", "").strip()
+    if raw.startswith("postgres://"):
+        return raw.replace("postgres://", "postgresql+psycopg://", 1)
+    if raw.startswith()
 
 def init_db(db_path : Path = default_db) -> None:
     with sqlite3.connect(db_path) as conn:
