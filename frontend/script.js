@@ -10,8 +10,22 @@ const addRecordForm = document.getElementById("addRecordForm");
 const formStatus = document.getElementById("formStatus");
 const local_storage_key = "cloud_cost_local_records";
 
+function getUserSettings() {
+    return {
+        apiBase : (localStorage.getItem("api_base_url") || default_api_base).replace(/\/+$/, ""),
+        userApiKey : localStorage.getItem("user_api_key") || "",
+        userDbUrl : localStorage.getItem("user_db_url") || "",
+        storageMode : localStorage.getItem("storage_mode") || "local"
+    };
+}
 
-
+function authHeaders() {
+    const {userApiKey, userDbUrl} = getUserSettings();
+    const headers = {"Content-Type" : "application/json"};
+    if (userApiKey) headers["X-User-Api-Key"] = userApiKey;
+    if (userDbUrl) headers["X-User-Db-Url"] = userDbUrl;
+    return headers;
+}
 
 function initUserConfigUI() {
     const modeEl = document.getElementById("storageMode");
@@ -121,16 +135,6 @@ function buildLocalPayload(records) {
         },
         records
     };
-}
-
-
-
-function authHeaders() {
-    const {userApiKey, userDbUrl} = getUserSettings();
-    const headers = {"Content-Type" : "application/json"};
-    if (userApiKey) headers["X-User-Api-Key"] = userApiKey;
-    if (userDbUrl) headers["X-User-Db-Url"] = userDbUrl;
-    return headers;
 }
 
 function renderPlayload(data) {
