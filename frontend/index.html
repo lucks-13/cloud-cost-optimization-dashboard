@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cloud Cost Optimization Dashboard</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <h1>Cloud Cost Optimization Dashboard</h1>
@@ -36,11 +37,13 @@
         <button id="exportCsvBtn" type="button">Download CSV</button>
         <span id="statusText"></span>
     </div>
-    <h2>Spend Charts and Graphs</h2>
-    
     <h2>Summary</h2>
     <div id="budgetAlert"></div>
     <div id="summaryBox"></div>
+    <h2>Spend Charts and Graphs</h2>
+    <div id="chartsGrid">
+        <div class=""
+    </div>
     <h2>Idle Resource Alerts</h2>
     <ul id="idleList"></ul>
     <h2>Spend Anomalies</h2>
