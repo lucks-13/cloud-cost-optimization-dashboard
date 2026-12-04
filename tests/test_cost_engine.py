@@ -324,7 +324,12 @@ class TestCostEngine(unittest.TestCase):
                 matching = [r for r in dash_data["records"] if r["date"] == "2026-11-05" and r["cost"] == 12.0]
                 self.assertEqual(len(matching), 1)
                 record_id = matching[0]["id"]
-                csv_resp = client.get
+                csv_resp = client.get("/api/export.csv", headers = headers)
+                self.assertEqual(csv_resp.status, 200)
+                self.assertIn("2026-11-05", csv_resp.text)
+                del_resp = client.delete(f"/api/records/{record_id}", headers = headers)
+                self.assertEqual(del_resp.status_code, 200)
+                sel
 
 if __name__ == "__main__":
     unittest.main()
