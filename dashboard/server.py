@@ -91,7 +91,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             query = parse_qs(parsed.query)
             provider_list = query.get("provider")
             provider = provider_list[0] if provider_list else None
-            payload = get_dashboard_payload(provider = provider)
+            payload = get_dashboard_payload(provider = provider, db_path = self.target_db())
             self.send_json(payload, status = 200)
             return
         if parsed.path in ('/', '/index.html'):
@@ -130,7 +130,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             query = parse_qs(parsed.query)
             provider_list = query.get("provider")
             provider = provider_list[0] if provider_list else None
-            payload = get_dashboard_payload(provider = provider)
+            payload = get_dashboard_payload(provider = provider, db_path = self.target_db())
             rows = payload["records"]
             header = "id, provider, service, region, date, cpu_percent, cost, resource_id"
             csv_lines = [header]
@@ -177,7 +177,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         user_key = (self.headers.get("X-User-Api-Key") or "").strip()
         if user_key == owner_key:
             return
-        raise PermissionError("")
+        raise PermissionError("Owner key required to modify hosted data. Switch to Local Storage in the UI or supply your own DB Url.")
 
     def target_db(self):
         cus = (self.headers.get("X-User-Db-Url") or "").strip()
