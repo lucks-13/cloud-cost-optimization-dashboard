@@ -96,8 +96,20 @@ def delete_record(record_id : int, db_path : Path | str = default_db) -> bool:
         cur = conn.execute("DELETE FROM cost_records WHERE id = ?", (int(record_id),))
     return cur.rowcount > 0
 
-def fetch_records(db_path : Path = default_db, provider : str | None = None) -> list[dict]:
+def fetch_records(db_path : Path | str = default_db, provider : str | None = None) -> list[dict]:
     init_db(db_path)
+    pg = pg_url(db_path)
+    if pg:
+        engine = create_engine(pg, pool_pre_ping = True)
+        with engine.connect() as conn:
+            if provider:
+                res = conn.execute(
+                    text("SELECT * FROM cost_records WHERE provider = :prov ORDER BY id"),
+                    {"prov": provider.strip().lower()},
+                )
+            else:
+                res = conn.execute(text("SELECT * FROM cost_records ORDER BY id"))
+            return [dict(row._mapping) for row in res]
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
         if provider:
