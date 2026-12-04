@@ -73,10 +73,25 @@ def save_records(records : list[dict], db_path : Path | str = default_db) -> int
                     VALUES (:provider, :service, :region, :date, :cost, :resource_id, :cpu_percent)
                 """),
                 rows)
-    rows = [(rec["provider"], rec["service"], rec["region"], rec["date"], rec["cost"], rec.get("resource_id", ""), rec.get)]
+    rows = [(rec["provider"], rec["service"], rec["region"], rec["date"], rec["cost"], rec.get("resource_id", ""), rec.get("cpu_percent")) for rec in records]
+    with sqlite3.connect(db_path) as conn:
+        conn.executemany(
+            """
+            INSERT INTO cost_records (provider, service, region, date, cost, resource_id, cpu_percent)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            rows
+        )
+    return len(rows)
 
-def delete_record(record_id : int, db_path : Path = default_db) -> bool:
+def delete_record(record_id : int, db_path : Path | str = default_db) -> bool:
     init_db(db_path)
+    pg = pg_url(db_path)
+    if pg:
+        engine = create_engine(pg, pool_pre_ping = True)
+        with engine.begin() as conn:
+            res = conn.execute(text("DELETE FROM cost_records WHERE id = :rid"), {"rid": int(record_id)})
+            return (res.rowcount or 0) > 0
     with sqlite3.connect(db_path) as conn:
         cur = conn.execute("DELETE FROM cost_records WHERE id = ?", (int(record_id),))
     return cur.rowcount > 0
