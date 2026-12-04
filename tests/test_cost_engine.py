@@ -255,7 +255,17 @@ class TestCostEngine(unittest.TestCase):
 
     def test_fastapi_user_db_url_routing(self):
         with tempfile.TemporaryDirectory() as tmpdir:
-            custom_db
+            custom_db = str(Path(tmpdir) / "user_custom.db")
+            headers = {"X-User-Db-Url" : custom_db}
+            client = TestClient(app)
+            post_resp = client.post(
+                "/api/records",
+                json = {
+                    "provider" : "aws",
+                    "service" : "AmazonEC2",
+                    "region" : "ap-south-1"
+                }
+            )
 
 if __name__ == "__main__":
     unittest.main()
