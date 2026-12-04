@@ -197,7 +197,13 @@ class TestCostEngine(unittest.TestCase):
                 else:
                     os.environ["OWNER_API_KEY"] = old_key
 
-    def test_api_
+    def test_api_user_db_url(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            custom_db = str(Path(tmpdir) / "user_custom.db")
+            headers = {"X-User-Db-Url" : custom_db}
+            with TestClient(app) as client:
+                health_resp = client.get("/health")
+                self.assertEqual(health_resp)
 
 if __name__ == "__main__":
     unittest.main()
