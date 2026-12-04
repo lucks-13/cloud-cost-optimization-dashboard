@@ -19,4 +19,11 @@ def resolve_db_url() -> str:
 def run_migrations_offline() -> None:
     url = resolve_db_url()
     context.configure(url = url, target_metadata = target_metadata, literal_binds = True, dialect_opts = {"paramstyle" : "named"})
-    
+    with context.begin_transaction():
+        context.run_migrations()
+
+def run_migrations_online() -> None:
+    cfg = config.get_section(config.config_ini_section, {})
+    cfg["sqlalchemy.url"] = resolve_db_url()
+    connectable = engine_from_config(cfg, prefix = "sqlalchemy.", poolclass = pool.NullPool)
+    with connectable.connect() as conn
