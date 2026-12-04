@@ -1,9 +1,14 @@
+import os
 import sqlite3
 from pathlib import Path
+from sqlalchemy import create_engine, text
 from loader import load_normalized_costs
 
 base_dir = Path(__file__).resolve().parent.parent
 default_db = base_dir / "cost_data.db"
+
+def pg_url(db_path : Path | str | None = None) -> str | None:
+    raw = db_path
 
 def init_db(db_path : Path = default_db) -> None:
     with sqlite3.connect(db_path) as conn:

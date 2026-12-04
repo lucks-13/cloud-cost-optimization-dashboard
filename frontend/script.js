@@ -38,6 +38,7 @@ function authHeaders() {
 
 function initUserConfigUI() {
     const modeEl = document.getElementById("storageMode");
+    const apiEl = document.getElementById("apiBaseUrl");
     const keyEl = document.getElementById("userApiKey");
     const dbEl = document.getElementById("userDbUrl");
     const saveBtn = document.getElementById("saveConfigBtn");
@@ -327,7 +328,7 @@ function renderRecords(records) {
                 <td>${r.date}</td>
                 <td>${r.cpu_percent ?? "-"}</td>
                 <td>$${Number(r.cost).toFixed(2)}</td>
-                <td><button type="button" onclick="deleteRecord(${r.id})">Delete</button></td>
+                <td><button type="button" onclick="deleteRecord('${encodeURIComponent(String(r.id))}')">Delete</button></td>
             </tr>
             `
         ).join("");
