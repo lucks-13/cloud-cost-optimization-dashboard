@@ -202,7 +202,9 @@ async function loadDashboard() {
         renderPayload(data);
         statusText.textContent = "Ready";
     } catch (err) {
-        statusText.textContent = `Error: ${err.message} (check backend @ ${apiBase})`;
+        const fallbackRecs = readLocalRecords(provider);
+        renderPayload(buildLocalPayload(fallbackRecs.length ? fallbackRecs : sampleRecords));
+        statusText.textContent = `Ba ${err.message} (check backend @ ${apiBase})`;
     }
 }
 
