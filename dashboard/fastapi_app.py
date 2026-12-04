@@ -58,7 +58,8 @@ def dashboard(provider : str | None = Query(default = None)) -> dict:
     return get_dashboard_payload(provider = provider)
 
 @app.post("/api/records", status_code = 201)
-def create_record(record : CostRecordIn) -> dict:
+def create_record(record : CostRecordIn, x_user_api_key : str | None = Header(default = None), x_user_db_url : str | None = Header(default = None)) -> dict:
+    verify_write_access(x_user_api_key, x_user_db_url)
     try:
         validated = validate_api_record(record.model_dump())
     except (ValueError, KeyError, TypeError) as exc:
@@ -67,7 +68,7 @@ def create_record(record : CostRecordIn) -> dict:
     return {"saved" : validated}
 
 @app.delete("/api/records/{record_id}")
-def remove_record(record_id : int) -> dict:
+def remove_record(record_id : int, x_user_api) -> dict:
     deleted = delete_record(record_id)
     if not deleted:
         raise HTTPException(status_code = 404, detail = "Record not found")
