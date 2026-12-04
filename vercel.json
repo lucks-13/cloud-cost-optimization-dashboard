@@ -1,6 +1,8 @@
 {
-  "version": 2,
+  "version": 1,
   "rewrites": [
+    { "source": "/style.css", "destination": "/frontend/style.css" },
+    { "source": "/script.js", "destination": "/frontend/script.js" },
     { "source": "/(.*)", "destination": "/frontend/index.html" }
   ]
 }

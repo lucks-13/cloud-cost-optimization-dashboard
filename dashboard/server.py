@@ -134,7 +134,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
             rows = payload["records"]
             header = "id, provider, service, region, date, cpu_percent, cost, resource_id"
             csv_lines = [header]
-            
             for r in rows:
                 line = ",".join([
                     str(r.get("id", "")),
@@ -155,6 +154,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+        if parsed.path == "/style.css":
+            self.send_file(f_dir / "style.css", "text/css; charset = utf-8")
             return
         if parsed.path == "/script.js":
             self.send_file(f_dir / "script.js", "application/javascript; charset=utf-8")
