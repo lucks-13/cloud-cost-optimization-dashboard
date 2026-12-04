@@ -83,7 +83,7 @@ function buildLocalPayload(records) {
         byService[svc] = Number(((byService[svc] || 0) + cost).toFixed(2));
         byRegion[reg] = Number(((byRegion[reg] || 0) + cost).toFixed(2));
         if (day) byDay[day] = Number(((byDay[day] || 0) + cost).toFixed(2));
-        if (r.cpu_percent !== null && r.cpu_percent !== undefined && (r.cpu_percent) < 10.0 && cost > 0) {
+        if (r.cpu_percent !== null && r.cpu_percent !== undefined && Number(r.cpu_percent) < 10.0 && cost > 0) {
             idle.push({
                 provider : prov,
                 service : svc,
@@ -127,13 +127,13 @@ function buildLocalPayload(records) {
         },
         idle_resources : idle,
         anomalies : [],
-        k8s_summary : {total_k8s_cost : 0, by_namespace : {}, pod_count : 0},
+        k8s_summary : { total_k8s_cost : 0, by_namespace : {}, pod_count : 0 },
         rightsizing,
         rightsizing_summary : {
             recommendation_count : rightsizing.length,
             total_estimated_monthly_savings : totalSavings,
         },
-        records
+        records,
     };
 }
 
