@@ -231,7 +231,10 @@ class TestCostEngine(unittest.TestCase):
                 )
                 self.assertEqual(post_resp.status_code, 201)
                 self.assertEqual(post_resp.json()["saved"]["service"], "AmaonEC2")
-                
+                dash_resp = client.get("/api/dashboard?provider=aws", headers = headers)
+                self.assertEqual(dash_resp.status_code, 200)
+                dash_data = dash_resp.
+
 
 if __name__ == "__main__":
     unittest.main()
