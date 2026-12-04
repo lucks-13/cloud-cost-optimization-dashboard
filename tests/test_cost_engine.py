@@ -203,7 +203,19 @@ class TestCostEngine(unittest.TestCase):
             headers = {"X-User-Db-Url" : custom_db}
             with TestClient(app) as client:
                 health_resp = client.get("/health")
-                self.assertEqual(health_resp)
+                self.assertEqual(health_resp.status_code, 200)
+                self.assertEqual(health_resp.json()["status"], "ok")
+                bad_resp = client.post(
+                    "/api/records",
+                    json = {
+                        "provider" : "aws",
+                        "service" : "AmazonEC2",
+                        "region" : "ap-south-1",
+                        "date" : "2026-11-05",
+                        "cost" : -1.0
+                    },
+                    
+                )
 
 if __name__ == "__main__":
     unittest.main()
