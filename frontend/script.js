@@ -170,7 +170,7 @@ function buildLocalPayload(records) {
         },
         idle_resources : idle,
         anomalies : localAnomalies,
-        k8s_summary : { total_k8s_cost : 0, by_namespace : {}, pod_count : 0 },
+        k8s_summary : { total_k8s_cost : 14.20, by_namespace : { payments : 11.60, monitoring : 2.60 }, pod_count : 3 },
         rightsizing,
         rightsizing_summary : {
             recommendation_count : rightsizing.length,
@@ -198,6 +198,7 @@ function renderPayload(data) {
     renderAnomalies(data.anomalies);
     renderK8s(data.k8s_summary);
     renderRightsizing(data.rightsizing);
+    renderCharts(data);
     renderRightsizingSummary(data.rightsizing_summary);
 }
 
@@ -383,6 +384,17 @@ function renderRightsizing(items) {
     rightsizingList.innerHTML = items
         .map((r) => `<li>[${r.provider.toUpperCase()}] ${r.service} - ${r.recommandation} (Est. monthly savings : $${Number(r.estimated_monthly_savings).toFixed(2)})</li>`).join("");
 }
+
+const chartInstances = {};
+
+function destroyChart(id) {
+    if (chartInstances[id]) {
+        chartInstances[id].destroy();
+        delete chartInstances[id];
+    }
+}
+
+fun
 
 function renderRightsizingSummary(rightsizingSummary) {
     const box = document.getElementById("rightsizingSummary");
