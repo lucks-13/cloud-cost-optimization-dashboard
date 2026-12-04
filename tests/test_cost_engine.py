@@ -21,6 +21,9 @@ from dashboard.k8s_cost import summarize_k8s_costs
 from dashboard.optimizer import rec_sizing
 from dashboard.forecast import detect_spend_anomalies
 from dashboard.storage import fetch_records, init_db, save_records
+from dashboard.fastapi_app import app, verify_write_access
+from fastapi.testclient import TestClient
+from fastapi import HTTPException
 
 class TestCostEngine(unittest.TestCase):
     def test_negative_cost_raises(self):
@@ -249,6 +252,10 @@ class TestCostEngine(unittest.TestCase):
             server.shutdown()
             server.server_close()
             gc.collect()
+
+    def test_fastapi_user_db_url_routing(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            custom_db
 
 if __name__ == "__main__":
     unittest.main()
