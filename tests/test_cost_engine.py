@@ -325,11 +325,12 @@ class TestCostEngine(unittest.TestCase):
                 self.assertEqual(len(matching), 1)
                 record_id = matching[0]["id"]
                 csv_resp = client.get("/api/export.csv", headers = headers)
-                self.assertEqual(csv_resp.status, 200)
+                self.assertEqual(csv_resp.status_code, 200)
                 self.assertIn("2026-11-05", csv_resp.text)
                 del_resp = client.delete(f"/api/records/{record_id}", headers = headers)
                 self.assertEqual(del_resp.status_code, 200)
-                sel
+                self.assertEqual(del_resp.json()["deleted_id"], record_id)
+            gc.collect()
 
 if __name__ == "__main__":
     unittest.main()
