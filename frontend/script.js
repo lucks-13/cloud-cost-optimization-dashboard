@@ -160,37 +160,29 @@ function renderPayload(data) {
 
 async function loadDashboard() {
     const provider = provideFilter.value;
-    const {storageMode, apiBase} = getUserSettings();
-    const anomalyList = document.getElementById("anomalyList");
-    const k8sBox = document.getElementById("k8sBox");
-    const rightsizingList = document.getElementById("rightsizingList");
+    const { storageMode, apiBase } = getUserSettings();
     statusText.textContent = "Loading...";
-    if (storageMode == "local") {
+    if (storageMode === "local") {
         const localRecs = readLocalRecords(provider);
-        renderPlayload(buildLocalPayload(localRecs));
+        renderPayload(buildLocalPayload(localRecs));
         statusText.textContent = "Ready (Local Storage)";
         return;
     }
     const baseUrl = `${apiBase}/api/dashboard`;
     const url = provider ? `${baseUrl}?provider=${encodeURIComponent(provider)}` : baseUrl;
     try {
-        const response = await fetch(url, {headers : authHeaders()});
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
+        const response = await fetch(url, { headers: authHeaders() });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
-        renderPlayload(data);
+        renderPayload(data);
         statusText.textContent = "Ready";
     } catch (err) {
-        statusText.textContent =
-            `Error: ${err.message} (check server.py is running @ ${apiBase})`;
+        statusText.textContent = `Error: ${err.message} (check backend @ ${apiBase})`;
     }
 }
 
 async function deleteRecord(recordId) {
-    if (!recordId) {
-        return;
-    }
+    if (!recordId) return;
     const { storageMode, apiBase } = getUserSettings();
     statusText.textContent = "Deleting...";
     if (storageMode === "local") {
@@ -205,9 +197,7 @@ async function deleteRecord(recordId) {
             headers : authHeaders(),
         });
         const body = await resp.json();
-        if (!resp.ok) {
-            throw new Error(body.error || `HTTP ${resp.status}`);
-        }
+        if (!resp.ok) throw new Error(body.error || `HTTP ${resp.status}`);
         await loadDashboard();
     } catch (err) {
         statusText.textContent = `Delete failed : ${err.message}`;
@@ -226,10 +216,10 @@ addRecordForm.addEventListener("submit", async (event) => {
         cpu_percent: cpuVal === "" ? null : Number(cpuVal),
         cost: Number(document.getElementById("recCost").value),
     };
-    const {storageMode, apiBase} = getUserSettings();
+    const { storageMode, apiBase } = getUserSettings();
     if (storageMode === "local") {
         const existing = readLocalRecords();
-        existing.push({id : Date.now(), ...payload});
+        existing.push({ id : Date.now(), ...payload });
         writeLocalRecords(existing);
         formStatus.textContent = "Saved locally!";
         addRecordForm.reset();
