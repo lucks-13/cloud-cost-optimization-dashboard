@@ -401,7 +401,11 @@ function renderCharts(data) {
         if (!r.date) continue;
         dailyMap[r.date] = Number(((dailyMap[r.date] || 0) + Number(r.cost || 0)).toFixed(2));
     }
-    const sortedDa
+    const sortedDates = Object.keys(dailyMap).sort();
+    const dailyCosts = sortedDates.map((d) => dailyMap[d]);
+    const anomalyDates = new Set((data.anomalies || []).map ((a) => a.date));
+    const pointColors = sortedDates.map((d) => anomalyDates.has(d) ? ) 
+    const pointRadii = sortedDates.map((d) => anomalyDates.has(d) ? 6 : 4);
 
 }
 
