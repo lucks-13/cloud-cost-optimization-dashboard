@@ -230,6 +230,8 @@ class TestCostEngine(unittest.TestCase):
                     headers = headers
                 )
                 self.assertEqual(post_resp.status_code, 201)
+                self.assertEqual(post_resp.json()["saved"]["service"], "AmaonEC2")
+                
 
 if __name__ == "__main__":
     unittest.main()
