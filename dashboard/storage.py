@@ -3,6 +3,7 @@ import sqlite3
 from pathlib import Path
 from sqlalchemy import create_engine, text
 from loader import load_normalized_costs
+from contextlib import closing
 
 base_dir = Path(__file__).resolve().parent.parent
 default_db = base_dir / "cost_data.db"
@@ -33,21 +34,22 @@ def init_db(db_path : Path | str = default_db) -> None:
                 )
             """))
         return
-    with sqlite3.connect(db_path) as conn:
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS cost_records (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                provider TEXT NOT NULL,
-                service TEXT NOT NULL,
-                region TEXT NOT NULL,
-                date TEXT NOT NULL,
-                cost REAL NOT NULL,
-                resource_id TEXT,
-                cpu_percent REAL
+    with closing(sqlite3.connect(db_path)) as conn:
+        with conn:
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS cost_records (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    provider TEXT NOT NULL,
+                    service TEXT NOT NULL,
+                    region TEXT NOT NULL,
+                    date TEXT NOT NULL,
+                    cost REAL NOT NULL,
+                    resource_id TEXT,
+                    cpu_percent REAL
+                )
+                """
             )
-            """
-        )
 
 def save_records(records : list[dict], db_path : Path | str = default_db) -> int:
     init_db(db_path)
