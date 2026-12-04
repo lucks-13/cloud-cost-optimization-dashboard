@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 from dashboard.server import get_dashboard_payload, validate_api_record
 from dashboard.storage import delete_record, save_records, default_db
 
-app = FastAPI(title="Cloud Cost Optimization Dashboard API", version = "1.0.0", description="Multi-cloud cost monitoring, idle / rightsizing optimization, forecasting, anomaly detection, and K8s cost summary.")
+app = FastAPI(title="Cloud Cost Optimization Dashboard API", version = "1.0.0", description = "Multi-cloud cost monitoring, idle / rightsizing optimization, forecasting, anomaly detection, and K8s cost summary.")
 
 app.add_middleware(CORSMiddleware, allow_origins = ["*"], allow_credentials = False, allow_methods = ["*"], allow_headers = ["*"])
 class  CostRecordIn(BaseModel):
