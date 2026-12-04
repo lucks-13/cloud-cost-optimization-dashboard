@@ -67,7 +67,8 @@ function initUserConfigUI() {
                 modeEl.value = "local";
                 localStorage.setItem("storage_mode", "local");
             }
-            if ()
+            if (cfgStatus) cfgStatus.textContent = "Loaded sample data into Local Storage!";
+            await loadDashboard();
         });
     }
 }
