@@ -204,7 +204,7 @@ async function loadDashboard() {
     } catch (err) {
         const fallbackRecs = readLocalRecords(provider);
         renderPayload(buildLocalPayload(fallbackRecs.length ? fallbackRecs : sampleRecords));
-        statusText.textContent = `Ba ${err.message} (check backend @ ${apiBase})`;
+        statusText.textContent = `Backend offline (${err.message}) - showing local / sample fallback`;
     }
 }
 
