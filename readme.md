@@ -26,3 +26,14 @@ python dashboard/report.py
 ```
 
 # To run database migrations
+```
+alembic upgrade head
+```
+
+# Key features and Endpoints
+
+```
+GET /api/dashboard
+GET /api/dashboard?provider=aws
+```
+It supports aws, azure and gcp filtering + optional x-user-db-url and x-user
