@@ -299,6 +299,7 @@ class TestCostEngine(unittest.TestCase):
                 os.environ.pop("OWNER_API_KEY", None)
             else:
                 os.environ["OWNER_API_KEY"] = old_key
+    
 
 if __name__ == "__main__":
     unittest.main()

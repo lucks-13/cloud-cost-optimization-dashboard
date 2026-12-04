@@ -399,7 +399,15 @@ exportCsvBtn.addEventListener("click", async () => {
         const blob = await resp.blob();
         const objectUrl = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.href = o
+        link.href = objectUrl;
+        link.download = "cost_records.csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(objectUrl);
+        statusText.textContent = "Ready";
+    } catch (err) {
+        statusText.textContent = `Export failed : ${err.message}`;
     }
 });
 initUserConfigUI();
