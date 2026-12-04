@@ -9,15 +9,20 @@ i have created this project as modular so if you connect them with your api key 
 
 # How to run this online
 
-Front-end
+Front-end { any one can use in public }
 ```
-https://cloud-cost-optimization-dashboard-lucks.vercel.app/
+https://cloud-cost-optimization-dashboard-lucks.vercel.app/ 
 ```
-Back-end
+Back-end { sample deployment, also add postgresql in render and connect them to the backend + also add OWNER_API_KEY { as key in env } value as anything consider it as password for admin access }
+```
+https://cloud-cost-dashboard-api.onrender.com
 ```
 
-```
-![alt text](image.png)
+Refer this image for reference
+
+![alt text](frontend/asset/image.png)
+
+API Key (Owner / Viewer) = password you entered in the env 
 
 # How to run this project locally
 ```
