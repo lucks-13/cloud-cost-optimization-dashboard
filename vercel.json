@@ -1,8 +1,8 @@
 {
-  "version": 1,
-  "routes": [
-    { "src": "/style.css", "dest": "/frontend/style.css" },
-    { "src": "/script.js", "dest": "/frontend/script.js" },
-    { "src": "/(.*)", "dest": "/frontend/index.html" }
+  "version": 2,
+  "rewrites": [
+    { "source": "/style.css", "destination": "/frontend/style.css" },
+    { "source": "/script.js", "destination": "/frontend/script.js" },
+    { "source": "/(.*)", "destination": "/frontend/index.html" }
   ]
 }
