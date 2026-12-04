@@ -9,7 +9,7 @@ from dashboard.storage import delete_record, save_records, default_db
 app = FastAPI(title="Cloud Cost Optimization Dashboard API", version = "1.0.0", description = "Multi-cloud cost monitoring, idle / rightsizing optimization, forecasting, anomaly detection, and K8s cost summary.")
 
 app.add_middleware(CORSMiddleware, allow_origins = ["*"], allow_credentials = False, allow_methods = ["*"], allow_headers = ["*"])
-class  CostRecordIn(BaseModel):
+class CostRecordIn(BaseModel):
     provider : str = Field(..., examples = ["aws", "azure", "gcp"])
     service : str = Field(..., examples = ["AmazonEC2"])
     region : str = Field(default = "ap-south-1", examples = ["ap-south-1"])
