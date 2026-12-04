@@ -235,9 +235,7 @@ addRecordForm.addEventListener("submit", async (event) => {
             body: JSON.stringify(payload),
         });
         const body = await rec.json();
-        if (!rec.ok) {
-            throw new Error(body.error || `HTTP ${rec.status}`);
-        }
+        if (!rec.ok) throw new Error(body.error || `HTTP ${rec.status}`);
         formStatus.textContent = "Saved!";
         addRecordForm.reset();
         document.getElementById("recRegion").value = "ap-south-1";
@@ -248,7 +246,7 @@ addRecordForm.addEventListener("submit", async (event) => {
     }
 });
 
-function renderSummary(summary, forecast){
+function renderSummary(summary, forecast) {
     const byProvider = Object.entries(summary.by_provider || {})
         .map(([cloud, amt]) => `${cloud.toUpperCase()} : $${Number(amt).toFixed(2)}`)
         .join(", ") || "None";
@@ -272,14 +270,8 @@ function renderSummary(summary, forecast){
 
 function renderBudget(budget) {
     const budgetAlert = document.getElementById("budgetAlert");
-    if (!budgetAlert || !budget) {
-        return;
-    }
-    const badge = budget.status === "exceeded"
-        ? "ALERT"
-        : budget.status === "warning"
-            ? "WARNING"
-            : "OK";
+    if (!budgetAlert || !budget) return;
+    const badge = budget.status === "exceeded" ? "ALERT" : budget.status === "warning" ? "WARNING" : "OK";
     budgetAlert.innerHTML = `<p><strong>Budget [${badge}] : </strong> ${budget.message} (${budget.utilization_pct}%)</p>`;
 }
 
@@ -314,6 +306,8 @@ function renderRecords(records) {
 }
 
 function renderAnomalies(items) {
+    const anomalyList = document.getElementById("anomalyList");
+    if (!anomalyList) return;
     if (!items || items.length === 0) {
         anomalyList.innerHTML = "<li>No spend anomalies detected.</li>";
         return;
