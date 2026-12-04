@@ -11,9 +11,28 @@ def pg_url(db_path : Path | str | None = None) -> str | None:
     raw = db_path if isinstance(db_path, str) else os.environ.get("DATABASE_URL", "").strip()
     if raw.startswith("postgres://"):
         return raw.replace("postgres://", "postgresql+psycopg://", 1)
-    if raw.startswith()
+    if raw.startswith("postgresql://"):
+        return raw
+    return None
 
-def init_db(db_path : Path = default_db) -> None:
+def init_db(db_path : Path | str = default_db) -> None:
+    pg = pg_url(db_path)
+    if pg:
+        engine = create_engine(pg, pool_pre_ping = True)
+        with engine.begin() as conn:
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS cost_records (
+                    id SERIAL PRIMARY KEY,
+                    provider TEXT NOT NULL,
+                    service TEXT NOT NULL,
+                    region TEXT NOT NULL,
+                    date TEXT NOT NULL,
+                    cost DOUBLE PRECISION NOT NULL,
+                    resource_id TEXT,
+                    cpu_percent DOUBLE PRECISION
+                )
+            """))
+        return
     with sqlite3.connect(db_path) as conn:
         conn.execute(
             """
