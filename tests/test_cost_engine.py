@@ -282,7 +282,15 @@ class TestCostEngine(unittest.TestCase):
             self.assertIn("2026-11-05", csv_resp.text)
             del_resp = client.delete(f"/api/records/{record_id}", headers = headers)
             self.assertEqual(del_resp.status_code, 200)
-            self.
+            self.assertEqual(del_resp.json()["deleted_id"], record_id)
+
+    def test_owner_key(self):
+        import os
+        old_key = os.environ.get("OWNER_API_KEY")
+        try:
+            os.environ["OWNER_API_KEY"] = "secret-owner-key"
+            verify_write_access("secret-owner-key", None)
+            verify_write_access(None, "sqlite:///custom.db")
 
 if __name__ == "__main__":
     unittest.main()
