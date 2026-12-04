@@ -1,0 +1,324 @@
+:root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-subtle: #f1f3f8;
+    --text: #111827;
+    --muted: #5b6475;
+    --border: #e3e7ef;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --warning: #b45309;
+    --warning-soft: #fffbeb;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.04);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 36px 20px 64px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.07), transparent 42%),
+        radial-gradient(circle at 92% 8%, rgba(14, 165, 233, 0.06), transparent 38%),
+        var(--bg);
+}
+
+body > * {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+h2 {
+    margin: 28px 0 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+p {
+    margin: 0 0 10px;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* Panels & Controls */
+section,
+form,
+#budgetAlert,
+#summaryBox,
+#k8sBox,
+#rightsizingSummary,
+ul,
+table,
+body > div:has(#providerFilter),
+body > div:has(#serviceFilter) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+section,
+form,
+#summaryBox,
+#k8sBox,
+#rightsizingSummary,
+body > div:has(#providerFilter),
+body > div:has(#serviceFilter) {
+    padding: 18px 20px;
+}
+
+section h2 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    color: var(--text);
+}
+
+section > p {
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin-bottom: 14px;
+}
+
+/* Form & Toolbar Layout */
+section,
+form,
+body > div:has(#providerFilter),
+body > div:has(#serviceFilter) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+}
+
+section > h2,
+section > p {
+    flex: 1 1 100%;
+}
+
+label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+input,
+select {
+    height: 36px;
+    padding: 0 11px;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--text);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:hover,
+select:hover {
+    background: var(--surface);
+    border-color: #cbd5e1;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+input[type="number"] {
+    width: 112px;
+}
+
+/* Buttons */
+button {
+    height: 36px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+button:hover {
+    background: var(--surface-subtle);
+    border-color: #cbd5e1;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#saveConfigBtn,
+#addRecordForm button[type="submit"] {
+    color: #ffffff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+#saveConfigBtn:hover,
+#addRecordForm button[type="submit"]:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* Status & Budget Banners */
+#configStatus,
+#statusText,
+#formStatus {
+    font-size: 0.825rem;
+    color: var(--muted);
+}
+
+#budgetAlert {
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+}
+
+#budgetAlert:empty {
+    display: none;
+}
+
+#summaryBox p + p {
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+/* Lists (Alerts, Anomalies, Rightsizing) */
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px 18px;
+}
+
+li {
+    padding: 11px 0;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border);
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+#idleList li {
+    border-left: 3px solid var(--danger);
+    padding-left: 12px;
+    margin: 6px 0;
+    border-bottom: none;
+    border-radius: 4px;
+    background: var(--danger-soft);
+}
+
+#idleList li:only-child {
+    border-left-color: var(--border);
+    background: transparent;
+    padding-left: 0;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+thead {
+    background: var(--surface-subtle);
+}
+
+th {
+    padding: 11px 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 11px 14px;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover td {
+    background: var(--surface-subtle);
+}
+
+td button {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+    color: var(--danger);
+    background: transparent;
+    border-color: rgba(220, 38, 38, 0.25);
+}
+
+td button:hover {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 20px 12px 48px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
