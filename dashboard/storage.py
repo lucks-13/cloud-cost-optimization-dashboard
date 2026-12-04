@@ -49,18 +49,21 @@ def init_db(db_path : Path | str = default_db) -> None:
             """
         )
 
-def save_records(records : list[dict], db_path : Path = default_db) -> int:
+def save_records(records : list[dict], db_path : Path | str = default_db) -> int:
     init_db(db_path)
-    rows = [(rec["provider"], rec["service"], rec["region"], rec["date"], rec["cost"], rec.get("resource_id", ""), rec.get("cpu_percent")) for rec in records]
-    with sqlite3.connect(db_path) as conn:
-        conn.executemany(
-            """
-            INSERT INTO cost_records (provider, service, region, date, cost, resource_id, cpu_percent)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            rows
-        )
-    return len(rows)
+    pg = pg_url(db_path)
+    if pg:
+        rows = [
+            {
+                "provider" : rec["provider"],
+                "service" : rec["service"],
+                "region" : rec["region"],
+                "date" : rec["date"],
+                "cost" : rec["cost"],
+                "resource_id" : rec.get("resource")
+            }
+            for rec in records
+        ]
 
 def delete_record(record_id : int, db_path : Path = default_db) -> bool:
     init_db(db_path)
