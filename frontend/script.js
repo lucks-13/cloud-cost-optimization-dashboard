@@ -60,6 +60,16 @@ function initUserConfigUI() {
             loadDashboard();
         });
     }
+    if (sampleBtn) {
+        sampleBtn.addEventListener("click", async () => {
+            writeLocalRecords(sampleRecords.map((r, idx) => ({ ...r, id : Date.now() + idx })));
+            if (modeEl) {
+                modeEl.value = "local";
+                localStorage.setItem("storage_mode", "local");
+            }
+            if ()
+        });
+    }
 }
 
 function readLocalRecords(provider) {
