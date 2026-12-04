@@ -36,4 +36,16 @@ alembic upgrade head
 GET /api/dashboard
 GET /api/dashboard?provider=aws
 ```
-It supports aws, azure and gcp filtering + optional x-user-db-url and x-user
+It supports aws, azure and gcp filtering + optional x-user-db-url and x-user-api-key headers
+
+```
+POST /api/records
+DELETE /api/records/{record_id}
+```
+This is used to add or delete cost records
+
+```
+GET /api/export.csv
+GET /api/export.csv?provider=aws
+```
+To download a csv report of matching cost records
