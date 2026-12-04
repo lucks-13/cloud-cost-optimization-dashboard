@@ -49,3 +49,10 @@ GET /api/export.csv
 GET /api/export.csv?provider=aws
 ```
 To download a csv report of matching cost records
+
+```
+GET /health
+GET /metrics
+```
+This gives health status and cost / idle / kubernetes metrics
+
