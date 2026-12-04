@@ -396,6 +396,17 @@ function destroyChart(id) {
 
 function renderCharts(data) {
     if (typeof Chart === "undefined") return;
+    const palette = {
+        ink : "#141413",
+        signal : "#d94e1f",
+        moss : "#235347",
+        ochre : "#9a6700",
+        slate : "#475569",
+        grid : "#e5e0d4"
+    };
+    Chart.defaults.font.family = '"JetBrains Mono", ui-monospace, monospace';
+    Chart.defaults.font.size = 11;
+    Chart.defaults.color = "#57534e";
     const dailyMap = {};
     for (const r of (data.records || [])) {
         if (!r.date) continue;
@@ -403,10 +414,130 @@ function renderCharts(data) {
     }
     const sortedDates = Object.keys(dailyMap).sort();
     const dailyCosts = sortedDates.map((d) => dailyMap[d]);
-    const anomalyDates = new Set((data.anomalies || []).map ((a) => a.date));
-    const pointColors = sortedDates.map((d) => anomalyDates.has(d) ? ) 
+    const anomalyDates = new Set((data.anomalies || []).map((a) => a.date));
+    const pointColors = sortedDates.map((d) => anomalyDates.has(d) ? palette.signal : palette.moss);
     const pointRadii = sortedDates.map((d) => anomalyDates.has(d) ? 6 : 4);
-
+    destroyChart("dailySpendChart");
+    const dailyCtx = document.getElementById("dailySpendChart");
+    if (dailyCtx) {
+        chartInstances.dailySpendChart = new Chart(dailyCtx, {
+            type : "line",
+            data : {
+                labels : sortedDates.length ? sortedDates : ["No data"],
+                datasets : [{
+                    label : "Daily Spend ($)",
+                    data : sortedDates.length ? dailyCosts : [0],
+                    borderColor : palette.moss,
+                    backgroundColor : "rgba(35, 83, 71, 0.12)",
+                    pointBackgroundColor : pointColors,
+                    pointBorderColor : palette.ink,
+                    pointRadius : pointRadii,
+                    borderWidth : 2,
+                    fill : true,
+                    tension : 0.25
+                }]
+            },
+            options : {
+                responsive : true,
+                maintainAspectRatio : false,
+                plugins : {
+                    legend : { display : false },
+                    tooltip : {
+                        callbacks : {
+                            afterLabel : (ctx) => anomalyDates.has(ctx.label) ? "ANOMALY DETECTED" : ""
+                        }
+                    }
+                },
+                scales : {
+                    x : { grid : { display : false } },
+                    y : { beginAtZero : true, grid : { color : palette.grid } }
+                }
+            }
+        });
+    }
+    const byProvider = data.summary?.by_provider || {};
+    const provLabels = Object.keys(byProvider).map((p) => p.toUpperCase());
+    const provValues = Object.values(byProvider);
+    destroyChart("providerChart");
+    const provCtx = document.getElementById("providerChart");
+    if (provCtx) {
+        chartInstances.providerChart = new Chart(provCtx, {
+            type : "doughnut",
+            data : {
+                labels : provLabels.length ? provLabels : ["No data"],
+                datasets : [{
+                    data : provValues.length ? provValues : [1],
+                    backgroundColor : [palette.signal, palette.moss, palette.ochre, palette.slate],
+                    borderColor : palette.ink,
+                    borderWidth : 1.5
+                }]
+            },
+            options : {
+                responsive : true,
+                maintainAspectRatio : false,
+                plugins : {
+                    legend : { position : "bottom" }
+                }
+            }
+        });
+    }
+    const serviceEntries = Object.entries(data.summary?.by_service || {})
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6);
+    destroyChart("serviceChart");
+    const svcCtx = document.getElementById("serviceChart");
+    if (svcCtx) {
+        chartInstances.serviceChart = new Chart(svcCtx, {
+            type : "bar",
+            data : {
+                labels : serviceEntries.length ? serviceEntries.map(([s]) => s) : ["No data"],
+                datasets : [{
+                    label : "Spend ($)",
+                    data : serviceEntries.length ? serviceEntries.map(([, v]) => v) : [0],
+                    backgroundColor : palette.signal,
+                    borderColor : palette.ink,
+                    borderWidth : 1.5
+                }]
+            },
+            options : {
+                indexAxis : "y",
+                responsive : true,
+                maintainAspectRatio : false,
+                plugins : { legend : { display : false } },
+                scales : {
+                    x : { beginAtZero : true, grid : { color : palette.grid } },
+                    y : { grid : { display : false } }
+                }
+            }
+        });
+    }
+    const k8sEntries = Object.entries(data.k8s_summary?.by_namespace || {});
+    destroyChart("k8sChart");
+    const k8sCtx = document.getElementById("k8sChart");
+    if (k8sCtx) {
+        chartInstances.k8sChart = new Chart(k8sCtx, {
+            type : "bar",
+            data : {
+                labels : k8sEntries.length ? k8sEntries.map(([ns]) => ns) : ["No data"],
+                datasets : [{
+                    label : "Pod Cost ($)",
+                    data : k8sEntries.length ? k8sEntries.map(([, v]) => v) : [0],
+                    backgroundColor : palette.ochre,
+                    borderColor : palette.ink,
+                    borderWidth : 1.5
+                }]
+            },
+            options : {
+                responsive : true,
+                maintainAspectRatio : false,
+                plugins : { legend : { display : false } },
+                scales : {
+                    x : { grid : { display : false } },
+                    y : { beginAtZero : true, grid : { color : palette.grid } }
+                }
+            }
+        });
+    }
 }
 
 function renderRightsizingSummary(rightsizingSummary) {
