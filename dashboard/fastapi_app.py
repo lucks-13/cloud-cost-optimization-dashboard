@@ -20,7 +20,13 @@ class  CostRecordIn(BaseModel):
 
 def verify_write_access(x_user_api_key : str | None, x_user_db_url : str | None) -> None:
     owner_key = os.environ.get("OWNER_API_KEY", "").strip()
-    if not 
+    if not owner_key:
+        return
+    if x_user_db_url and x_user_db_url.strip():
+        return
+    if x_user_api_key and x_user_api_key.strip() == owner_key:
+        return
+    
 
 @app.get("/health")
 def health() -> dict:
