@@ -7,6 +7,18 @@ its a monitoring and optimization dashboard that normalizes billing data across 
 
 i have created this project as modular so if you connect them with your api key it can access your project data and stores in your online db else it also can work on local storage if db is not present.
 
+# How to run this online
+
+Front-end
+```
+https://cloud-cost-optimization-dashboard-lucks.vercel.app/
+```
+Back-end
+```
+
+```
+![alt text](image.png)
+
 # How to run this project locally
 ```
 git clone https://github.com/lucks-13/cloud-cost-optimization-dashboard.git
