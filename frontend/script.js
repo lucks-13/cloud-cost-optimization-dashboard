@@ -47,7 +47,7 @@ function writeLocalRecords(records) {
 }
 
 function buildLocalPayload(records) {
-    const totalCost = records.reduce((acc, r) => acc + Number(r.cost || 0), 0):
+    const totalCost = records.reduce((acc, r) => acc + Number(r.cost || 0), 0);
     const byProvider = {};
     const byService = {};
     const byRegion = {};
@@ -105,9 +105,18 @@ function buildLocalPayload(records) {
             projected_monthly_cost : projectedMonthly,
             utilization_pct : Number(((projectedMonthly / 1500) * 100).toFixed(1)),
             status : projectedMonthly > 1500 ? "exceeded" : projectedMonthly >= 1200 ? "warning" : "ok",
-            message : `Local `
-        }
-    }
+            message : `Local 30-day projection : $${projectedMonthly.toFixed(2)}`
+        },
+        idle_resources : idle,
+        anomalies : [],
+        k8s_summary : {total_k8s_cost : 0, by_namespace : {}, pod_count : 0},
+        rightsizing,
+        rightsizing_summary : {
+            recommendation_count : rightsizing.length,
+            total_estimated_monthly_savings : totalSavings,
+        },
+        records
+    };
 }
 
 function getUserSettings() {
@@ -127,32 +136,44 @@ function authHeaders() {
     return headers;
 }
 
+function renderPlayload(data) {
+    currentRecords = data.records || [];
+    renderSummary(data.summary, data.forecast);
+    renderBudget(data.budget);
+    renderIdle(data.idle_resources);
+    renderRecords(getFilteredRecords(currentRecords));
+    renderAnomalies(data.anomalies);
+    renderK8s(data.k8s_summary);
+    renderRightsizing(data.rightsizing);
+    renderRightsizingSummary(data.rightsizing_summary);
+}
+
 async function loadDashboard() {
     const provider = provideFilter.value;
-    const url = provider ? `${api_url}?provider=${encodeURIComponent(provider)}` : api_url;
+    const {storageMode, apiBase} = getUserSettings();
     const anomalyList = document.getElementById("anomalyList");
     const k8sBox = document.getElementById("k8sBox");
     const rightsizingList = document.getElementById("rightsizingList");
     statusText.textContent = "Loading...";
+    if (storageMode == "local") {
+        const localRecs = readLocalRecords(provider);
+        renderPlayload(buildLocalPayload(localRecs));
+        statusText.textContent = "Ready (Local Storage)";
+        return;
+    }
+    const baseUrl = `${apiBase}/api/dashboard`;
+    const url = provider ? `${baseUrl}?provider=${encodeURIComponent(provider)}` : baseUrl;
     try {
-        const response = await fetch(url);
+        const response = await fetch(url, {headers : authHeaders()});
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
         }
         const data = await response.json();
-        currentRecords = data.records || [];
-        renderSummary(data.summary, data.forecast);
-        renderBudget(data.budget);
-        renderIdle(data.idle_resources);
-        renderRecords(getFilteredRecords(currentRecords));
-        renderAnomalies(data.anomalies);
-        renderK8s(data.k8s_summary);
-        renderRightsizing(data.rightsizing);
-        renderRightsizingSummary(data.rightsizing_summary);
+        renderPlayload(data);
         statusText.textContent = "Ready";
     } catch (err) {
         statusText.textContent =
-            `Error: ${err.message} (check server.py is running on port 8050)`;
+            `Error: ${err.message} (check server.py is running @ ${apiBase})`;
     }
 }
 
@@ -160,8 +181,14 @@ async function deleteRecord(recordId) {
     if (!recordId) {
         return;
     }
-    const { apiBase } = getUserSettings();
+    const { storageMode, apiBase } = getUserSettings();
     statusText.textContent = "Deleting...";
+    if (storageMode === "local") {
+        const updated = readLocalRecords().filter((r) => String(r.id) !== String(recordId));
+        writeLocalRecords(updated);
+        await loadDashboard();
+        return;
+    }
     try {
         const resp = await fetch(`${apiBase}/api/records/${encodeURIComponent(recordId)}`, {
             method : "DELETE",
@@ -177,9 +204,6 @@ async function deleteRecord(recordId) {
     }
 }
 
-const addRecordForm = document.getElementById("addRecordForm");
-const formStatus = document.getElementById("formStatus");
-
 addRecordForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     formStatus.textContent = "Saving...";
@@ -192,10 +216,22 @@ addRecordForm.addEventListener("submit", async (event) => {
         cpu_percent: cpuVal === "" ? null : Number(cpuVal),
         cost: Number(document.getElementById("recCost").value),
     };
+    const {storageMode, apiBase} = getUserSettings();
+    if (storageMode === "local") {
+        const existing = readLocalRecords();
+        existing.push({id : Date.now(), ...payload});
+        writeLocalRecords(existing);
+        formStatus.textContent = "Saved locally!";
+        addRecordForm.reset();
+        document.getElementById("recRegion").value = "ap-south-1";
+        document.getElementById("recDate").value = "2026-11-02";
+        await loadDashboard();
+        return;
+    }
     try {
-        const rec = await fetch("http://127.0.0.1:8050/api/records", {
+        const rec = await fetch(`${apiBase}/api/records`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: authHeaders(),
             body: JSON.stringify(payload),
         });
         const body = await rec.json();
@@ -335,8 +371,10 @@ if (serviceFilterInput) {
 }
 exportCsvBtn.addEventListener("click", () => {
     const provider = provideFilter.value;
-    const base_export_url = "http://127.0.0.1:8050/api/export.csv";
+    const {apiBase} = getUserSettings();
+    const base_export_url = `${apiBase}/api/export.csv`;
     const export_url = provider ? `${base_export_url}?provider=${encodeURIComponent(provider)}` : base_export_url;
     window.location.href = export_url;
 });
+initUserConfigUI();
 loadDashboard();
