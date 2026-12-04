@@ -394,7 +394,12 @@ exportCsvBtn.addEventListener("click", async () => {
     }
     try {
         statusText.textContent = "Exporting CSV...";
-        const resp = await fetch(export_url, { headers : authHeaders})
+        const resp = await fetch(export_url, { headers : authHeaders() });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const blob = await resp.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = o
     }
 });
 initUserConfigUI();
