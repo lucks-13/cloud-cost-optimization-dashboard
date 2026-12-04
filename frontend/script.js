@@ -136,7 +136,17 @@ function buildLocalPayload(records) {
     const dayValues = Object.values(byDay);
     const localAnomalies = [];
     if (dayValues.length >= 2) {
-        const avg = dayValues.reduce((a, ))
+        const avg = dayValues.reduce((a, b) => a + b, 0) / dayValues.length;
+        for (const [d, cost] of Object.entries(byDay)) {
+            if (cost > avg * 1.5) {
+                localAnomalies.push({
+                    date : d,
+                    daily_cost : cost,
+                    avg_daily_cost : Number(avg.toFixed(2)),
+                    reason : `Daily spend ($${cost.toFixed(2)}) exceeded 1.5 x average ($${avg.toFixed(2)})`
+                });
+            }
+        }
     }
     return {
         summary : {
@@ -159,7 +169,7 @@ function buildLocalPayload(records) {
             message : `Local 30-day projection : $${projectedMonthly.toFixed(2)}`
         },
         idle_resources : idle,
-        anomalies : [],
+        anomalies : localAnomalies,
         k8s_summary : { total_k8s_cost : 0, by_namespace : {}, pod_count : 0 },
         rightsizing,
         rightsizing_summary : {
