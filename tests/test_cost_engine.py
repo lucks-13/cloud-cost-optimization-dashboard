@@ -233,7 +233,14 @@ class TestCostEngine(unittest.TestCase):
                 self.assertEqual(post_resp.json()["saved"]["service"], "AmaonEC2")
                 dash_resp = client.get("/api/dashboard?provider=aws", headers = headers)
                 self.assertEqual(dash_resp.status_code, 200)
-                dash_data = dash_resp.
+                dash_data = dash_resp.json()
+                matching = [r for r in dash_data["records"] if r["date"] == "20266-11-05" and r["cost"] == 12.0]
+                self.assertEqual(len(matching), 1)
+                record_id = matching[0]["id"]
+                csv_resp = client.get("/api/export.csv?provider=aws", headers = headers)
+                self.assertEqual(csv_resp.status_code, 200)
+                self.assertIn("2026-11-05", csv_resp.text)
+                missing_resp = client.delete("/api/records/999999999")
 
 
 if __name__ == "__main__":
