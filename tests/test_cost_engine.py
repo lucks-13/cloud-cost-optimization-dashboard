@@ -240,8 +240,12 @@ class TestCostEngine(unittest.TestCase):
                 csv_resp = client.get("/api/export.csv?provider=aws", headers = headers)
                 self.assertEqual(csv_resp.status_code, 200)
                 self.assertIn("2026-11-05", csv_resp.text)
-                missing_resp = client.delete("/api/records/999999999")
-
+                missing_resp = client.delete("/api/records/999999999", headers = headers)
+                self.assertEqual(missing_resp.status_code, 404)
+                del_resp = client.delete(f"/api/records/{record_id}", headers = headers)
+                self.assertEqual(del_resp.status_code, 200)
+                self.assertEqual(del_resp.json()["deleted_id"], record_id)
+            gc.collect()
 
 if __name__ == "__main__":
     unittest.main()
